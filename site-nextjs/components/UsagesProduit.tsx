@@ -1,16 +1,11 @@
-/* Volets « Ce produit chez vous » : un menu par domaine, chacun avec une image. */
+/* Volets « Ce produit chez vous » des fiches dont les volets sont écrits dans le code sous forme de liste (`items`).
+   L'affichage vient de lib/contenu/produits-domaines.ts : domaines où le produit est présent, photo choisie pour
+   chaque domaine (sinon celle du code), texte réglé dans Administration › Produits par domaine (sinon celui du code).
+   `items` reste la description d'origine, lue par scripts/produits-domaines.mjs. */
 import Link from "next/link";
-
-const D: Record<string, [string, string]> = {
-  "usage-medical": ["Médical", "/pages/industrie/domaines/domaine-medical"],
-  "usage-aeronautique": ["Aéronautique et défense", "/pages/industrie/domaines/domaine-aeronautique"],
-  "usage-automobile": ["Automobile", "/pages/industrie/domaines/domaine-automobile"],
-  "usage-automatisation": ["Automatisation", "/pages/industrie/domaines/domaine-automatisation"],
-  "usage-machines": ["Machines-outils", "/pages/industrie/domaines/domaine-machines-outils"],
-  "usage-nautique": ["Nautique", "/pages/industrie/domaines/domaine-nautique"],
-  "usage-electronique": ["Électronique", "/pages/industrie/domaines/domaine-electronique"],
-  "usage-transports": ["Transports", "/pages/industrie/domaines/domaine-transports"],
-};
+import { contenuCourant } from "@/lib/contenu/courant";
+import { ancreVolet } from "@/lib/contenu/domaines";
+import { domainesDuProduit } from "@/lib/contenu/produits-domaines";
 
 export type PhotoUsage = {
   src: string;
@@ -20,7 +15,10 @@ export type PhotoUsage = {
   alt: string;
 };
 
-export default function UsagesProduit({ items }: { items: { id: string; texte: string; img: PhotoUsage }[] }) {
+export default async function UsagesProduit({ route }: { route: string; items: { id: string; texte: string; img: PhotoUsage }[] }) {
+  const pages = (await contenuCourant()).pages;
+  const volets = domainesDuProduit(pages, route).filter((d) => d.present);
+  if (volets.length === 0) return null;
   return (
     <section className="plain tight" id="usages">
       <div className="wrap">
@@ -32,23 +30,17 @@ export default function UsagesProduit({ items }: { items: { id: string; texte: s
           <p className="copy">Ouvrez le volet de votre secteur pour voir comment ce produit y est utilisé.</p>
         </div>
         <div className="acc">
-          {items.map((it) => (
-            <details key={it.id} id={it.id}>
-              <summary>{D[it.id][0]}</summary>
+          {volets.map((d) => (
+            <details key={d.domaine.cle} id={ancreVolet(d.domaine.cle)}>
+              <summary>{d.domaine.libelle}</summary>
               <div className="in">
-                <img
-                  src={it.img.src}
-                  srcSet={it.img.srcSet}
-                  sizes="(max-width: 900px) 480px, 300px"
-                  alt={it.img.alt}
-                  loading="lazy"
-                  width={it.img.width}
-                  height={it.img.height}
-                />
+                {d.photo !== null && (
+                  <img src={d.photo.src} srcSet={d.photo.srcSet} sizes="(max-width: 900px) 480px, 300px" alt={d.photo.alt} loading="lazy" width={d.photo.width} height={d.photo.height} />
+                )}
                 <p>
-                  {it.texte}{" "}
-                  <Link className="link" href={D[it.id][1]}>
-                    Le domaine {D[it.id][0].toLowerCase()}
+                  {d.texte.valeur}{" "}
+                  <Link className="link" href={d.domaine.route}>
+                    Le domaine {d.domaine.libelle.toLowerCase()}
                   </Link>
                 </p>
               </div>

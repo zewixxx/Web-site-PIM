@@ -234,7 +234,7 @@ export default function Page() {
           </div>
         </section>
         </Bloc>
-        <UsagesProduit items={[
+        <UsagesProduit route={ROUTE} items={[
           { id: "usage-medical", texte: "La face plate se nettoie d’un geste et reste étanche sur un appareil désinfecté.", img: { src: "/img/clavier-plat-realisation-pim-industrie.webp", srcSet: "/img/clavier-plat-realisation-pim-industrie-800.webp 800w, /img/clavier-plat-realisation-pim-industrie.webp 1600w", width: 1600, height: 898, alt: "Clavier plat, usage Médical" } },
           { id: "usage-automatisation", texte: "Le clavier plat habille un pupitre : faible épaisseur, forme libre, décor imprimé.", img: { src: "/img/clavier-plat-realisation-pim-industrie.webp", srcSet: "/img/clavier-plat-realisation-pim-industrie-800.webp 800w, /img/clavier-plat-realisation-pim-industrie.webp 1600w", width: 1600, height: 898, alt: "Clavier plat, usage Automatisation" } },
           { id: "usage-electronique", texte: "Il se combine au circuit souple et aux composants posés sur le film.", img: { src: "/img/clavier-plat-realisation-pim-industrie.webp", srcSet: "/img/clavier-plat-realisation-pim-industrie-800.webp 800w, /img/clavier-plat-realisation-pim-industrie.webp 1600w", width: 1600, height: 898, alt: "Clavier plat, usage Électronique" } },

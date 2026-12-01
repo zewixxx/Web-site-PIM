@@ -391,7 +391,7 @@ export default function Page() {
           </div>
         </section>
         </Bloc>
-        <UsagesProduit items={[
+        <UsagesProduit route={ROUTE} items={[
           { id: "usage-machines", texte: "Plaque constructeur, d’outillage ou de conformité : l’identité de la machine.", img: { src: "/img/facades-et-plaques-metal-usage-machines-outils.webp", srcSet: "/img/facades-et-plaques-metal-usage-machines-outils-800.webp 800w, /img/facades-et-plaques-metal-usage-machines-outils.webp 1152w", width: 1152, height: 864, alt: "Plaque constructeur, usage Machines-outils" } },
           { id: "usage-transports", texte: "La plaque d’identification complète la traçabilité de l’équipement.", img: { src: "/img/facades-et-plaques-metal-usage-transports.webp", srcSet: "/img/facades-et-plaques-metal-usage-transports-800.webp 800w, /img/facades-et-plaques-metal-usage-transports.webp 1152w", width: 1152, height: 864, alt: "Plaque constructeur, usage Transports" } },
           { id: "usage-automobile", texte: "Plaque métal pour identifier un organe ou un équipement.", img: { src: "/img/facades-et-plaques-metal-usage-automobile.webp", srcSet: "/img/facades-et-plaques-metal-usage-automobile-800.webp 800w, /img/facades-et-plaques-metal-usage-automobile.webp 1152w", width: 1152, height: 864, alt: "Plaque constructeur, usage Automobile" } },

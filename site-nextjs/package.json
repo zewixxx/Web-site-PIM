@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "champs": "node scripts/champs.mjs",
     "admin:mot-de-passe": "node scripts/admin-mot-de-passe.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "domaines": "node scripts/produits-domaines.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

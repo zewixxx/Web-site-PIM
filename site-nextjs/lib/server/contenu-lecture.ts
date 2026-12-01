@@ -4,7 +4,7 @@ import "server-only";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { idMedia, imageValide, lienValide } from "@/lib/contenu/liens";
-import { CONTENU_VIDE, ID_MEDIA, ROUTE_REGLAGES, type Contenu, type ContenuPage, type ServiceProduit } from "@/lib/contenu/types";
+import { CONTENU_VIDE, ID_MEDIA, ROUTE_REGLAGES, type Contenu, type ContenuPage, type DomaineProduit, type ServiceProduit } from "@/lib/contenu/types";
 import { estObjet, mediasDeBlocs, normaliserAjouts, normaliserCreee, normaliserReglages } from "@/lib/contenu/valide";
 import { config } from "./config";
 
@@ -101,9 +101,11 @@ export function normaliserContenu(brut: unknown): Contenu {
       const domaines: NonNullable<ContenuPage["domaines"]> = {};
       for (const [d, v] of Object.entries(page.domaines)) {
         if (!estObjet(v)) continue;
-        const entree: { media?: string; absent?: boolean } = {};
+        const entree: DomaineProduit = {};
         if (typeof v.media === "string" && ID_MEDIA.test(v.media)) entree.media = v.media;
+        else if (typeof v.src === "string" && imageValide(v.src) !== "" && !v.src.startsWith("/media/")) entree.src = v.src;
         if (v.absent === true) entree.absent = true;
+        if (typeof v.texte === "string" && v.texte.trim() !== "") entree.texte = v.texte;
         domaines[d] = entree;
       }
       if (Object.keys(domaines).length > 0) sortie.domaines = domaines;

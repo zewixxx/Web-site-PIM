@@ -239,7 +239,7 @@ export default function Page() {
               </div>
               <div className="itab-panel" role="tabpanel" id="electronique" aria-labelledby="tab-electronique">
                 <article className="feature split mid rev">
-                  <Img k="i4" className="photo tall" src="/img/electronique-imprimee-pose-composants.webp" srcSet="/img/electronique-imprimee-pose-composants-800.webp 800w, /img/electronique-imprimee-pose-composants.webp 1577w" sizes="(max-width: 900px) 100vw, 50vw" alt="Pose de composants sur un circuit imprimé souple" loading="lazy" width="1577" height="997" />
+                  <Img k="i4" className="photo tall" src="/img/electronique-imprimee-fabrication-pim-industrie.webp" srcSet="/img/electronique-imprimee-fabrication-pim-industrie-800.webp 800w, /img/electronique-imprimee-fabrication-pim-industrie.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Pistes conductrices imprimées sur film, PIM Industrie" loading="lazy" width="1600" height="900" />
                   <div>
                     <p className="k"><T k="t53">Électronique imprimée</T></p>
                     <h2><T k="t54">Des matériaux souples qui deviennent fonctionnels.</T></h2>

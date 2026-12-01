@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
 import ServicesProduit from "@/components/ServicesProduit";
+import VoletsDomaines from "@/components/VoletsDomaines";
 import { seo } from "@/lib/contenu/seo";
 
 const ROUTE = "/pages/industrie/claviers/clavier-coupelles";
@@ -252,6 +253,7 @@ export default function Page() {
                   <p><T k="t45">Le clic confirme la touche, même avec des gants ou sans regarder l’écran.</T>{" "}<Lien k="l7" className="link" href="/pages/industrie/domaines/domaine-automatisation"><T k="t46">Le domaine automatisation</T></Lien></p>
                 </div>
               </details>
+              <VoletsDomaines route={ROUTE} />
             </div>
           </div>
         </section>

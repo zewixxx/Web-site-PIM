@@ -326,12 +326,12 @@ export default function Page() {
               <h2><T k="t76">Les maisons qui nous font confiance</T></h2>
             </div>
             <div className="logos">
-              <div><Img k="i12" src="/img/logos/logo-chanel.webp" alt="Chanel" loading="lazy" width="249" height="168" /></div>
-              <div><Img k="i13" src="/img/logos/logo-guerlain.webp" alt="Guerlain" loading="lazy" width="250" height="168" /></div>
-              <div><Img k="i14" src="/img/logos/logo-hennessy.webp" alt="Hennessy" loading="lazy" width="207" height="168" /></div>
-              <div><Img k="i15" src="/img/logos/logo-devaux.webp" alt="Devaux" loading="lazy" width="157" height="168" /></div>
-              <div><Img k="i16" src="/img/logos/logo-pere-magloire.webp" alt="Père Magloire" loading="lazy" width="163" height="168" /></div>
-              <div><Img k="i17" src="/img/logos/logo-calvados-boulard.webp" alt="Calvados Boulard" loading="lazy" width="202" height="168" /></div>
+              <div><Img k="i12" src="/img/logos/logo-chanel.webp" alt="Chanel" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i13" src="/img/logos/logo-guerlain.webp" alt="Guerlain" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i14" src="/img/logos/logo-hennessy.webp" alt="Hennessy" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i15" src="/img/logos/logo-devaux.webp" alt="Devaux" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i16" src="/img/logos/logo-pere-magloire.webp" alt="Père Magloire" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i17" src="/img/logos/logo-calvados-boulard.webp" alt="Calvados Boulard" loading="lazy" width="640" height="320" /></div>
             </div>
           </div>
         </section>

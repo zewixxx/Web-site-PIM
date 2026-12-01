@@ -11,7 +11,8 @@ import Link from "next/link";
 import { Children, cloneElement, createElement, isValidElement, type AnchorHTMLAttributes, type ImgHTMLAttributes, type ReactElement, type ReactNode } from "react";
 import RenduBloc from "@/components/blocs/RenduBloc";
 import { contenuCourant, modeEdition } from "./courant";
-import { imageEffective, ROUTE_IMAGES } from "./images";
+import { imageEffective, ROUTE_IMAGES, styleCadre } from "./images";
+import { photoVoletImposee } from "./produits-domaines";
 import { ID_MEDIA, type BlocPerso } from "./types";
 
 /** `partage` : clé de l'image partagée quand elle diffère de `src` ; `false` : emplacement jamais remplacé « partout ». */
@@ -56,14 +57,18 @@ export function champs(route: string) {
   async function Img({ k, partage, style, className, ...props }: ImgProps) {
     const contenu = await contenuCourant();
     const cle = partage === false ? undefined : (partage ?? (typeof props.src === "string" ? props.src : undefined));
-    const { modif } = imageEffective(contenu.pages[route]?.images?.[k], cle !== undefined ? contenu.pages[ROUTE_IMAGES]?.images?.[cle] : undefined);
+    const effective = imageEffective(contenu.pages[route]?.images?.[k], cle !== undefined ? contenu.pages[ROUTE_IMAGES]?.images?.[cle] : undefined).modif;
+    /* image du volet d'un domaine sur une fiche produit : la photo choisie pour ce domaine l'emporte (voir produits-domaines.ts) */
+    const imposee = effective?.masquee === true ? null : photoVoletImposee(contenu.pages, route, k);
+    const modif = imposee === null ? effective : { ...effective, media: undefined, src: imposee.src };
+    const srcSetDomaine = imposee?.srcSet;
     const edition = await modeEdition();
     const repere = edition ? { "data-pim-r": route, "data-pim-k": k } : {};
-    /* Le cadre reste celui d'origine (largeur / hauteur). Une photo plus haute ou plus large est rognée, la page ne bouge pas. */
-    const cadre: ImgHTMLAttributes<HTMLImageElement>["style"] =
-      Number(props.width) > 0 && Number(props.height) > 0
-        ? { aspectRatio: `${Number(props.width)} / ${Number(props.height)}`, objectFit: /\bcontain\b/.test(className ?? "") ? "contain" : "cover", ...style }
-        : style;
+    /* Photo d'origine : rendu strictement celui du code (le CSS du site décide du cadrage).
+       Photo remplacée : elle garde le cadre d'origine (largeur / hauteur) ; plus haute ou plus large, elle est rognée
+       (logos : contenue), la page ne bouge pas. */
+    const remplacee = modif?.media !== undefined || modif?.src !== undefined;
+    const cadre: ImgHTMLAttributes<HTMLImageElement>["style"] = remplacee ? { ...styleCadre(props.width, props.height, className, typeof props.src === "string" ? props.src : ""), ...style } : style;
     if (modif?.masquee === true) {
       if (!edition) return null;
       return <img {...props} className={className} style={{ ...cadre, display: "none" }} alt={props.alt} {...repere} data-pim-retiree="1" />;
@@ -80,7 +85,7 @@ export function champs(route: string) {
       }
     } else if (modif.src !== undefined) {
       p.src = modif.src;
-      p.srcSet = undefined;
+      p.srcSet = srcSetDomaine !== undefined && p.srcSet !== undefined ? srcSetDomaine : undefined;
     }
     if (modif.alt !== undefined) p.alt = modif.alt;
     return <img {...p} {...repere} />;

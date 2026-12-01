@@ -291,7 +291,7 @@ export default function Page() {
               </div>
               <p className="copy"><T k="t57">Étanches IP65 en standard, testées pièce par pièce, de la petite à la grande série.</T></p>
             </div>
-            <div className="tiles">{" "}<Lien k="l14" className="tile" href="/pages/industrie/claviers/clavier-membrane"><Img k="i4" src="/img/pupitre-industriel.webp" srcSet="/img/pupitre-industriel-800.webp 800w, /img/pupitre-industriel.webp 1500w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Claviers à membrane, fabrication PIM Industrie" loading="lazy" width="1500" height="1049" /><span className="body">
+            <div className="tiles">{" "}<Lien k="l14" className="tile" href="/pages/industrie/claviers/clavier-membrane"><Img k="i4" src="/img/claviers-a-membrane-piece.webp" srcSet="/img/claviers-a-membrane-piece-800.webp 800w, /img/claviers-a-membrane-piece.webp 986w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier à membrane, fabrication PIM Industrie" loading="lazy" width="986" height="605" /><span className="body">
                   <h3><T k="t58">Claviers à membrane</T></h3>
                   <p><T k="t59">Plats, à coupelles, rétroéclairés, capacitifs : étanches et sur mesure.</T></p>
                   <span className="more"><T k="t60">Voir la fiche</T></span>
@@ -409,16 +409,16 @@ export default function Page() {
               <p className="lead"><T k="t120">Des industriels et des maisons du luxe.</T></p>
             </div>
             <div className="logos five">
-              <div><Img k="i12" src="/img/logos/logo-bosch.webp" alt="Bosch" loading="lazy" width="639" height="168" /></div>
-              <div><Img k="i13" src="/img/logos/logo-siemens.webp" alt="Siemens" loading="lazy" width="496" height="168" /></div>
-              <div><Img k="i14" src="/img/logos/logo-honeywell.webp" alt="Honeywell" loading="lazy" width="200" height="54" /></div>
-              <div><Img k="i15" src="/img/logos/logo-gaggenau.webp" alt="Gaggenau" loading="lazy" width="200" height="45" /></div>
-              <div><Img k="i16" src="/img/logos/logo-mettler-toledo.webp" alt="Mettler Toledo" loading="lazy" width="168" height="168" /></div>
-              <div><Img k="i17" src="/img/logos/logo-saia-burgess.webp" alt="Saia-Burgess" loading="lazy" width="200" height="53" /></div>
-              <div><Img k="i18" src="/img/logos/logo-meiko.webp" alt="Meiko" loading="lazy" width="170" height="168" /></div>
-              <div><Img k="i19" src="/img/logos/logo-chanel.webp" alt="Chanel" loading="lazy" width="249" height="168" /></div>
-              <div><Img k="i20" src="/img/logos/logo-guerlain.webp" alt="Guerlain" loading="lazy" width="250" height="168" /></div>
-              <div><Img k="i21" src="/img/logos/logo-hennessy.webp" alt="Hennessy" loading="lazy" width="207" height="168" /></div>
+              <div><Img k="i12" src="/img/logos/logo-bosch.webp" alt="Bosch" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i13" src="/img/logos/logo-siemens.webp" alt="Siemens" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i14" src="/img/logos/logo-honeywell.webp" alt="Honeywell" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i15" src="/img/logos/logo-gaggenau.webp" alt="Gaggenau" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i16" src="/img/logos/logo-mettler-toledo.webp" alt="Mettler Toledo" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i17" src="/img/logos/logo-saia-burgess.webp" alt="Saia-Burgess" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i18" src="/img/logos/logo-meiko.webp" alt="Meiko" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i19" src="/img/logos/logo-chanel.webp" alt="Chanel" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i20" src="/img/logos/logo-guerlain.webp" alt="Guerlain" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i21" src="/img/logos/logo-hennessy.webp" alt="Hennessy" loading="lazy" width="640" height="320" /></div>
             </div>
             <div className="actions" style={{ justifyContent: "center" }}><Lien k="l35" className="btn line" href="/pages/entreprise/references"><T k="t121">Voir nos réalisations</T></Lien></div>
           </div>

@@ -268,7 +268,7 @@ export default function Page() {
                     <p className="copy"><T k="t69">Notre système qualité est certifié ISO 9001 et nos contrôles suivent la norme NPI002 : chaque série est tracée jusqu’à l’expédition.</T></p>
                     <div className="actions"><a className="btn line" href="#parc-controle"><T k="t70">Voir le contrôle</T></a></div>
                   </div>
-                  <Img k="i7" src="/img/controle-qualite.webp" srcSet="/img/controle-qualite-800.webp 800w, /img/controle-qualite.webp 1152w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Contrôle qualité" loading="lazy" width="1152" height="864" />
+                  <Img k="i7" src="/img/controle-qualite.webp" srcSet="/img/controle-qualite-800.webp 800w, /img/controle-qualite.webp 1152w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Contrôle qualité" loading="lazy" width="1024" height="682" />
                 </div>
                 <div className="pr-panel" role="tabpanel" id="livraison" aria-labelledby="tab-livraison">
                   <div>
@@ -342,7 +342,7 @@ export default function Page() {
                   </div>
                 </article>
                 <article>
-                  <Img k="i12" src="/img/controle-qualite.webp" srcSet="/img/controle-qualite-800.webp 800w, /img/controle-qualite.webp 1152w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Test et contrôle" loading="lazy" width="1152" height="864" />
+                  <Img k="i12" src="/img/controle-qualite.webp" srcSet="/img/controle-qualite-800.webp 800w, /img/controle-qualite.webp 1152w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Test et contrôle" loading="lazy" width="1024" height="682" />
                   <div className="body">
                     <h3><T k="t110">Test et contrôle</T></h3>
                     <table className="kv">
@@ -501,7 +501,7 @@ export default function Page() {
                   </div>
                 </article>
                 <article>
-                  <Img k="i21" src="/img/controle-qualite.webp" srcSet="/img/controle-qualite-800.webp 800w, /img/controle-qualite.webp 1152w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Contrôle visuel" loading="lazy" width="1152" height="864" />
+                  <Img k="i21" src="/img/controle-qualite.webp" srcSet="/img/controle-qualite-800.webp 800w, /img/controle-qualite.webp 1152w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Contrôle visuel" loading="lazy" width="1024" height="682" />
                   <div className="body">
                     <h3><T k="t186">Contrôle visuel</T></h3>
                     <table className="kv">

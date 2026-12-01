@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
 import ServicesProduit from "@/components/ServicesProduit";
+import VoletsDomaines from "@/components/VoletsDomaines";
 import { seo } from "@/lib/contenu/seo";
 
 const ROUTE = "/pages/industrie/facade-metal";
@@ -287,6 +288,7 @@ export default function Page() {
                   <p><T k="t59">Plaque de conformité ou d’identification.</T>{" "}<Lien k="l12" className="link" href="/pages/industrie/domaines/domaine-transports"><T k="t60">Le domaine transports</T></Lien></p>
                 </div>
               </details>
+              <VoletsDomaines route={ROUTE} />
             </div>
           </div>
         </section>

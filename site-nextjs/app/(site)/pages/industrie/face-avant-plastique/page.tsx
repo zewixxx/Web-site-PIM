@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
 import ServicesProduit from "@/components/ServicesProduit";
+import VoletsDomaines from "@/components/VoletsDomaines";
 import { seo } from "@/lib/contenu/seo";
 
 const ROUTE = "/pages/industrie/face-avant-plastique";
@@ -266,6 +267,7 @@ export default function Page() {
                   <p><T k="t52">Une face avant résistante, avec le marquage utile à l’opérateur.</T>{" "}<Lien k="l10" className="link" href="/pages/industrie/domaines/domaine-transports"><T k="t53">Le domaine transports</T></Lien></p>
                 </div>
               </details>
+              <VoletsDomaines route={ROUTE} />
             </div>
           </div>
         </section>

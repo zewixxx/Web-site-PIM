@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
 import ServicesProduit from "@/components/ServicesProduit";
+import VoletsDomaines from "@/components/VoletsDomaines";
 import { seo } from "@/lib/contenu/seo";
 
 const ROUTE = "/pages/industrie/claviers/clavier-electroluminescent";
@@ -252,6 +253,7 @@ export default function Page() {
                   <p><T k="t45">La lampe imprimée éclaire la façade de façon uniforme, plane ou courbe.</T>{" "}<Lien k="l7" className="link" href="/pages/industrie/domaines/domaine-aeronautique"><T k="t46">Le domaine aéronautique et défense</T></Lien></p>
                 </div>
               </details>
+              <VoletsDomaines route={ROUTE} />
             </div>
           </div>
         </section>

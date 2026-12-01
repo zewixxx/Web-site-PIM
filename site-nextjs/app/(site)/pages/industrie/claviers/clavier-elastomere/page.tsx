@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
 import ServicesProduit from "@/components/ServicesProduit";
+import VoletsDomaines from "@/components/VoletsDomaines";
 import { seo } from "@/lib/contenu/seo";
 
 const ROUTE = "/pages/industrie/claviers/clavier-elastomere";
@@ -259,6 +260,7 @@ export default function Page() {
                   <p><T k="t48">Les touches en élastomère restent utilisables quand le poste est humide.</T>{" "}<Lien k="l8" className="link" href="/pages/industrie/domaines/domaine-nautique"><T k="t49">Le domaine nautique</T></Lien></p>
                 </div>
               </details>
+              <VoletsDomaines route={ROUTE} />
             </div>
           </div>
         </section>

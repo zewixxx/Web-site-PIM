@@ -357,7 +357,7 @@ export default function Page() {
           </div>
         </section>
         </Bloc>
-        <UsagesProduit items={[
+        <UsagesProduit route={ROUTE} items={[
           { id: "usage-medical", texte: "Le Lexan® forme une face lisse, résistante et simple à désinfecter.", img: { src: "/img/clavier-plat-realisation-pim-industrie.webp", srcSet: "/img/clavier-plat-realisation-pim-industrie-800.webp 800w, /img/clavier-plat-realisation-pim-industrie.webp 1600w", width: 1600, height: 898, alt: "Lexan, usage Médical" } },
           { id: "usage-automatisation", texte: "Il porte le décor du pupitre tout en restant fin et résistant aux rayures.", img: { src: "/img/faces-avant-plastique-fabrication-pim-industrie.webp", srcSet: "/img/faces-avant-plastique-fabrication-pim-industrie-800.webp 800w, /img/faces-avant-plastique-fabrication-pim-industrie.webp 1600w", width: 1600, height: 1600, alt: "Lexan, usage Automatisation" } },
           { id: "usage-machines", texte: "La face polycarbonate protège la commande de l’huile et des chocs.", img: { src: "/img/clavier-plat-realisation-pim-industrie.webp", srcSet: "/img/clavier-plat-realisation-pim-industrie-800.webp 800w, /img/clavier-plat-realisation-pim-industrie.webp 1600w", width: 1600, height: 898, alt: "Lexan, usage Machines-outils" } },

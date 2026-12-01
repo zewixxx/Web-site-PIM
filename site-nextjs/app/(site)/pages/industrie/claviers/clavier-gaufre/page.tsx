@@ -234,7 +234,7 @@ export default function Page() {
           </div>
         </section>
         </Bloc>
-        <UsagesProduit items={[
+        <UsagesProduit route={ROUTE} items={[
           { id: "usage-automatisation", texte: "Le relief guide le doigt sur le pupitre, même sans regarder les touches.", img: { src: "/img/clavier-membrane-de-contact.webp", srcSet: "/img/clavier-membrane-de-contact-800.webp 800w, /img/clavier-membrane-de-contact.webp 1535w", width: 1535, height: 1024, alt: "Clavier gaufré, usage Automatisation" } },
           { id: "usage-machines", texte: "Les touches en relief restent identifiables avec des gants, au poste machine.", img: { src: "/img/clavier-gaufre-touches-en-relief.webp", srcSet: "/img/clavier-gaufre-touches-en-relief-800.webp 800w, /img/clavier-gaufre-touches-en-relief.webp 1152w", width: 1152, height: 864, alt: "Clavier gaufré, usage Machines-outils" } },
           { id: "usage-medical", texte: "Le relief aide le geste, tout en gardant une face étanche et nettoyable.", img: { src: "/img/clavier-membrane-de-contact.webp", srcSet: "/img/clavier-membrane-de-contact-800.webp 800w, /img/clavier-membrane-de-contact.webp 1535w", width: 1535, height: 1024, alt: "Clavier gaufré, usage Médical" } },

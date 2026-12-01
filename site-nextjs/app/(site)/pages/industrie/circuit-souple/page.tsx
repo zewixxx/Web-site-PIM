@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
 import ServicesProduit from "@/components/ServicesProduit";
+import VoletsDomaines from "@/components/VoletsDomaines";
 import { seo } from "@/lib/contenu/seo";
 
 const ROUTE = "/pages/industrie/circuit-souple";
@@ -241,7 +242,7 @@ export default function Page() {
               <details id="usage-medical">
                 <summary><T k="t40">Médical</T></summary>
                 <div className="in">
-                  <Img k="i3" src="/img/electronique-imprimee-pose-composants.webp" srcSet="/img/electronique-imprimee-pose-composants-800.webp 800w, /img/electronique-imprimee-pose-composants.webp 1577w" sizes="(max-width: 900px) 480px, 300px" alt="Pose de composants sur un circuit souple, PIM Industrie" loading="lazy" width="1577" height="997" />
+                  <Img k="i3" src="/img/circuits-souples-usage-medical.webp" srcSet="/img/circuits-souples-usage-medical-800.webp 800w, /img/circuits-souples-usage-medical.webp 1280w" sizes="(max-width: 900px) 480px, 300px" alt="Circuits souples, usage Médical" loading="lazy" width="1280" height="720" />
                   <p><T k="t41">Le circuit souple relie le clavier à l’électronique de l’appareil, dans l’épaisseur disponible.</T>{" "}<Lien k="l6" className="link" href="/pages/industrie/domaines/domaine-medical"><T k="t42">Le domaine médical</T></Lien></p>
                 </div>
               </details>
@@ -259,6 +260,7 @@ export default function Page() {
                   <p><T k="t47">Encre argent, puis CMS et LED : le circuit porte l’électronique de l’interface.</T>{" "}<Lien k="l8" className="link" href="/pages/industrie/domaines/domaine-electronique"><T k="t48">Le domaine électronique</T></Lien></p>
                 </div>
               </details>
+              <VoletsDomaines route={ROUTE} />
             </div>
           </div>
         </section>

@@ -14,7 +14,8 @@ import RenduBloc, { type InfoPage } from "@/components/blocs/RenduBloc";
 import { appelerApi } from "@/lib/client/admin";
 import { confirmer } from "@/lib/client/dialogue";
 import { champsCommuns, donneesParDefaut, nouvelIdBloc, resumeBloc, TYPE_PAR_ID } from "@/lib/contenu/blocs";
-import { cleImage, imageEffective, srcAffichee } from "@/lib/contenu/images";
+import { cleImage, imageEffective, srcAffichee, styleCadre, type PorteeImage } from "@/lib/contenu/images";
+import { domaineDuVolet } from "@/lib/contenu/produits-domaines";
 import { lienValide } from "@/lib/contenu/liens";
 import type { ReglagesEffectifs } from "@/lib/contenu/reglages";
 import {
@@ -181,6 +182,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
   const depart = useRef(false);
   const [portee, setPortee] = useState<"partout" | "page">("partout");
   const [choixPage, setChoixPage] = useState(false);
+  const [menuAdmin, setMenuAdmin] = useState(false);
   /* emplacements dont l'image affichée au chargement n'est pas celle du code (pour savoir quoi rétablir dans l'aperçu) */
   /* images de l'aperçu dont l'éditeur a changé la source (suivi en mémoire : rien n'est ajouté au document de la page) */
   const touchees = useRef(new WeakSet<Element>());
@@ -440,6 +442,13 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
 
   const creee: MetaCreee | undefined = contenu.creee;
   const partagees = useMemo(() => contenu._partagees ?? {}, [contenu._partagees]);
+  /** Photo choisie pour un domaine : elle remplace l'image du volet de ce domaine sur la fiche. */
+  const avecVolet = (k: string, r: ReturnType<typeof imageEffective>): { modif: ImageModifiee | undefined; portee: PorteeImage | "domaine" } => {
+    const d = domaineDuVolet(route, k);
+    const e = d === null ? undefined : contenu.domaines?.[d.route];
+    if (r.portee === "retiree" || (e?.media === undefined && e?.src === undefined)) return r;
+    return { modif: { ...r.modif, media: e.media, src: e.media === undefined ? e.src : undefined }, portee: "domaine" };
+  };
   const majCreee = (partie: Partial<MetaCreee>) => modifier((c) => (c.creee === undefined ? c : { ...c, creee: { ...c.creee, ...partie } }));
 
   const defautTitreSeo = estCreee ? `${creee?.titre ?? page.libelle} | PIM Industrie` : (page.seo?.title ?? "");
@@ -476,7 +485,23 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
     partie: { media?: string | null; src?: string | null; alt?: string; masquee?: boolean | null; reinitialiser?: "page" | "partout" },
     ou: "partout" | "page" = "partout",
   ) =>
-    modifier((c) => {
+    modifier((c0) => {
+      let c = c0;
+      /* image du volet d'un domaine : la photo appartient au produit pour ce domaine (tuiles, Réalisations, volet) */
+      const volet = domaineDuVolet(route, champ.k);
+      if (volet !== null && (partie.media !== undefined || partie.src !== undefined || partie.reinitialiser !== undefined)) {
+        const domaines = { ...c.domaines };
+        const entree = { ...domaines[volet.route] };
+        delete entree.media;
+        delete entree.src;
+        if (typeof partie.media === "string") entree.media = partie.media;
+        else if (typeof partie.src === "string") entree.src = partie.src;
+        if (Object.keys(entree).length > 0) domaines[volet.route] = entree;
+        else delete domaines[volet.route];
+        c = { ...c, domaines: sansVide(domaines) };
+        if (c.domaines === undefined) delete c.domaines;
+        if (partie.reinitialiser === undefined) return c;
+      }
       const cle = cleImage(champ);
       const images = { ...c.images };
       const communes = { ...c._partagees };
@@ -908,7 +933,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
     const images = contenu.images ?? {};
     const communes = contenu._partagees ?? {};
     for (const champ of page.images) {
-      const { modif } = imageEffective(images[champ.k], communes[cleImage(champ)]);
+      const { modif } = avecVolet(champ.k, imageEffective(images[champ.k], communes[cleImage(champ)]));
       for (const el of elements("img", "pimK", champ.k) as HTMLImageElement[]) {
         if (modif?.masquee === true) {
           el.style.setProperty("display", "none", "important");
@@ -922,6 +947,11 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
           if (el.getAttribute("src") !== voulue) {
             el.removeAttribute("srcset");
             el.src = voulue;
+          }
+          const cadre = styleCadre(champ.width, champ.height, el.className, champ.src);
+          if (cadre.aspectRatio !== undefined && el.style.aspectRatio === "") {
+            el.style.aspectRatio = cadre.aspectRatio;
+            el.style.objectFit = cadre.objectFit ?? "cover";
           }
           touchees.current.add(el);
         } else if ((touchees.current.has(el) || modifieesAuChargement.current.has(champ.k)) && el.getAttribute("src") !== champ.src) {
@@ -1055,6 +1085,8 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
   const statut =
     message?.texte ?? (occupe ? "Enregistrement…" : modifie ? "Modifications non enregistrées" : jamaisPubliee ? "Brouillon enregistré, jamais publié" : nonPublie ? "Brouillon enregistré, pas encore publié" : "Page publiée, à jour");
 
+  const etatStatut = message?.type === "erreur" ? "erreur" : occupe ? "occupe" : modifie ? "modifie" : jamaisPubliee || nonPublie ? "brouillon" : "publie";
+
   const titreSeo = contenu.seo?.title ?? defautTitreSeo;
   const descriptionSeo = contenu.seo?.description ?? defautDescriptionSeo;
 
@@ -1074,6 +1106,17 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
       routeur.push("/admin/editer?page=" + encodeURIComponent(chemin));
     },
     [route, routeur],
+  );
+
+  /** Quitte l'éditeur vers un écran de l'administration, après avoir enregistré le brouillon. */
+  const sortirVers = useCallback(
+    async (href: string) => {
+      if (depart.current) return;
+      if (JSON.stringify(contenuRef.current) !== enregistreRef.current && !(await actions.current.enregistrer(true))) return;
+      depart.current = true;
+      routeur.push(href);
+    },
+    [routeur],
   );
 
   const editable = useCallback((href: string): string | null => {
@@ -1274,7 +1317,8 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
       if (champ === undefined) return null;
       const cle = cleImage(champ);
       const locale = contenu.images?.[champ.k];
-      const { modif, portee: etat } = imageEffective(locale, partagees[cle]);
+      const { modif, portee: etat } = avecVolet(champ.k, imageEffective(locale, partagees[cle]));
+      const voletDomaine = domaineDuVolet(route, champ.k);
       const autres = usages[cle] ?? [];
       const miniature = srcAffichee(modif, champ, true);
       const lien = selection.lien !== undefined ? champsLien.get(selection.lien) : undefined;
@@ -1292,8 +1336,18 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
           ) : (
             <>
               <img className="wpe-miniature" src={miniature} alt="" />
+              {voletDomaine !== null && (
+                <p className="wpe-note-domaine">
+                  Photo du volet « {voletDomaine.libelle} » : c’est aussi la photo de ce produit sur la page {voletDomaine.libelle} et dans les Réalisations filtrées.{" "}
+                  <Link href={"/admin/domaines?domaine=" + voletDomaine.cle} onClick={quitter}>
+                    Tous les produits de ce domaine
+                  </Link>
+                </p>
+              )}
               <p className={"wpe-portee " + etat}>
-                {etat === "partout"
+                {etat === "domaine"
+                  ? `Photo choisie pour le domaine ${voletDomaine?.libelle ?? ""}.`
+                  : etat === "partout"
                   ? autres.length > 0
                     ? `Photo remplacée sur toutes les pages qui l’affichent (${autres.length + 1}).`
                     : "Photo remplacée."
@@ -1355,6 +1409,11 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
                     title="Utilise cette photo sur toutes les pages qui affichent la même image"
                   >
                     Utiliser cette photo partout
+                  </button>
+                )}
+                {etat === "domaine" && (
+                  <button type="button" className="adm-btn" onClick={() => majImage(champ, { reinitialiser: "page" })}>
+                    Revenir à la photo d’origine du volet
                   </button>
                 )}
                 {etat === "partout" && (
@@ -1434,7 +1493,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
         </li>
       );
     }
-    const { modif, portee: etat } = imageEffective(contenu.images?.[c.k], partagees[cleImage(c)]);
+    const { modif, portee: etat } = avecVolet(c.k, imageEffective(contenu.images?.[c.k], partagees[cleImage(c)]));
     const retiree = etat === "retiree";
     const miniature = retiree ? "" : srcAffichee(modif, c, true);
     return (
@@ -1503,57 +1562,87 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
   return (
     <div className="wpe">
       <header className="wpe-haut">
-        <Link className="wpe-retour" href="/admin/pages" onClick={quitter} aria-label="Retour à la liste des pages" title="Retour à la liste des pages">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20v-2z" fill="currentColor" />
-          </svg>
-        </Link>
-        <div className="wpe-titre">
-          <button type="button" className="wpe-choix-page" aria-expanded={choixPage} aria-haspopup="dialog" onClick={() => setChoixPage((v) => !v)} title="Modifier une autre page">
-            <strong>{estCreee ? (creee?.titre ?? page.libelle) : page.libelle}</strong>
-            <span aria-hidden="true"> ▾</span>
-          </button>
-          <small>{route}</small>
-          {choixPage && <ChoixPage pages={pagesTriees} actuelle={route} onChoisir={(r) => void allerA(r)} onFermer={() => setChoixPage(false)} />}
-        </div>
-        <button type="button" className="wpe-icone" disabled={piles.passe === 0} onClick={annuler} title="Annuler (Ctrl+Z)" aria-label="Annuler la dernière modification">
-          ↶
-        </button>
-        <button type="button" className="wpe-icone" disabled={piles.futur === 0} onClick={retablir} title="Rétablir (Ctrl+Y)" aria-label="Rétablir">
-          ↷
-        </button>
-        <button type="button" className="adm-btn primaire wpe-ajout" onClick={() => setBibliotheque({})}>
-          + Bloc
-        </button>
-        <span className="adm-espace" />
-        <div className="wpe-appareils" role="group" aria-label="Taille de l’aperçu">
-          {(
-            [
-              ["ordinateur", "Ordinateur", "M4 5h16v11H4V5zm-2 13h20v2H2v-2z"],
-              ["tablette", "Tablette", "M6 2h12a1 1 0 011 1v18a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1zm1 2v14h10V4H7zm5 15.2a.9.9 0 100 1.8.9.9 0 000-1.8z"],
-              ["mobile", "Mobile", "M8 2h8a1 1 0 011 1v18a1 1 0 01-1 1H8a1 1 0 01-1-1V3a1 1 0 011-1zm1 2v13h6V4H9zm3 14.5a.9.9 0 100 1.8.9.9 0 000-1.8z"],
-            ] as const
-          ).map(([id, nom, d]) => (
-            <button key={id} type="button" className={appareil === id ? "actif" : undefined} aria-pressed={appareil === id} aria-label={nom} title={nom} onClick={() => setAppareil(id)}>
+        <div className="wpe-haut-gauche">
+          <div className="wpe-menu-admin">
+            <button type="button" className="wpe-retour" aria-expanded={menuAdmin} aria-haspopup="menu" onClick={() => setMenuAdmin((v) => !v)} title="Menu de l’administration">
               <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-                <path d={d} fill="currentColor" />
+                <path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+              <span className="sr">Menu de l’administration</span>
+            </button>
+            {menuAdmin && (
+              <MenuAdmin
+                onFermer={() => setMenuAdmin(false)}
+                onAller={(href) => {
+                  setMenuAdmin(false);
+                  void sortirVers(href);
+                }}
+              />
+            )}
+          </div>
+          <div className="wpe-titre">
+            <small className="wpe-rubrique">{estCreee ? creee?.groupe || (creee?.modele === "produit" ? "Produit" : "Page créée") : page.groupe}</small>
+            <button type="button" className="wpe-choix-page" aria-expanded={choixPage} aria-haspopup="dialog" onClick={() => setChoixPage((v) => !v)} title={"Modifier une autre page (actuellement " + route + ")"}>
+              <strong>{estCreee ? (creee?.titre ?? page.libelle) : page.libelle}</strong>
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-          ))}
+            {choixPage && <ChoixPage pages={pagesTriees} actuelle={route} onChoisir={(r) => void allerA(r)} onFermer={() => setChoixPage(false)} />}
+          </div>
         </div>
-        <span className="adm-espace" />
-        <span className={"wpe-statut" + (message?.type === "erreur" ? " erreur" : "")} role="status" aria-live="polite">
-          {statut}
-        </span>
-        <button type="button" className="adm-btn" disabled={occupe || !modifie} onClick={() => void enregistrer()}>
-          Enregistrer
-        </button>
-        <a className="adm-btn" href={urlApercu} target="_blank" rel="noopener">
-          Aperçu ↗<span className="sr"> (nouvel onglet)</span>
-        </a>
-        <button type="button" className="adm-btn primaire" disabled={occupe} onClick={() => void publier()}>
-          Publier
-        </button>
+
+        <div className="wpe-haut-centre">
+          <div className="wpe-groupe-boutons" role="group" aria-label="Historique">
+            <button type="button" disabled={piles.passe === 0} onClick={annuler} title="Annuler (Ctrl+Z)" aria-label="Annuler la dernière modification">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 14L4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <button type="button" disabled={piles.futur === 0} onClick={retablir} title="Rétablir (Ctrl+Y)" aria-label="Rétablir">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 14l5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div className="wpe-appareils" role="group" aria-label="Taille de l’aperçu">
+            {(
+              [
+                ["ordinateur", "Ordinateur", "M4 5h16v11H4V5zm-2 13h20v2H2v-2z"],
+                ["tablette", "Tablette", "M6 2h12a1 1 0 011 1v18a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1zm1 2v14h10V4H7zm5 15.2a.9.9 0 100 1.8.9.9 0 000-1.8z"],
+                ["mobile", "Mobile", "M8 2h8a1 1 0 011 1v18a1 1 0 01-1 1H8a1 1 0 01-1-1V3a1 1 0 011-1zm1 2v13h6V4H9zm3 14.5a.9.9 0 100 1.8.9.9 0 000-1.8z"],
+              ] as const
+            ).map(([id, nom, d]) => (
+              <button key={id} type="button" className={appareil === id ? "actif" : undefined} aria-pressed={appareil === id} aria-label={nom} title={nom} onClick={() => setAppareil(id)}>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={d} fill="currentColor" />
+                </svg>
+              </button>
+            ))}
+          </div>
+          <button type="button" className="adm-btn wpe-ajout" onClick={() => setBibliotheque({})}>
+            <span aria-hidden="true">+</span> Bloc
+          </button>
+        </div>
+
+        <div className="wpe-haut-droite">
+          <span className={"wpe-statut " + etatStatut} role="status" aria-live="polite" title={statut}>
+            <span className="pastille" aria-hidden="true" />
+            <span className="texte">{statut}</span>
+          </span>
+          <a className="wpe-icone-lien" href={urlApercu} target="_blank" rel="noopener" title="Voir la page dans un nouvel onglet">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <span className="sr">Voir la page (nouvel onglet)</span>
+          </a>
+          <button type="button" className="adm-btn" disabled={occupe || !modifie} onClick={() => void enregistrer()} title="Enregistrer le brouillon (Ctrl+S)">
+            Enregistrer
+          </button>
+          <button type="button" className="adm-btn primaire" disabled={occupe} onClick={() => void publier()}>
+            Publier
+          </button>
+        </div>
       </header>
 
       <div className="wpe-corps">
@@ -1899,6 +1988,46 @@ function ChoixPage({ pages, actuelle, onChoisir, onFermer }: { pages: InfoPage[]
         ))}
         {liste.length === 0 && <p className="adm-note">Aucune page trouvée.</p>}
       </div>
+    </div>
+  );
+}
+
+const RUBRIQUES_ADMIN: [string, string][] = [
+  ["/admin", "Tableau de bord"],
+  ["/admin/pages", "Toutes les pages"],
+  ["/admin/produits", "Produits"],
+  ["/admin/medias", "Médias"],
+  ["/admin/apparence", "Menu et apparence"],
+  ["/admin/versions", "Versions"],
+];
+
+/** Menu de l'administration ouvert depuis l'éditeur (le brouillon est enregistré avant de partir). */
+function MenuAdmin({ onFermer, onAller }: { onFermer: () => void; onAller: (href: string) => void }) {
+  const boite = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const dehors = (e: MouseEvent) => {
+      if (boite.current !== null && !boite.current.contains(e.target as Node) && !(e.target as Element | null)?.closest?.(".wpe-retour")) onFermer();
+    };
+    const echap = (e: KeyboardEvent) => e.key === "Escape" && onFermer();
+    document.addEventListener("mousedown", dehors);
+    document.addEventListener("keydown", echap);
+    return () => {
+      document.removeEventListener("mousedown", dehors);
+      document.removeEventListener("keydown", echap);
+    };
+  }, [onFermer]);
+  return (
+    <div className="wpe-menu-liste" role="menu" ref={boite}>
+      <p className="wpe-pages-groupe">Administration</p>
+      {RUBRIQUES_ADMIN.map(([href, libelle]) => (
+        <button key={href} type="button" role="menuitem" onClick={() => onAller(href)}>
+          {libelle}
+        </button>
+      ))}
+      <hr />
+      <a role="menuitem" href="/" target="_blank" rel="noopener">
+        Voir le site ↗
+      </a>
     </div>
   );
 }

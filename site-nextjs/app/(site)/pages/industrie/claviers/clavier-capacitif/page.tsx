@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
 import ServicesProduit from "@/components/ServicesProduit";
+import VoletsDomaines from "@/components/VoletsDomaines";
 import { seo } from "@/lib/contenu/seo";
 
 const ROUTE = "/pages/industrie/claviers/clavier-capacitif";
@@ -260,6 +261,7 @@ export default function Page() {
                   <p><T k="t50">La commande capacitive s’intègre au circuit souple, sans contact mécanique.</T>{" "}<Lien k="l8" className="link" href="/pages/industrie/domaines/domaine-electronique"><T k="t51">Le domaine électronique</T></Lien></p>
                 </div>
               </details>
+              <VoletsDomaines route={ROUTE} />
             </div>
           </div>
         </section>

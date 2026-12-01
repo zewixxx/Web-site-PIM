@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
 import ServicesProduit from "@/components/ServicesProduit";
+import VoletsDomaines from "@/components/VoletsDomaines";
 import { seo } from "@/lib/contenu/seo";
 
 const ROUTE = "/pages/industrie/claviers/clavier-afficheur-7-segments";
@@ -251,6 +252,7 @@ export default function Page() {
                   <p><T k="t43">L’afficheur donne une valeur lue directement sur le clavier, en moins de 2 mm.</T>{" "}<Lien k="l7" className="link" href="/pages/industrie/domaines/domaine-automatisation"><T k="t44">Le domaine automatisation</T></Lien></p>
                 </div>
               </details>
+              <VoletsDomaines route={ROUTE} />
             </div>
           </div>
         </section>

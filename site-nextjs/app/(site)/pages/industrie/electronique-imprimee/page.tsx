@@ -239,7 +239,7 @@ export default function Page() {
           </div>
         </section>
         </Bloc>
-        <UsagesProduit items={[
+        <UsagesProduit route={ROUTE} items={[
           { id: "usage-electronique", texte: "Encres conductrices, capteurs et CMS tiennent sur le film, dans l’épaisseur disponible.", img: { src: "/img/electronique-imprimee-pose-composants.webp", srcSet: "/img/electronique-imprimee-pose-composants-800.webp 800w, /img/electronique-imprimee-pose-composants.webp 1577w", width: 1577, height: 997, alt: "Électronique imprimée, usage Électronique" } },
           { id: "usage-medical", texte: "Le support souple épouse l’appareil et reste compatible avec une face nettoyable.", img: { src: "/img/controle-dun-circuit-souple-dans-latelier-pim.webp", srcSet: "/img/controle-dun-circuit-souple-dans-latelier-pim-800.webp 800w, /img/controle-dun-circuit-souple-dans-latelier-pim.webp 1600w", width: 1600, height: 1067, alt: "Électronique imprimée, usage Médical" } },
           { id: "usage-automobile", texte: "Le circuit imprimé suit une forme libre, là où une carte rigide ne passe pas.", img: { src: "/img/electronique-imprimee-pose-composants.webp", srcSet: "/img/electronique-imprimee-pose-composants-800.webp 800w, /img/electronique-imprimee-pose-composants.webp 1577w", width: 1577, height: 997, alt: "Électronique imprimée, usage Automobile" } },

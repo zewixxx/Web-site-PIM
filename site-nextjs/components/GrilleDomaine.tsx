@@ -1,82 +1,67 @@
-/* Grille « produits adaptés » d’une page domaine : les tuiles d’origine, moins celles retirées depuis l’admin,
-   plus les produits ajoutés. Une photo choisie sur le produit remplace celle de la tuile. */
+/* Grille « produits adaptés » d'une page domaine. Tous les produits présents dans ce domaine (voir
+   lib/contenu/produits-domaines.ts) : d'abord les tuiles prévues dans le code (titre et texte modifiables dans l'éditeur),
+   puis les autres produits du domaine. Chaque tuile montre la photo du produit pour ce domaine et ouvre la fiche
+   sur le volet de ce domaine. */
 import Link from "next/link";
 import { champs } from "@/lib/contenu/champs";
 import { contenuCourant } from "@/lib/contenu/courant";
-import { imageEffective, ROUTE_IMAGES } from "@/lib/contenu/images";
+import { DOMAINE_PAR_ROUTE } from "@/lib/contenu/domaines";
+import { libelleProduit, produitDansDomaine, routesProduits, type ProduitDansDomaine } from "@/lib/contenu/produits-domaines";
 import { tuilesDomaines, type TuileDomaine } from "@/lib/contenu/tuiles-domaines";
-import { manifeste } from "@/lib/server/contenu";
-
-function srcMedia(id: string, largeur: number): { src: string; srcSet?: string } {
-  const base = `/media/${id}`;
-  return largeur > 800 ? { src: `${base}.webp`, srcSet: `${base}-800.webp 800w, ${base}.webp ${Math.min(1600, largeur)}w` } : { src: `${base}.webp` };
-}
 
 export default async function GrilleDomaine({ route }: { route: string }) {
   const { T, Img } = champs(route);
   const pages = (await contenuCourant()).pages;
+  const domaine = DOMAINE_PAR_ROUTE.get(route);
+  if (domaine === undefined) return null;
   const prevues = tuilesDomaines[route] ?? [];
   const deja = new Set(prevues.map((t) => t.produit));
 
-  const ajoutes = Object.entries(pages)
-    .filter(([r, page]) => {
-      const lien = page.domaines?.[route];
-      const connue = manifeste[r] !== undefined || page.creee !== undefined;
-      return lien !== undefined && lien.absent !== true && !deja.has(r) && connue && page.masquee !== true;
-    })
-    .sort((a, b) => (manifeste[a[0]]?.libelle ?? a[1].creee?.titre ?? a[0]).localeCompare(manifeste[b[0]]?.libelle ?? b[1].creee?.titre ?? b[0], "fr"));
+  const autres = routesProduits(pages)
+    .filter((r) => !deja.has(r))
+    .map((r) => ({ route: r, infos: produitDansDomaine(pages, r, domaine) }))
+    .filter((p) => p.infos.present)
+    .sort((a, b) => libelleProduit(pages, a.route).localeCompare(libelleProduit(pages, b.route), "fr"));
 
   return (
     <div className="tiles">
       {prevues.map((t) => {
-        const page = pages[t.produit];
-        if (page?.masquee === true || page?.domaines?.[route]?.absent === true) return null;
-        return <TuilePrevue key={t.produit} tuile={t} media={page?.domaines?.[route]?.media} T={T} Img={Img} />;
+        const infos = produitDansDomaine(pages, t.produit, domaine);
+        if (!infos.present) return null;
+        return <TuilePrevue key={t.produit} tuile={t} infos={infos} T={T} Img={Img} />;
       })}
-      {ajoutes.map(([r, page]) => {
-        const fiche = manifeste[r];
-        const libelle = fiche?.libelle ?? page.creee?.titre ?? r;
-        const premiere = fiche?.images[0];
-        const principale = premiere !== undefined ? imageEffective(page.images?.[premiere.k], pages[ROUTE_IMAGES]?.images?.[premiere.src]).modif : undefined;
-        const media = page.domaines?.[route]?.media ?? principale?.media;
-        const photo = media !== undefined ? srcMedia(media, premiere?.width ?? 1600) : principale?.src !== undefined ? { src: principale.src } : null;
-        const imageCreee = photo === null && page.creee?.image !== undefined ? page.creee.image : null;
-        return (
-          <Link className="tile" href={r} key={r}>
-            {photo !== null ? (
-              <img src={photo.src} srcSet={photo.srcSet} alt={premiere?.alt ?? libelle} width={premiere?.width ?? 1600} height={premiere?.height ?? 1200} loading="lazy" />
-            ) : imageCreee !== null ? (
-              <img src={imageCreee} alt={libelle} width={1600} height={1200} loading="lazy" />
-            ) : (
-              premiere !== undefined && <img src={premiere.src} alt={premiere.alt} width={premiere.width} height={premiere.height} loading="lazy" />
-            )}
-            <span className="body">
-              <h3>{libelle}</h3>
-              {page.creee?.resume !== undefined && page.creee.resume !== "" && <p>{page.creee.resume}</p>}
-              <span className="more">Voir la fiche</span>
-            </span>
-          </Link>
-        );
-      })}
+      {autres.map(({ route: r, infos }) => (
+        <Link className="tile" href={infos.href} key={r}>
+          {infos.photo !== null && <img src={infos.photo.src} srcSet={infos.photo.srcSet} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt={infos.photo.alt} width={infos.photo.width} height={infos.photo.height} loading="lazy" style={{ aspectRatio: "4 / 3", objectFit: "cover" }} />}
+          <span className="body">
+            <h3>{libelleProduit(pages, r)}</h3>
+            <p>{infos.texte.valeur}</p>
+            <span className="more">Voir la fiche</span>
+          </span>
+        </Link>
+      ))}
     </div>
   );
 }
 
-function TuilePrevue({
-  tuile,
-  media,
-  T,
-  Img,
-}: {
-  tuile: TuileDomaine;
-  media: string | undefined;
-  T: ReturnType<typeof champs>["T"];
-  Img: ReturnType<typeof champs>["Img"];
-}) {
-  const photo = media !== undefined ? srcMedia(media, tuile.image.width) : null;
+function TuilePrevue({ tuile, infos, T, Img }: { tuile: TuileDomaine; infos: ProduitDansDomaine; T: ReturnType<typeof champs>["T"]; Img: ReturnType<typeof champs>["Img"] }) {
+  /* photo d'origine de la tuile seulement si le produit n'a aucune photo pour ce domaine */
+  const photo = infos.photo;
+  const propre = photo !== null && photo.src !== tuile.image.src;
   return (
-    <Link className="tile" href={tuile.href}>
-      <Img k={tuile.image.k} partage={photo !== null ? false : tuile.image.cle} src={photo?.src ?? tuile.image.src} srcSet={photo?.srcSet ?? tuile.image.srcSet} sizes={tuile.image.sizes} alt={tuile.image.alt} width={tuile.image.width} height={tuile.image.height} loading="lazy" />
+    <Link className="tile" href={infos.href}>
+      <Img
+        k={tuile.image.k}
+        partage={propre ? false : tuile.image.cle}
+        src={propre ? photo.src : tuile.image.src}
+        srcSet={propre ? photo.srcSet : tuile.image.srcSet}
+        sizes={tuile.image.sizes ?? "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw"}
+        alt={propre ? photo.alt : tuile.image.alt}
+        width={tuile.image.width}
+        height={tuile.image.height}
+        loading="lazy"
+        style={propre ? { aspectRatio: `${tuile.image.width} / ${tuile.image.height}`, objectFit: "cover" } : undefined}
+      />
       <span className="body">
         <h3>
           <T k={tuile.titre.k}>{tuile.titre.defaut}</T>

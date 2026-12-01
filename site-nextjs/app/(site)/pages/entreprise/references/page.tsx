@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import DonneesDomaines from "@/components/DonneesDomaines";
 import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
@@ -195,6 +196,7 @@ export default function Page() {
         <section className="plain tight">
           <div className="wrap">
             <h2 className="sr"><T k="t17">Les réalisations</T></h2>
+            <DonneesDomaines />
             <div className="tiles folio"><Lien k="l2" className="tile" href="/pages/industrie/claviers/clavier-plat" data-cat="claviers industrie" data-domaine="medical automatisation machines nautique transports"><Img k="i1" src="/img/creations/IMG_1665-clavier-chronoflo-2.webp" srcSet="/img/creations/IMG_1665-clavier-chronoflo-2-800.webp 800w, /img/creations/IMG_1665-clavier-chronoflo-2.webp 1448w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier plat ChronoFLO, fabriqué par PIM Industrie" loading="lazy" width="1448" height="1086" /><span className="body">
                   <h3><T k="t18">Clavier plat</T></h3>
                   <p><T k="t19">Membrane plate et étiquette interchangeable, pour un pupitre lisible et facile à mettre à jour.</T></p>
@@ -223,7 +225,7 @@ export default function Page() {
                   <h3><T k="t36">Face avant plastique</T></h3>
                   <p><T k="t37">Sérigraphie, reliefs et fenêtres sur un support découpé au format de la machine.</T></p>
                   <span className="more"><T k="t38">Voir la fiche</T></span>
-                </span></Lien><Lien k="l9" className="tile" href="/pages/industrie/facade-metal" data-cat="facades industrie" data-domaine="automobile aeronautique machines transports"><Img k="i8" src="/img/facades-et-plaques-metal-fabrication-pim-industrie.webp" srcSet="/img/facades-et-plaques-metal-fabrication-pim-industrie-800.webp 800w, /img/facades-et-plaques-metal-fabrication-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Plaque métal gravée, fabriqué par PIM Industrie" loading="lazy" width="1600" height="1600" /><span className="body">
+                </span></Lien><Lien k="l9" className="tile" href="/pages/industrie/facade-metal" data-cat="facades industrie" data-domaine="automobile aeronautique machines transports"><Img k="i8" src="/img/facades-et-plaques-metal-fabrication-pim-industrie.webp" srcSet="/img/facades-et-plaques-metal-fabrication-pim-industrie-800.webp 800w, /img/facades-et-plaques-metal-fabrication-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Plaque métal gravée, fabriquée par PIM Industrie" loading="lazy" width="1600" height="1600" /><span className="body">
                   <h3><T k="t39">Plaque métal gravée</T></h3>
                   <p><T k="t40">Plaque constructeur, d’identification ou de conformité, gravée au laser et découpée.</T></p>
                   <span className="more"><T k="t41">Voir la fiche</T></span>
@@ -243,7 +245,7 @@ export default function Page() {
                   <h3><T k="t51">PLV et présentoir</T></h3>
                   <p><T k="t52">Présentoir et habillage pour le lieu de vente.</T></p>
                   <span className="more"><T k="t53">Voir la fiche</T></span>
-                </span></Lien><Lien k="l14" className="tile" href="/pages/luxe/plv-lumineuse" data-cat="plv luxe" data-domaine=""><Img k="i13" src="/img/coffret-eclaire-realisation-pim-industrie.webp" srcSet="/img/coffret-eclaire-realisation-pim-industrie-800.webp 800w, /img/coffret-eclaire-realisation-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="PLV lumineuse, fabriqué par PIM Industrie" loading="lazy" width="1600" height="900" /><span className="body">
+                </span></Lien><Lien k="l14" className="tile" href="/pages/luxe/plv-lumineuse" data-cat="plv luxe" data-domaine=""><Img k="i13" src="/img/coffret-eclaire-realisation-pim-industrie.webp" srcSet="/img/coffret-eclaire-realisation-pim-industrie-800.webp 800w, /img/coffret-eclaire-realisation-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="PLV lumineuse, fabriquée par PIM Industrie" loading="lazy" width="1600" height="900" /><span className="body">
                   <h3><T k="t54">PLV lumineuse</T></h3>
                   <p><T k="t55">Coffret éclairé pour mettre une bouteille en avant.</T></p>
                   <span className="more"><T k="t56">Voir la fiche</T></span>
@@ -255,7 +257,7 @@ export default function Page() {
                   <h3><T k="t63">Inserts pour flacons</T></h3>
                   <p><T k="t64">Pièces métal imprimées et découpées pour parfums et cosmétiques.</T></p>
                   <span className="more"><T k="t65">Voir la fiche</T></span>
-                </span></Lien><Lien k="l18" className="tile" href="/pages/luxe/domage-resine" data-cat="etiquettes luxe" data-domaine=""><Img k="i17" src="/img/dome-resine-tigre.webp" srcSet="/img/dome-resine-tigre-800.webp 800w, /img/dome-resine-tigre.webp 900w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Pièce dômée, fabriqué par PIM Industrie" loading="lazy" width="900" height="900" /><span className="body">
+                </span></Lien><Lien k="l18" className="tile" href="/pages/luxe/domage-resine" data-cat="etiquettes luxe" data-domaine=""><Img k="i17" src="/img/dome-resine-tigre.webp" srcSet="/img/dome-resine-tigre-800.webp 800w, /img/dome-resine-tigre.webp 900w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Pièce dômée, fabriquée par PIM Industrie" loading="lazy" width="900" height="900" /><span className="body">
                   <h3><T k="t66">Dômage résine</T></h3>
                   <p><T k="t67">Résine transparente qui donne volume et brillance.</T></p>
                   <span className="more"><T k="t68">Voir la fiche</T></span>
@@ -276,23 +278,23 @@ export default function Page() {
               <h2><T k="t76">Ils nous font confiance</T></h2>
             </div>
             <div className="logos">
-              <div><Img k="i19" src="/img/logos/logo-bosch.webp" alt="Bosch" loading="lazy" width="639" height="168" /></div>
-              <div><Img k="i20" src="/img/logos/logo-siemens.webp" alt="Siemens" loading="lazy" width="496" height="168" /></div>
-              <div><Img k="i21" src="/img/logos/logo-honeywell.webp" alt="Honeywell" loading="lazy" width="200" height="54" /></div>
-              <div><Img k="i22" src="/img/logos/logo-gaggenau.webp" alt="Gaggenau" loading="lazy" width="200" height="45" /></div>
-              <div><Img k="i23" src="/img/logos/logo-mettler-toledo.webp" alt="Mettler Toledo" loading="lazy" width="168" height="168" /></div>
-              <div><Img k="i24" src="/img/logos/logo-saia-burgess.webp" alt="Saia-Burgess" loading="lazy" width="200" height="53" /></div>
-              <div><Img k="i25" src="/img/logos/logo-meiko.webp" alt="Meiko" loading="lazy" width="170" height="168" /></div>
-              <div><Img k="i26" src="/img/logos/logo-stago.webp" alt="Stago" loading="lazy" width="178" height="168" /></div>
-              <div><Img k="i27" src="/img/logos/logo-rafi.webp" alt="Rafi" loading="lazy" width="210" height="139" /></div>
-              <div><Img k="i28" src="/img/logos/logo-drinkotec.webp" alt="Drinkotec" loading="lazy" width="140" height="168" /></div>
-              <div><Img k="i29" src="/img/logos/logo-salomon.webp" alt="Salomon" loading="lazy" width="265" height="168" /></div>
-              <div><Img k="i30" src="/img/logos/logo-chanel.webp" alt="Chanel" loading="lazy" width="249" height="168" /></div>
-              <div><Img k="i31" src="/img/logos/logo-guerlain.webp" alt="Guerlain" loading="lazy" width="250" height="168" /></div>
-              <div><Img k="i32" src="/img/logos/logo-hennessy.webp" alt="Hennessy" loading="lazy" width="207" height="168" /></div>
-              <div><Img k="i33" src="/img/logos/logo-devaux.webp" alt="Devaux" loading="lazy" width="157" height="168" /></div>
-              <div><Img k="i34" src="/img/logos/logo-pere-magloire.webp" alt="Père Magloire" loading="lazy" width="163" height="168" /></div>
-              <div><Img k="i35" src="/img/logos/logo-calvados-boulard.webp" alt="Calvados Boulard" loading="lazy" width="202" height="168" /></div>
+              <div><Img k="i19" src="/img/logos/logo-bosch.webp" alt="Bosch" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i20" src="/img/logos/logo-siemens.webp" alt="Siemens" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i21" src="/img/logos/logo-honeywell.webp" alt="Honeywell" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i22" src="/img/logos/logo-gaggenau.webp" alt="Gaggenau" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i23" src="/img/logos/logo-mettler-toledo.webp" alt="Mettler Toledo" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i24" src="/img/logos/logo-saia-burgess.webp" alt="Saia-Burgess" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i25" src="/img/logos/logo-meiko.webp" alt="Meiko" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i26" src="/img/logos/logo-stago.webp" alt="Stago" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i27" src="/img/logos/logo-rafi.webp" alt="Rafi" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i28" src="/img/logos/logo-drinkotec.webp" alt="Drinkotec" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i29" src="/img/logos/logo-salomon.webp" alt="Salomon" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i30" src="/img/logos/logo-chanel.webp" alt="Chanel" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i31" src="/img/logos/logo-guerlain.webp" alt="Guerlain" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i32" src="/img/logos/logo-hennessy.webp" alt="Hennessy" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i33" src="/img/logos/logo-devaux.webp" alt="Devaux" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i34" src="/img/logos/logo-pere-magloire.webp" alt="Père Magloire" loading="lazy" width="640" height="320" /></div>
+              <div><Img k="i35" src="/img/logos/logo-calvados-boulard.webp" alt="Calvados Boulard" loading="lazy" width="640" height="320" /></div>
             </div>
             <p className="note center" style={{ marginTop: "22px" }}><T k="t77">Des études de cas détaillées (le besoin, la solution, le résultat) viendront compléter cette page.</T></p>
           </div>

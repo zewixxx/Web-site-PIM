@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
 import ServicesProduit from "@/components/ServicesProduit";
+import VoletsDomaines from "@/components/VoletsDomaines";
 import { seo } from "@/lib/contenu/seo";
 
 const ROUTE = "/pages/industrie/claviers/clavier-membrane";
@@ -321,6 +322,7 @@ export default function Page() {
                   <p><T k="t107">Sur un équipement de transport, le clavier reste étanche et lisible ; la plaque d’identification complète la traçabilité.</T>{" "}<Lien k="l23" className="link" href="/pages/industrie/domaines/domaine-transports"><T k="t108">Le domaine transports</T></Lien></p>
                 </div>
               </details>
+              <VoletsDomaines route={ROUTE} />
             </div>
           </div>
         </section>

@@ -880,10 +880,10 @@
    {
     "k": "i4",
     "bloc": "b8",
-    "src": "/img/pupitre-industriel.webp",
-    "alt": "Claviers à membrane, fabrication PIM Industrie",
-    "width": 1500,
-    "height": 1049
+    "src": "/img/claviers-a-membrane-piece.webp",
+    "alt": "Clavier à membrane, fabrication PIM Industrie",
+    "width": 986,
+    "height": 605
    },
    {
     "k": "i5",
@@ -946,80 +946,80 @@
     "bloc": "b12",
     "src": "/img/logos/logo-bosch.webp",
     "alt": "Bosch",
-    "width": 639,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i13",
     "bloc": "b12",
     "src": "/img/logos/logo-siemens.webp",
     "alt": "Siemens",
-    "width": 496,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i14",
     "bloc": "b12",
     "src": "/img/logos/logo-honeywell.webp",
     "alt": "Honeywell",
-    "width": 200,
-    "height": 54
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i15",
     "bloc": "b12",
     "src": "/img/logos/logo-gaggenau.webp",
     "alt": "Gaggenau",
-    "width": 200,
-    "height": 45
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i16",
     "bloc": "b12",
     "src": "/img/logos/logo-mettler-toledo.webp",
     "alt": "Mettler Toledo",
-    "width": 168,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i17",
     "bloc": "b12",
     "src": "/img/logos/logo-saia-burgess.webp",
     "alt": "Saia-Burgess",
-    "width": 200,
-    "height": 53
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i18",
     "bloc": "b12",
     "src": "/img/logos/logo-meiko.webp",
     "alt": "Meiko",
-    "width": 170,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i19",
     "bloc": "b12",
     "src": "/img/logos/logo-chanel.webp",
     "alt": "Chanel",
-    "width": 249,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i20",
     "bloc": "b12",
     "src": "/img/logos/logo-guerlain.webp",
     "alt": "Guerlain",
-    "width": 250,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i21",
     "bloc": "b12",
     "src": "/img/logos/logo-hennessy.webp",
     "alt": "Hennessy",
-    "width": 207,
-    "height": 168
+    "width": 640,
+    "height": 320
    }
   ],
   "liens": [
@@ -4037,8 +4037,8 @@
     "bloc": "b3",
     "src": "/img/controle-qualite.webp",
     "alt": "Contrôle qualité",
-    "width": 1152,
-    "height": 864
+    "width": 1024,
+    "height": 682
    },
    {
     "k": "i8",
@@ -4077,8 +4077,8 @@
     "bloc": "b4",
     "src": "/img/controle-qualite.webp",
     "alt": "Test et contrôle",
-    "width": 1152,
-    "height": 864
+    "width": 1024,
+    "height": 682
    },
    {
     "k": "i13",
@@ -4149,8 +4149,8 @@
     "bloc": "b4",
     "src": "/img/controle-qualite.webp",
     "alt": "Contrôle visuel",
-    "width": 1152,
-    "height": 864
+    "width": 1024,
+    "height": 682
    }
   ],
   "liens": [
@@ -4752,7 +4752,7 @@
     "k": "i8",
     "bloc": "b3",
     "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie.webp",
-    "alt": "Plaque métal gravée, fabriqué par PIM Industrie",
+    "alt": "Plaque métal gravée, fabriquée par PIM Industrie",
     "width": 1600,
     "height": 1600
    },
@@ -4792,7 +4792,7 @@
     "k": "i13",
     "bloc": "b3",
     "src": "/img/coffret-eclaire-realisation-pim-industrie.webp",
-    "alt": "PLV lumineuse, fabriqué par PIM Industrie",
+    "alt": "PLV lumineuse, fabriquée par PIM Industrie",
     "width": 1600,
     "height": 900
    },
@@ -4816,7 +4816,7 @@
     "k": "i17",
     "bloc": "b3",
     "src": "/img/dome-resine-tigre.webp",
-    "alt": "Pièce dômée, fabriqué par PIM Industrie",
+    "alt": "Pièce dômée, fabriquée par PIM Industrie",
     "width": 900,
     "height": 900
    },
@@ -4833,136 +4833,136 @@
     "bloc": "b4",
     "src": "/img/logos/logo-bosch.webp",
     "alt": "Bosch",
-    "width": 639,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i20",
     "bloc": "b4",
     "src": "/img/logos/logo-siemens.webp",
     "alt": "Siemens",
-    "width": 496,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i21",
     "bloc": "b4",
     "src": "/img/logos/logo-honeywell.webp",
     "alt": "Honeywell",
-    "width": 200,
-    "height": 54
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i22",
     "bloc": "b4",
     "src": "/img/logos/logo-gaggenau.webp",
     "alt": "Gaggenau",
-    "width": 200,
-    "height": 45
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i23",
     "bloc": "b4",
     "src": "/img/logos/logo-mettler-toledo.webp",
     "alt": "Mettler Toledo",
-    "width": 168,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i24",
     "bloc": "b4",
     "src": "/img/logos/logo-saia-burgess.webp",
     "alt": "Saia-Burgess",
-    "width": 200,
-    "height": 53
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i25",
     "bloc": "b4",
     "src": "/img/logos/logo-meiko.webp",
     "alt": "Meiko",
-    "width": 170,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i26",
     "bloc": "b4",
     "src": "/img/logos/logo-stago.webp",
     "alt": "Stago",
-    "width": 178,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i27",
     "bloc": "b4",
     "src": "/img/logos/logo-rafi.webp",
     "alt": "Rafi",
-    "width": 210,
-    "height": 139
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i28",
     "bloc": "b4",
     "src": "/img/logos/logo-drinkotec.webp",
     "alt": "Drinkotec",
-    "width": 140,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i29",
     "bloc": "b4",
     "src": "/img/logos/logo-salomon.webp",
     "alt": "Salomon",
-    "width": 265,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i30",
     "bloc": "b4",
     "src": "/img/logos/logo-chanel.webp",
     "alt": "Chanel",
-    "width": 249,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i31",
     "bloc": "b4",
     "src": "/img/logos/logo-guerlain.webp",
     "alt": "Guerlain",
-    "width": 250,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i32",
     "bloc": "b4",
     "src": "/img/logos/logo-hennessy.webp",
     "alt": "Hennessy",
-    "width": 207,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i33",
     "bloc": "b4",
     "src": "/img/logos/logo-devaux.webp",
     "alt": "Devaux",
-    "width": 157,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i34",
     "bloc": "b4",
     "src": "/img/logos/logo-pere-magloire.webp",
     "alt": "Père Magloire",
-    "width": 163,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i35",
     "bloc": "b4",
     "src": "/img/logos/logo-calvados-boulard.webp",
     "alt": "Calvados Boulard",
-    "width": 202,
-    "height": 168
+    "width": 640,
+    "height": 320
    }
   ],
   "liens": [
@@ -5475,10 +5475,10 @@
    {
     "k": "i3",
     "bloc": "b5",
-    "src": "/img/electronique-imprimee-pose-composants.webp",
-    "alt": "Pose de composants sur un circuit souple, PIM Industrie",
-    "width": 1577,
-    "height": 997
+    "src": "/img/circuits-souples-usage-medical.webp",
+    "alt": "Circuits souples, usage Médical",
+    "width": 1280,
+    "height": 720
    },
    {
     "k": "i4",
@@ -16099,10 +16099,10 @@
    {
     "k": "i4",
     "bloc": "b4",
-    "src": "/img/electronique-imprimee-pose-composants.webp",
-    "alt": "Pose de composants sur un circuit imprimé souple",
-    "width": 1577,
-    "height": 997
+    "src": "/img/electronique-imprimee-fabrication-pim-industrie.webp",
+    "alt": "Pistes conductrices imprimées sur film, PIM Industrie",
+    "width": 1600,
+    "height": 900
    },
    {
     "k": "i5",
@@ -21570,48 +21570,48 @@
     "bloc": "b9",
     "src": "/img/logos/logo-chanel.webp",
     "alt": "Chanel",
-    "width": 249,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i13",
     "bloc": "b9",
     "src": "/img/logos/logo-guerlain.webp",
     "alt": "Guerlain",
-    "width": 250,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i14",
     "bloc": "b9",
     "src": "/img/logos/logo-hennessy.webp",
     "alt": "Hennessy",
-    "width": 207,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i15",
     "bloc": "b9",
     "src": "/img/logos/logo-devaux.webp",
     "alt": "Devaux",
-    "width": 157,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i16",
     "bloc": "b9",
     "src": "/img/logos/logo-pere-magloire.webp",
     "alt": "Père Magloire",
-    "width": 163,
-    "height": 168
+    "width": 640,
+    "height": 320
    },
    {
     "k": "i17",
     "bloc": "b9",
     "src": "/img/logos/logo-calvados-boulard.webp",
     "alt": "Calvados Boulard",
-    "width": 202,
-    "height": 168
+    "width": 640,
+    "height": 320
    }
   ],
   "liens": [

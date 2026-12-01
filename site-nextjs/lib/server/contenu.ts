@@ -7,7 +7,9 @@ import { readFile, readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import { nouvelIdBloc } from "@/lib/contenu/blocs";
 import { blocsDuGabarit, blocsFicheProduit } from "@/lib/contenu/gabarits";
+import { DOMAINE_PAR_CLE } from "@/lib/contenu/domaines";
 import { cleImage, ROUTE_IMAGES } from "@/lib/contenu/images";
+import { produitDansDomaine, routesProduits } from "@/lib/contenu/produits-domaines";
 import { compterLiens, idMedia, imageValide, lienValide, renommerRoute, routeCreeeValide } from "@/lib/contenu/liens";
 import { tuilesDomaines } from "@/lib/contenu/tuiles-domaines";
 import manifesteBrut from "@/lib/contenu/manifeste.json";
@@ -22,6 +24,7 @@ import {
   ROUTE_REGLAGES,
   type Contenu,
   type ContenuPage,
+  type DomaineProduit,
   type ImageModifiee,
   type Manifeste,
   type ModelePage,
@@ -408,9 +411,12 @@ export async function normaliserPage(brut: unknown, page: PageManifeste, existan
     const domaines: NonNullable<ContenuPage["domaines"]> = {};
     for (const [route, v] of Object.entries(brut.domaines)) {
       if (!connus.has(route) || !estObjet(v)) continue;
-      const entree: { media?: string; absent?: boolean } = {};
+      const entree: DomaineProduit = {};
       if (typeof v.media === "string" && ID_MEDIA.test(v.media) && (await mediaExiste(v.media))) entree.media = v.media;
+      else if (typeof v.src === "string" && imageValide(v.src) !== "" && !v.src.startsWith("/media/") && (await existeImage(v.src))) entree.src = v.src;
       if (v.absent === true) entree.absent = true;
+      const texte = nettoyerTexte(v.texte, LONGUEUR_TEXTE_MAX)?.trim();
+      if (texte) entree.texte = texte;
       domaines[route] = entree;
     }
     if (Object.keys(domaines).length > 0) sortie.domaines = domaines;
@@ -784,5 +790,64 @@ export function restaurer(nom: string): Promise<boolean> {
     const ancien = normaliserContenu(JSON.parse(await readFile(path.join(dossierHistorique(), nom), "utf8")));
     await ecrireContenu("brouillon", ancien);
     return true;
+  });
+}
+
+/* ---------- Produits × domaines (Administration › Produits par domaine) ---------- */
+
+export type ChangementDomaine = { action: "presence"; present: boolean } | { action: "photo"; media?: string; src?: string } | { action: "texte"; valeur: string };
+
+/** Règle la présence, la photo ou le texte d'un produit pour un domaine, dans le brouillon. Renvoie un message si refusé. */
+export function modifierProduitDomaine(produit: string, cleDomaine: string, changement: ChangementDomaine): Promise<string | null> {
+  return serialiser(async () => {
+    const brouillon = structuredClone(await lireBrouillon());
+    const domaine = DOMAINE_PAR_CLE.get(cleDomaine);
+    if (domaine === undefined) return "Domaine inconnu.";
+    if (!routesProduits(brouillon.pages).includes(produit)) return "Produit inconnu.";
+    const infos = produitDansDomaine(brouillon.pages, produit, domaine);
+    const page: ContenuPage = { ...(brouillon.pages[produit] ?? {}) };
+    const domaines = { ...(page.domaines ?? {}) };
+    const entree: DomaineProduit = { ...(domaines[domaine.route] ?? {}) };
+
+    if (changement.action === "presence") {
+      if (changement.present || !infos.prevu) delete entree.absent;
+      else entree.absent = true;
+    } else if (changement.action === "photo") {
+      delete entree.media;
+      delete entree.src;
+      if (changement.media !== undefined) {
+        if (!ID_MEDIA.test(changement.media) || !(await mediaExiste(changement.media))) return "Image introuvable.";
+        entree.media = changement.media;
+      } else if (changement.src !== undefined) {
+        const src = imageValide(changement.src);
+        if (src === "" || src.startsWith("/media/") || !(await existeImage(src))) return "Image introuvable.";
+        entree.src = src;
+      }
+    } else {
+      const valeur = nettoyerTexte(changement.valeur, LONGUEUR_TEXTE_MAX)?.trim() ?? "";
+      if (infos.texte.k !== undefined) {
+        /* volet écrit dans le code de la fiche : c'est son texte qui change (aussi modifiable dans l'éditeur) */
+        const textes = { ...(page.textes ?? {}) };
+        if (valeur === "" || valeur === infos.texte.defaut) delete textes[infos.texte.k];
+        else textes[infos.texte.k] = valeur;
+        if (Object.keys(textes).length > 0) page.textes = textes;
+        else delete page.textes;
+      } else if (valeur === "" || valeur === infos.texte.defaut) delete entree.texte;
+      else entree.texte = valeur;
+    }
+
+    for (const cle of Object.keys(entree) as (keyof DomaineProduit)[]) if (entree[cle] === undefined) delete entree[cle];
+    /* Produit prévu par le code : l'entrée ne sert qu'à le retirer ou à régler sa photo / son texte.
+       Produit ajouté depuis l'administration : c'est l'entrée qui le rend présent (la retirer le sort du domaine). */
+    const presentApres = changement.action === "presence" ? changement.present : infos.present;
+    const garder = !infos.prevu ? presentApres : Object.keys(entree).length > 0;
+    if (garder) domaines[domaine.route] = entree;
+    else delete domaines[domaine.route];
+    if (Object.keys(domaines).length > 0) page.domaines = domaines;
+    else delete page.domaines;
+    if (pageVide(page)) delete brouillon.pages[produit];
+    else brouillon.pages[produit] = page;
+    await ecrireContenu("brouillon", brouillon);
+    return null;
   });
 }

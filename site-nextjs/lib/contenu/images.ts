@@ -32,6 +32,15 @@ export function imageEffective(locale: ImageModifiee | undefined, partagee: Imag
   return { modif: undefined, portee: "origine" };
 }
 
+/** Cadre imposé à une photo remplacée : les proportions de l'emplacement d'origine, photo rognée (ou contenue pour un logo). */
+export function styleCadre(largeur: unknown, hauteur: unknown, classe: string | undefined, srcOrigine: string): { aspectRatio?: string; objectFit?: "cover" | "contain" } {
+  const l = Number(largeur);
+  const h = Number(hauteur);
+  if (!(l > 0 && h > 0)) return {};
+  const contenir = /\bcontain\b/.test(classe ?? "") || srcOrigine.startsWith("/img/logos/");
+  return { aspectRatio: `${l} / ${h}`, objectFit: contenir ? "contain" : "cover" };
+}
+
 /** Adresse à afficher pour un emplacement (miniature de l'administration ou aperçu). */
 export function srcAffichee(modif: ImageModifiee | undefined, champ: Pick<ChampImage, "src" | "width">, miniature = false): string {
   if (modif?.media !== undefined) return `/media/${modif.media}${miniature && champ.width > 800 ? "-800" : ""}.webp`;

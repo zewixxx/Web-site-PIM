@@ -1,0 +1,993 @@
+{
+ "/pages/industrie/circuit-souple": {
+  "libelle": "Circuit souple, circuit imprimé flexible",
+  "base": {
+   "k": "i1",
+   "src": "/img/circuit-souple-film-en-main.webp",
+   "alt": "Circuit souple tenu en main, réalisation PIM Industrie",
+   "width": 1386,
+   "height": 1135
+  },
+  "section": true,
+  "volets": {
+   "medical": {
+    "image": {
+     "k": "i3",
+     "src": "/img/circuits-souples-usage-medical.webp",
+     "alt": "Circuits souples, usage Médical",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t41",
+     "defaut": "Le circuit souple relie le clavier à l’électronique de l’appareil, dans l’épaisseur disponible."
+    }
+   },
+   "automobile": {
+    "image": {
+     "k": "i4",
+     "src": "/img/circuits-souples-usage-automobile.webp",
+     "alt": "Circuits souples, usage Automobile",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t44",
+     "defaut": "Le circuit suit la forme du boîtier quand une carte rigide ne passe pas."
+    }
+   },
+   "electronique": {
+    "image": {
+     "k": "i5",
+     "src": "/img/circuits-souples-usage-electronique.webp",
+     "alt": "Circuits souples, usage Électronique",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t47",
+     "defaut": "Encre argent, puis CMS et LED : le circuit porte l’électronique de l’interface."
+    }
+   }
+  },
+  "realisations": [
+   "automobile",
+   "electronique"
+  ],
+  "tuiles": [
+   "automobile",
+   "electronique",
+   "medical"
+  ]
+ },
+ "/pages/industrie/claviers/clavier-afficheur-7-segments": {
+  "libelle": "Clavier avec afficheur 7 segments sur mesure",
+  "base": {
+   "k": "i1",
+   "src": "/img/afficheur-7-segments-realisation-pim-industrie.webp",
+   "alt": "Afficheur 7 segments, réalisation PIM Industrie",
+   "width": 900,
+   "height": 900
+  },
+  "section": true,
+  "volets": {
+   "automatisation": {
+    "image": {
+     "k": "i2",
+     "src": "/img/afficheur-7-segments-realisation-pim-industrie.webp",
+     "alt": "Afficheur 7 segments, usage Automatisation",
+     "width": 900,
+     "height": 900
+    },
+    "texte": {
+     "k": "t43",
+     "defaut": "L’afficheur donne une valeur lue directement sur le clavier, en moins de 2 mm."
+    }
+   }
+  },
+  "realisations": [],
+  "tuiles": [
+   "automatisation"
+  ]
+ },
+ "/pages/industrie/claviers/clavier-capacitif": {
+  "libelle": "Clavier capacitif tactile sur mesure",
+  "base": {
+   "k": "i1",
+   "src": "/img/clavier-capacitif-fabrication-pim-industrie.webp",
+   "alt": "Clavier capacitif, réalisation PIM Industrie",
+   "width": 900,
+   "height": 900
+  },
+  "section": true,
+  "volets": {
+   "medical": {
+    "image": {
+     "k": "i2",
+     "src": "/img/clavier-capacitif-usage-medical.webp",
+     "alt": "Clavier capacitif, usage Médical",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t47",
+     "defaut": "Sans pièce mobile, la façade reste lisse et simple à nettoyer."
+    }
+   },
+   "electronique": {
+    "image": {
+     "k": "i3",
+     "src": "/img/clavier-capacitif-usage-electronique.webp",
+     "alt": "Clavier capacitif, usage Électronique",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t50",
+     "defaut": "La commande capacitive s’intègre au circuit souple, sans contact mécanique."
+    }
+   }
+  },
+  "realisations": [],
+  "tuiles": [
+   "electronique",
+   "medical"
+  ]
+ },
+ "/pages/industrie/claviers/clavier-coupelles": {
+  "libelle": "Clavier à coupelles (dômes métal) sur mesure",
+  "base": {
+   "k": "i1",
+   "src": "/img/clavier-a-coupelles-realisation-pim-industrie.webp",
+   "alt": "Clavier à coupelles, réalisation PIM Industrie",
+   "width": 1600,
+   "height": 900
+  },
+  "section": true,
+  "volets": {
+   "automatisation": {
+    "image": {
+     "k": "i2",
+     "src": "/img/clavier-a-coupelles-usage-automatisation.webp",
+     "alt": "Clavier à coupelles, usage Automatisation",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t45",
+     "defaut": "Le clic confirme la touche, même avec des gants ou sans regarder l’écran."
+    }
+   }
+  },
+  "realisations": [
+   "automatisation",
+   "machines"
+  ],
+  "tuiles": [
+   "automatisation"
+  ]
+ },
+ "/pages/industrie/claviers/clavier-elastomere": {
+  "libelle": "Clavier silicone (élastomère) sur mesure",
+  "base": {
+   "k": "i1",
+   "src": "/img/clavier-elastomere-fabrication-pim-industrie.webp",
+   "alt": "Clavier élastomère, réalisation PIM Industrie",
+   "width": 1600,
+   "height": 900
+  },
+  "section": true,
+  "volets": {
+   "machines": {
+    "image": {
+     "k": "i3",
+     "src": "/img/clavier-elastomere-fabrication-pim-industrie.webp",
+     "alt": "Clavier élastomère, usage Machines-outils",
+     "width": 1600,
+     "height": 900
+    },
+    "texte": {
+     "k": "t45",
+     "defaut": "Le silicone encaisse les sollicitations d’une commande de machine."
+    }
+   },
+   "nautique": {
+    "image": {
+     "k": "i2",
+     "src": "/img/clavier-elastomere-usage-nautique.webp",
+     "alt": "Clavier élastomère, usage Nautique",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t48",
+     "defaut": "Les touches en élastomère restent utilisables quand le poste est humide."
+    }
+   }
+  },
+  "realisations": [],
+  "tuiles": [
+   "machines",
+   "nautique"
+  ]
+ },
+ "/pages/industrie/claviers/clavier-electroluminescent": {
+  "libelle": "Clavier électroluminescent sur mesure",
+  "base": {
+   "k": "i1",
+   "src": "/img/clavier-electroluminescent-realisation-pim-industrie.webp",
+   "alt": "Clavier électroluminescent, réalisation PIM Industrie",
+   "width": 1600,
+   "height": 1192
+  },
+  "section": true,
+  "volets": {
+   "aeronautique": {
+    "image": {
+     "k": "i2",
+     "src": "/img/clavier-electroluminescent-realisation-pim-industrie.webp",
+     "alt": "Clavier électroluminescent, usage Aéronautique et défense",
+     "width": 1600,
+     "height": 1192
+    },
+    "texte": {
+     "k": "t45",
+     "defaut": "La lampe imprimée éclaire la façade de façon uniforme, plane ou courbe."
+    }
+   }
+  },
+  "realisations": [],
+  "tuiles": [
+   "aeronautique"
+  ]
+ },
+ "/pages/industrie/claviers/clavier-etanche": {
+  "libelle": "Clavier étanche IP65 sur mesure",
+  "base": {
+   "k": "i1",
+   "src": "/img/clavier-etanche-ip65-fabrication-pim-industrie.webp",
+   "alt": "Clavier étanche IP65, réalisation PIM Industrie",
+   "width": 1600,
+   "height": 1600
+  },
+  "section": true,
+  "volets": {
+   "medical": {
+    "image": {
+     "k": "i2",
+     "src": "/img/clavier-etanche-ip65-usage-medical.webp",
+     "alt": "Clavier étanche IP65, usage Médical",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t41",
+     "defaut": "Les appareils désinfectés demandent une face fermée : l’étanchéité limite les infiltrations au nettoyage."
+    }
+   },
+   "machines": {
+    "image": {
+     "k": "i3",
+     "src": "/img/clavier-etanche-ip65-usage-machines-outils.webp",
+     "alt": "Clavier étanche IP65, usage Machines-outils",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t44",
+     "defaut": "Huile, poussière, nettoyage : la face étanche protège la commande de la machine."
+    }
+   },
+   "nautique": {
+    "image": {
+     "k": "i4",
+     "src": "/img/clavier-etanche-ip65-usage-nautique.webp",
+     "alt": "Clavier étanche IP65, usage Nautique",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t47",
+     "defaut": "C’est la pièce retenue dès que le poste prend les embruns ou les jets d’eau."
+    }
+   },
+   "transports": {
+    "image": {
+     "k": "i5",
+     "src": "/img/clavier-etanche-ip65-usage-transports.webp",
+     "alt": "Clavier étanche IP65, usage Transports",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t50",
+     "defaut": "La face étanche supporte les lavages et les projections."
+    }
+   }
+  },
+  "realisations": [],
+  "tuiles": [
+   "machines",
+   "medical",
+   "nautique",
+   "transports"
+  ]
+ },
+ "/pages/industrie/claviers/clavier-gaufre": {
+  "libelle": "Clavier gaufré : touches en relief",
+  "base": {
+   "k": "i1",
+   "src": "/img/creations/IMG_1677-detail-des-touches-telemecanique.webp",
+   "alt": "Touches en relief d’un clavier gaufré, PIM Industrie",
+   "width": 1086,
+   "height": 1448
+  },
+  "section": true,
+  "volets": {
+   "automatisation": {
+    "image": {
+     "src": "/img/clavier-membrane-de-contact.webp",
+     "alt": "Clavier gaufré, usage Automatisation",
+     "width": 1535,
+     "height": 1024
+    },
+    "texte": {
+     "defaut": "Le relief guide le doigt sur le pupitre, même sans regarder les touches."
+    }
+   },
+   "machines": {
+    "image": {
+     "src": "/img/clavier-gaufre-touches-en-relief.webp",
+     "alt": "Clavier gaufré, usage Machines-outils",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "defaut": "Les touches en relief restent identifiables avec des gants, au poste machine."
+    }
+   },
+   "medical": {
+    "image": {
+     "src": "/img/clavier-membrane-de-contact.webp",
+     "alt": "Clavier gaufré, usage Médical",
+     "width": 1535,
+     "height": 1024
+    },
+    "texte": {
+     "defaut": "Le relief aide le geste, tout en gardant une face étanche et nettoyable."
+    }
+   }
+  },
+  "realisations": [
+   "automatisation",
+   "machines"
+  ],
+  "tuiles": [
+   "automatisation"
+  ]
+ },
+ "/pages/industrie/claviers/clavier-membrane": {
+  "libelle": "Clavier à membrane, clavier souple",
+  "base": {
+   "k": "i1",
+   "src": "/img/claviers-a-membrane-piece.webp",
+   "alt": "Claviers à membrane, réalisation PIM Industrie",
+   "width": 986,
+   "height": 605
+  },
+  "section": true,
+  "volets": {
+   "medical": {
+    "image": {
+     "k": "i3",
+     "src": "/img/claviers-a-membrane-usage-medical.webp",
+     "alt": "Claviers à membrane, usage Médical",
+     "width": 1280,
+     "height": 720,
+     "commeBandeau": true
+    },
+    "texte": {
+     "k": "t86",
+     "defaut": "Sur un appareil médical, le clavier se nettoie, épouse le boîtier et reste étanche. Chaque pièce est testée avant de partir."
+    }
+   },
+   "aeronautique": {
+    "image": {
+     "k": "i4",
+     "src": "/img/claviers-a-membrane-usage-aeronautique-et-defense.webp",
+     "alt": "Claviers à membrane, usage Aéronautique et défense",
+     "width": 1280,
+     "height": 720,
+     "commeBandeau": true
+    },
+    "texte": {
+     "k": "t89",
+     "defaut": "Pour un équipement exposé, le clavier reste fin et lisible. Rétroéclairage ou électroluminescence s’ajoutent quand le poste manque de lumière."
+    }
+   },
+   "automobile": {
+    "image": {
+     "k": "i5",
+     "src": "/img/claviers-a-membrane-usage-automobile.webp",
+     "alt": "Claviers à membrane, usage Automobile",
+     "width": 1280,
+     "height": 720,
+     "commeBandeau": true
+    },
+    "texte": {
+     "k": "t92",
+     "defaut": "Le clavier habille une commande d’équipement ou d’atelier : faible épaisseur, forme libre, décor imprimé."
+    }
+   },
+   "automatisation": {
+    "image": {
+     "k": "i6",
+     "src": "/img/claviers-a-membrane-usage-automatisation.webp",
+     "alt": "Claviers à membrane, usage Automatisation",
+     "width": 1280,
+     "height": 720,
+     "commeBandeau": true
+    },
+    "texte": {
+     "k": "t95",
+     "defaut": "Sur un pupitre, le clavier porte le clic des coupelles, un afficheur ou un rétroéclairage, selon le geste de l’opérateur."
+    }
+   },
+   "machines": {
+    "image": {
+     "k": "i7",
+     "src": "/img/claviers-a-membrane-usage-machines-outils.webp",
+     "alt": "Claviers à membrane, usage Machines-outils",
+     "width": 1280,
+     "height": 720,
+     "commeBandeau": true
+    },
+    "texte": {
+     "k": "t98",
+     "defaut": "Le clavier pilote la machine. Il côtoie souvent la plaque constructeur, dans une façade étanche."
+    }
+   },
+   "nautique": {
+    "image": {
+     "k": "i8",
+     "src": "/img/claviers-a-membrane-usage-nautique.webp",
+     "alt": "Claviers à membrane, usage Nautique",
+     "width": 1280,
+     "height": 720,
+     "commeBandeau": true
+    },
+    "texte": {
+     "k": "t101",
+     "defaut": "En milieu humide, le clavier reste étanche et lisible sur un pupitre de bord."
+    }
+   },
+   "electronique": {
+    "image": {
+     "k": "i9",
+     "src": "/img/claviers-a-membrane-usage-electronique.webp",
+     "alt": "Claviers à membrane, usage Électronique",
+     "width": 1280,
+     "height": 720,
+     "commeBandeau": true
+    },
+    "texte": {
+     "k": "t104",
+     "defaut": "Le clavier et le circuit souple forment un seul ensemble ; LED et CMS peuvent être intégrés."
+    }
+   },
+   "transports": {
+    "image": {
+     "k": "i10",
+     "src": "/img/claviers-a-membrane-usage-transports.webp",
+     "alt": "Claviers à membrane, usage Transports",
+     "width": 1280,
+     "height": 720,
+     "commeBandeau": true
+    },
+    "texte": {
+     "k": "t107",
+     "defaut": "Sur un équipement de transport, le clavier reste étanche et lisible ; la plaque d’identification complète la traçabilité."
+    }
+   }
+  },
+  "realisations": [],
+  "tuiles": [
+   "aeronautique",
+   "automobile",
+   "electronique",
+   "machines",
+   "medical"
+  ]
+ },
+ "/pages/industrie/claviers/clavier-plat": {
+  "libelle": "Clavier plat, clavier Lexan sur mesure",
+  "base": {
+   "k": "i1",
+   "src": "/img/creations/IMG_1665-clavier-chronoflo-2.webp",
+   "alt": "Clavier plat ChronoFLO, réalisation PIM Industrie",
+   "width": 1448,
+   "height": 1086
+  },
+  "section": true,
+  "volets": {
+   "medical": {
+    "image": {
+     "src": "/img/clavier-plat-realisation-pim-industrie.webp",
+     "alt": "Clavier plat, usage Médical",
+     "width": 1600,
+     "height": 898
+    },
+    "texte": {
+     "defaut": "La face plate se nettoie d’un geste et reste étanche sur un appareil désinfecté."
+    }
+   },
+   "automatisation": {
+    "image": {
+     "src": "/img/clavier-plat-realisation-pim-industrie.webp",
+     "alt": "Clavier plat, usage Automatisation",
+     "width": 1600,
+     "height": 898
+    },
+    "texte": {
+     "defaut": "Le clavier plat habille un pupitre : faible épaisseur, forme libre, décor imprimé."
+    }
+   },
+   "electronique": {
+    "image": {
+     "src": "/img/clavier-plat-realisation-pim-industrie.webp",
+     "alt": "Clavier plat, usage Électronique",
+     "width": 1600,
+     "height": 898
+    },
+    "texte": {
+     "defaut": "Il se combine au circuit souple et aux composants posés sur le film."
+    }
+   },
+   "machines": {
+    "image": {
+     "src": "/img/clavier-plat-realisation-pim-industrie.webp",
+     "alt": "Clavier plat, usage Machines-outils",
+     "width": 1600,
+     "height": 898
+    },
+    "texte": {
+     "defaut": "IP65 en standard, il protège la commande de l’huile et de la poussière."
+    }
+   },
+   "transports": {
+    "image": {
+     "src": "/img/clavier-plat-realisation-pim-industrie.webp",
+     "alt": "Clavier plat, usage Transports",
+     "width": 1600,
+     "height": 898
+    },
+    "texte": {
+     "defaut": "La face fermée supporte les lavages et les projections."
+    }
+   }
+  },
+  "realisations": [
+   "medical",
+   "automatisation",
+   "machines",
+   "nautique",
+   "transports"
+  ],
+  "tuiles": []
+ },
+ "/pages/industrie/claviers/clavier-retroeclaire": {
+  "libelle": "Clavier rétroéclairé LED sur mesure",
+  "base": {
+   "k": "i1",
+   "src": "/img/clavier-retroeclaire-fabrication-pim-industrie.webp",
+   "alt": "Clavier rétroéclairé, réalisation PIM Industrie",
+   "width": 900,
+   "height": 900
+  },
+  "section": true,
+  "volets": {
+   "aeronautique": {
+    "image": {
+     "k": "i2",
+     "src": "/img/clavier-retroeclaire-usage-aeronautique-et-defense.webp",
+     "alt": "Clavier rétroéclairé, usage Aéronautique et défense",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t43",
+     "defaut": "Les touches restent lisibles dans un poste sombre."
+    }
+   },
+   "automatisation": {
+    "image": {
+     "k": "i3",
+     "src": "/img/clavier-retroeclaire-usage-automatisation.webp",
+     "alt": "Clavier rétroéclairé, usage Automatisation",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t46",
+     "defaut": "Le rétroéclairage guide l’opérateur quand l’atelier est peu éclairé."
+    }
+   },
+   "nautique": {
+    "image": {
+     "k": "i4",
+     "src": "/img/clavier-retroeclaire-usage-nautique.webp",
+     "alt": "Clavier rétroéclairé, usage Nautique",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t49",
+     "defaut": "De nuit, sur un pupitre de bord, symboles et touches restent visibles."
+    }
+   },
+   "transports": {
+    "image": {
+     "k": "i5",
+     "src": "/img/clavier-retroeclaire-usage-transports.webp",
+     "alt": "Clavier rétroéclairé, usage Transports",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t52",
+     "defaut": "La commande reste lisible dans une cabine ou un local technique."
+    }
+   }
+  },
+  "realisations": [
+   "aeronautique",
+   "automatisation",
+   "nautique",
+   "transports"
+  ],
+  "tuiles": [
+   "aeronautique",
+   "automatisation",
+   "nautique",
+   "transports"
+  ]
+ },
+ "/pages/industrie/electronique-imprimee": {
+  "libelle": "Électronique imprimée sur support souple",
+  "base": {
+   "k": "i1",
+   "src": "/img/creations/IMG_1669-film-pim-en-forme-de-main.webp",
+   "alt": "Film imprimé en forme de main, PIM Industrie",
+   "width": 1448,
+   "height": 1086
+  },
+  "section": true,
+  "volets": {
+   "electronique": {
+    "image": {
+     "src": "/img/electronique-imprimee-pose-composants.webp",
+     "alt": "Électronique imprimée, usage Électronique",
+     "width": 1577,
+     "height": 997
+    },
+    "texte": {
+     "defaut": "Encres conductrices, capteurs et CMS tiennent sur le film, dans l’épaisseur disponible."
+    }
+   },
+   "medical": {
+    "image": {
+     "src": "/img/controle-dun-circuit-souple-dans-latelier-pim.webp",
+     "alt": "Électronique imprimée, usage Médical",
+     "width": 1600,
+     "height": 1067
+    },
+    "texte": {
+     "defaut": "Le support souple épouse l’appareil et reste compatible avec une face nettoyable."
+    }
+   },
+   "automobile": {
+    "image": {
+     "src": "/img/electronique-imprimee-pose-composants.webp",
+     "alt": "Électronique imprimée, usage Automobile",
+     "width": 1577,
+     "height": 997
+    },
+    "texte": {
+     "defaut": "Le circuit imprimé suit une forme libre, là où une carte rigide ne passe pas."
+    }
+   }
+  },
+  "realisations": [
+   "electronique"
+  ],
+  "tuiles": [
+   "electronique"
+  ]
+ },
+ "/pages/industrie/facade-metal": {
+  "libelle": "Plaque constructeur et façade métal",
+  "base": {
+   "k": "i1",
+   "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp",
+   "alt": "Façades et plaques métal, réalisation PIM Industrie",
+   "width": 1213,
+   "height": 925
+  },
+  "section": true,
+  "volets": {
+   "aeronautique": {
+    "image": {
+     "k": "i3",
+     "src": "/img/facades-et-plaques-metal-usage-aeronautique-et-defense.webp",
+     "alt": "Façades et plaques métal, usage Aéronautique et défense",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t47",
+     "defaut": "Façade ou insert métal pour identifier un équipement et habiller une face exposée."
+    }
+   },
+   "automobile": {
+    "image": {
+     "k": "i4",
+     "src": "/img/facades-et-plaques-metal-usage-automobile.webp",
+     "alt": "Façades et plaques métal, usage Automobile",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t50",
+     "defaut": "Plaque d’identification ou habillage métal d’une pièce."
+    }
+   },
+   "machines": {
+    "image": {
+     "k": "i5",
+     "src": "/img/facades-et-plaques-metal-usage-machines-outils.webp",
+     "alt": "Façades et plaques métal, usage Machines-outils",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t53",
+     "defaut": "Plaque constructeur, d’outillage ou de conformité : l’identité de la machine."
+    }
+   },
+   "nautique": {
+    "image": {
+     "k": "i7",
+     "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie.webp",
+     "alt": "Façades et plaques métal, usage Nautique",
+     "width": 1600,
+     "height": 1600
+    },
+    "texte": {
+     "k": "t56",
+     "defaut": "Plaque métal pour identifier un équipement exposé à l’humidité."
+    }
+   },
+   "transports": {
+    "image": {
+     "k": "i6",
+     "src": "/img/facades-et-plaques-metal-usage-transports.webp",
+     "alt": "Façades et plaques métal, usage Transports",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t59",
+     "defaut": "Plaque de conformité ou d’identification."
+    }
+   }
+  },
+  "realisations": [
+   "automobile",
+   "aeronautique",
+   "machines",
+   "transports"
+  ],
+  "tuiles": [
+   "aeronautique",
+   "automobile",
+   "machines",
+   "nautique",
+   "transports"
+  ]
+ },
+ "/pages/industrie/face-avant-plastique": {
+  "libelle": "Face avant plastique sur mesure",
+  "base": {
+   "k": "i1",
+   "src": "/img/creations/IMG_1663-facade-de-commande-esthetique.webp",
+   "alt": "Face avant plastique de commande, PIM Industrie",
+   "width": 1448,
+   "height": 1086
+  },
+  "section": true,
+  "volets": {
+   "medical": {
+    "image": {
+     "k": "i3",
+     "src": "/img/faces-avant-plastique-usage-medical.webp",
+     "alt": "Faces avant plastique, usage Médical",
+     "width": 1280,
+     "height": 720
+    },
+    "texte": {
+     "k": "t43",
+     "defaut": "La face avant ferme l’appareil, porte le décor et laisse passer affichage et commandes."
+    }
+   },
+   "automobile": {
+    "image": {
+     "k": "i4",
+     "src": "/img/faces-avant-plastique-usage-automobile.webp",
+     "alt": "Faces avant plastique, usage Automobile",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t46",
+     "defaut": "Habillage plastique d’une commande : forme, couleur et marquage sur mesure."
+    }
+   },
+   "automatisation": {
+    "image": {
+     "k": "i5",
+     "src": "/img/faces-avant-plastique-usage-automatisation.webp",
+     "alt": "Faces avant plastique, usage Automatisation",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t49",
+     "defaut": "La face avant du pupitre aligne touches, voyants et fenêtre d’afficheur."
+    }
+   },
+   "transports": {
+    "image": {
+     "k": "i6",
+     "src": "/img/faces-avant-plastique-usage-transports.webp",
+     "alt": "Faces avant plastique, usage Transports",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "k": "t52",
+     "defaut": "Une face avant résistante, avec le marquage utile à l’opérateur."
+    }
+   }
+  },
+  "realisations": [
+   "medical",
+   "automobile",
+   "automatisation",
+   "transports"
+  ],
+  "tuiles": [
+   "automatisation",
+   "automobile",
+   "medical",
+   "transports"
+  ]
+ },
+ "/pages/industrie/lexan": {
+  "libelle": "Lexan® : claviers, faces avant et étiquettes",
+  "base": {
+   "k": "i1",
+   "src": "/img/clavier-plat-realisation-pim-industrie.webp",
+   "alt": "Clavier Lexan (clavier plat) sérigraphié, réalisation PIM Industrie",
+   "width": 1600,
+   "height": 898
+  },
+  "section": true,
+  "volets": {
+   "medical": {
+    "image": {
+     "src": "/img/clavier-plat-realisation-pim-industrie.webp",
+     "alt": "Lexan, usage Médical",
+     "width": 1600,
+     "height": 898
+    },
+    "texte": {
+     "defaut": "Le Lexan® forme une face lisse, résistante et simple à désinfecter."
+    }
+   },
+   "automatisation": {
+    "image": {
+     "src": "/img/faces-avant-plastique-fabrication-pim-industrie.webp",
+     "alt": "Lexan, usage Automatisation",
+     "width": 1600,
+     "height": 1600
+    },
+    "texte": {
+     "defaut": "Il porte le décor du pupitre tout en restant fin et résistant aux rayures."
+    }
+   },
+   "machines": {
+    "image": {
+     "src": "/img/clavier-plat-realisation-pim-industrie.webp",
+     "alt": "Lexan, usage Machines-outils",
+     "width": 1600,
+     "height": 898
+    },
+    "texte": {
+     "defaut": "La face polycarbonate protège la commande de l’huile et des chocs."
+    }
+   },
+   "nautique": {
+    "image": {
+     "src": "/img/faces-avant-plastique-fabrication-pim-industrie.webp",
+     "alt": "Lexan, usage Nautique",
+     "width": 1600,
+     "height": 1600
+    },
+    "texte": {
+     "defaut": "Le film résiste à l’humidité et aux UV sur un poste exposé."
+    }
+   }
+  },
+  "realisations": [],
+  "tuiles": []
+ },
+ "/pages/industrie/plaque-constructeur": {
+  "libelle": "Plaque constructeur sur mesure en métal",
+  "base": {
+   "k": "i1",
+   "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp",
+   "alt": "Plaque constructeur en métal gravée et découpée, réalisation PIM Industrie",
+   "width": 1213,
+   "height": 925
+  },
+  "section": true,
+  "volets": {
+   "machines": {
+    "image": {
+     "src": "/img/facades-et-plaques-metal-usage-machines-outils.webp",
+     "alt": "Plaque constructeur, usage Machines-outils",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "defaut": "Plaque constructeur, d’outillage ou de conformité : l’identité de la machine."
+    }
+   },
+   "transports": {
+    "image": {
+     "src": "/img/facades-et-plaques-metal-usage-transports.webp",
+     "alt": "Plaque constructeur, usage Transports",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "defaut": "La plaque d’identification complète la traçabilité de l’équipement."
+    }
+   },
+   "automobile": {
+    "image": {
+     "src": "/img/facades-et-plaques-metal-usage-automobile.webp",
+     "alt": "Plaque constructeur, usage Automobile",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "defaut": "Plaque métal pour identifier un organe ou un équipement."
+    }
+   },
+   "aeronautique": {
+    "image": {
+     "src": "/img/facades-et-plaques-metal-usage-aeronautique-et-defense.webp",
+     "alt": "Plaque constructeur, usage Aéronautique et défense",
+     "width": 1152,
+     "height": 864
+    },
+    "texte": {
+     "defaut": "Façade ou insert métal pour identifier un équipement exposé."
+    }
+   }
+  },
+  "realisations": [],
+  "tuiles": []
+ }
+}

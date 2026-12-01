@@ -13,6 +13,14 @@ export interface ImageModifiee {
   masquee?: boolean;
 }
 
+/** Réglages d'un produit pour un domaine d'activité. */
+export interface DomaineProduit {
+  media?: string;
+  src?: string;
+  absent?: boolean;
+  texte?: string;
+}
+
 /** Service ajouté sur une page produit depuis l’administration. */
 export interface ServiceProduit {
   id: string;
@@ -67,8 +75,11 @@ export interface ContenuPage {
   services?: ServiceProduit[];
   /** page retirée du site (404 pour les visiteurs, absente du plan du site), réversible depuis l’administration */
   masquee?: boolean;
-  /** domaines d’activité du produit. Absent du code : coché. `absent` retire un domaine déjà prévu. `media` remplace la photo de ce domaine. */
-  domaines?: Record<string, { media?: string; absent?: boolean }>;
+  /** domaines d’activité du produit (clé : route de la page domaine), voir lib/server/produits-domaines.ts.
+      `absent` retire un domaine prévu dans le code ; une entrée sans `absent` ajoute le produit au domaine.
+      `media` / `src` : photo du produit pour ce domaine (tuiles, Réalisations filtrées, volet de la fiche).
+      `texte` : texte du volet de ce domaine quand la fiche n'en a pas dans le code. */
+  domaines?: Record<string, DomaineProduit>;
   /** page créée dans l'administration */
   creee?: MetaCreee;
   /** uniquement sur la page spéciale `_reglages` : menu, pied de page, apparence */
