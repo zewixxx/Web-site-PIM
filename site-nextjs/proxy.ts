@@ -1,0 +1,105 @@
+/* Anciennes adresses du site (403 / 410 / 301) traitées avant toute page.
+   Chemin décodé, sans « / » initial, testé règle par règle dans l'ordre de lib/redirections.ts. */
+import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import { NextResponse, type NextRequest } from "next/server";
+import { FICHIERS_SENSIBLES, REGLES, ROUTES } from "@/lib/redirections";
+
+/* En-têtes de sécurité, posés aussi sur les réponses 301/403/410 produites ici */
+const EN_TETES: ReadonlyArray<[string, string]> = [
+  ["X-Content-Type-Options", "nosniff"],
+  ["Referrer-Policy", "strict-origin-when-cross-origin"],
+  ["Strict-Transport-Security", "max-age=31536000"],
+  ["X-Frame-Options", "SAMEORIGIN"],
+  ["Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=()"],
+];
+
+function origineSite(): string {
+  const brut = process.env.SITE_URL ?? "https://www.pim-industrie.com";
+  try {
+    return new URL(brut).origin;
+  } catch {
+    return "https://www.pim-industrie.com";
+  }
+}
+
+function avecEnTetes(rep: NextResponse): NextResponse {
+  for (const [cle, valeur] of EN_TETES) rep.headers.set(cle, valeur);
+  return rep;
+}
+
+function texte(statut: 403 | 410): NextResponse {
+  const corps = statut === 403 ? "Accès interdit." : "Cette page n’existe plus.";
+  return avecEnTetes(
+    new NextResponse(corps, { status: statut, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } }),
+  );
+}
+
+function rediriger(cible: string, requete: string): NextResponse {
+  const [chemin, ancre] = cible.split("#", 2);
+  const url = origineSite() + chemin + requete + (ancre !== undefined ? "#" + ancre : "");
+  return avecEnTetes(NextResponse.redirect(url, 301));
+}
+
+/* Fiches retirées du site depuis l'administration (data/contenu/publie.json), relues quand le fichier change */
+let memoire: { mtime: number; routes: Set<string> } | null = null;
+
+async function pagesMasquees(): Promise<Set<string>> {
+  const chemin = path.join(path.resolve(process.cwd(), process.env.DATA_DIR ?? "data"), "contenu", "publie.json");
+  try {
+    const { mtimeMs } = await stat(chemin);
+    if (memoire?.mtime === mtimeMs) return memoire.routes;
+    const brut = JSON.parse(await readFile(chemin, "utf8")) as { pages?: Record<string, { masquee?: boolean }> };
+    const routes = new Set(
+      Object.entries(brut.pages ?? {})
+        .filter(([, p]) => p?.masquee === true)
+        .map(([r]) => r),
+    );
+    memoire = { mtime: mtimeMs, routes };
+    return routes;
+  } catch {
+    return new Set();
+  }
+}
+
+export async function proxy(request: NextRequest): Promise<NextResponse> {
+  const uri = request.nextUrl.pathname;
+  let chemin: string;
+  try {
+    chemin = decodeURIComponent(uri).replace(/^\//, "");
+  } catch {
+    return texte(403);
+  }
+  const requete = request.nextUrl.search;
+
+  for (const regle of REGLES) {
+    if (!regle.motif.test(chemin)) continue;
+    switch (regle.type) {
+      case "interdit":
+        if (regle.sauf !== undefined && uri === regle.sauf) continue;
+        return texte(403);
+      case "disparu":
+        return texte(410);
+      case "redirection":
+        return rediriger(regle.cible, regle.garderRequete ? requete : "");
+      case "pages-html": {
+        const route = "/" + chemin.replace(/\.html$/, "");
+        if (ROUTES.has(route)) return rediriger(route, requete);
+        continue;
+      }
+    }
+  }
+  if (FICHIERS_SENSIBLES.test(chemin)) return texte(403);
+  /* Une seule adresse par page : « /page/ » -> « /page » (301, paramètres conservés) */
+  if (uri.length > 1 && uri.endsWith("/")) return rediriger(uri.replace(/\/+$/, "") || "/", requete);
+  /* Fiche retirée du site : 404 pour les visiteurs (l'aperçu de l'administration, en mode brouillon, reste possible) */
+  if (uri.startsWith("/pages/") && !request.cookies.has("__prerender_bypass") && (await pagesMasquees()).has(uri)) {
+    return avecEnTetes(NextResponse.rewrite(new URL("/page-retiree", request.url), { status: 404 }));
+  }
+  return NextResponse.next();
+}
+
+export const config = {
+  /* Tout sauf les fichiers internes de Next.js (/_next/…), qui ne sont pas des adresses du site */
+  matcher: ["/((?!_next/).*)"],
+};

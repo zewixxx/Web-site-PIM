@@ -1,0 +1,862 @@
+{
+  "/pages/industrie/domaines/domaine-aeronautique": [
+    {
+      "produit": "/pages/industrie/claviers/clavier-membrane",
+      "href": "/pages/industrie/claviers/clavier-membrane#usage-aeronautique",
+      "image": {
+        "k": "i2",
+        "src": "/img/claviers-a-membrane-piece.webp",
+        "srcSet": "/img/claviers-a-membrane-piece-800.webp 800w, /img/claviers-a-membrane-piece.webp 986w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Claviers à membrane, fabrication PIM Industrie",
+        "width": 986,
+        "height": 605
+      },
+      "titre": {
+        "k": "t26",
+        "defaut": "Claviers à membrane"
+      },
+      "texte": {
+        "k": "t27",
+        "defaut": "Une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate (Lexan®) ou en polyester, à partir de 0,5 mm d’épaisseur."
+      },
+      "lien": {
+        "k": "t28",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-retroeclaire",
+      "href": "/pages/industrie/claviers/clavier-retroeclaire#usage-aeronautique",
+      "image": {
+        "k": "i3",
+        "src": "/img/clavier-retroeclaire-fabrication-pim-industrie.webp",
+        "alt": "Clavier rétroéclairé, fabrication PIM Industrie",
+        "width": 900,
+        "height": 900
+      },
+      "titre": {
+        "k": "t29",
+        "defaut": "Clavier rétroéclairé"
+      },
+      "texte": {
+        "k": "t30",
+        "defaut": "Des touches et des symboles qui restent lisibles quand la lumière manque."
+      },
+      "lien": {
+        "k": "t31",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-electroluminescent",
+      "href": "/pages/industrie/claviers/clavier-electroluminescent#usage-aeronautique",
+      "image": {
+        "k": "i4",
+        "src": "/img/clavier-electroluminescent-realisation-pim-industrie.webp",
+        "srcSet": "/img/clavier-electroluminescent-realisation-pim-industrie-800.webp 800w, /img/clavier-electroluminescent-realisation-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Clavier électroluminescent, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1192
+      },
+      "titre": {
+        "k": "t32",
+        "defaut": "Clavier électroluminescent"
+      },
+      "texte": {
+        "k": "t33",
+        "defaut": "Une lampe imprimée, développée et fabriquée chez nous, pour une lumière douce et uniforme derrière le décor."
+      },
+      "lien": {
+        "k": "t34",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/facade-metal",
+      "href": "/pages/industrie/facade-metal#usage-aeronautique",
+      "image": {
+        "k": "i5",
+        "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie.webp",
+        "srcSet": "/img/facades-et-plaques-metal-fabrication-pim-industrie-800.webp 800w, /img/facades-et-plaques-metal-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Façades et plaques métal, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600,
+        "cle": "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp"
+      },
+      "titre": {
+        "k": "t35",
+        "defaut": "Façades et plaques métal"
+      },
+      "texte": {
+        "k": "t36",
+        "defaut": "Plaque constructeur, plaque d’identification ou de conformité : le métal porte l’identité de la machine."
+      },
+      "lien": {
+        "k": "t37",
+        "defaut": "Voir la fiche"
+      }
+    }
+  ],
+  "/pages/industrie/domaines/domaine-automatisation": [
+    {
+      "produit": "/pages/industrie/claviers/clavier-coupelles",
+      "href": "/pages/industrie/claviers/clavier-coupelles#usage-automatisation",
+      "image": {
+        "k": "i2",
+        "src": "/img/clavier-a-coupelles-realisation-pim-industrie.webp",
+        "srcSet": "/img/clavier-a-coupelles-realisation-pim-industrie-800.webp 800w, /img/clavier-a-coupelles-realisation-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Clavier à coupelles, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 900
+      },
+      "titre": {
+        "k": "t26",
+        "defaut": "Clavier à coupelles"
+      },
+      "texte": {
+        "k": "t27",
+        "defaut": "Un vrai clic sous le doigt. C’est notre clavier le plus demandé : nous posons plus d’un million de coupelles chaque année."
+      },
+      "lien": {
+        "k": "t28",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-retroeclaire",
+      "href": "/pages/industrie/claviers/clavier-retroeclaire#usage-automatisation",
+      "image": {
+        "k": "i3",
+        "src": "/img/clavier-retroeclaire-fabrication-pim-industrie.webp",
+        "alt": "Clavier rétroéclairé, fabrication PIM Industrie",
+        "width": 900,
+        "height": 900
+      },
+      "titre": {
+        "k": "t29",
+        "defaut": "Clavier rétroéclairé"
+      },
+      "texte": {
+        "k": "t30",
+        "defaut": "Des touches et des symboles qui restent lisibles quand la lumière manque."
+      },
+      "lien": {
+        "k": "t31",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-afficheur-7-segments",
+      "href": "/pages/industrie/claviers/clavier-afficheur-7-segments#usage-automatisation",
+      "image": {
+        "k": "i4",
+        "src": "/img/afficheur-7-segments-realisation-pim-industrie.webp",
+        "alt": "Afficheur 7 segments, fabrication PIM Industrie",
+        "width": 900,
+        "height": 900
+      },
+      "titre": {
+        "k": "t32",
+        "defaut": "Afficheur 7 segments"
+      },
+      "texte": {
+        "k": "t33",
+        "defaut": "Des chiffres et des lettres affichés directement dans le clavier, en moins de 2 mm d’épaisseur."
+      },
+      "lien": {
+        "k": "t34",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/face-avant-plastique",
+      "href": "/pages/industrie/face-avant-plastique#usage-automatisation",
+      "image": {
+        "k": "i5",
+        "src": "/img/faces-avant-plastique-fabrication-pim-industrie.webp",
+        "srcSet": "/img/faces-avant-plastique-fabrication-pim-industrie-800.webp 800w, /img/faces-avant-plastique-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Faces avant plastique, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600,
+        "cle": "/img/creations/IMG_1663-facade-de-commande-esthetique.webp"
+      },
+      "titre": {
+        "k": "t35",
+        "defaut": "Faces avant plastique"
+      },
+      "texte": {
+        "k": "t36",
+        "defaut": "Le décor qui habille, informe et protège votre produit. On l’appelle aussi insert plastique."
+      },
+      "lien": {
+        "k": "t37",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-gaufre",
+      "href": "/pages/industrie/claviers/clavier-gaufre#usage-automatisation",
+      "image": {
+        "k": "i6",
+        "src": "/img/clavier-membrane-de-contact.webp",
+        "srcSet": "/img/clavier-membrane-de-contact-800.webp 800w, /img/clavier-membrane-de-contact.webp 1535w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Clavier gaufré, fabrication PIM Industrie",
+        "width": 1535,
+        "height": 1024,
+        "cle": "/img/creations/IMG_1677-detail-des-touches-telemecanique.webp"
+      },
+      "titre": {
+        "k": "t38",
+        "defaut": "Clavier gaufré"
+      },
+      "texte": {
+        "k": "t39",
+        "defaut": "La simplicité du clavier plat, avec du relief en plus pour guider le doigt."
+      },
+      "lien": {
+        "k": "t40",
+        "defaut": "Voir la fiche"
+      }
+    }
+  ],
+  "/pages/industrie/domaines/domaine-automobile": [
+    {
+      "produit": "/pages/industrie/facade-metal",
+      "href": "/pages/industrie/facade-metal#usage-automobile",
+      "image": {
+        "k": "i2",
+        "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie.webp",
+        "srcSet": "/img/facades-et-plaques-metal-fabrication-pim-industrie-800.webp 800w, /img/facades-et-plaques-metal-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Façades et plaques métal, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600,
+        "cle": "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp"
+      },
+      "titre": {
+        "k": "t26",
+        "defaut": "Façades et plaques métal"
+      },
+      "texte": {
+        "k": "t27",
+        "defaut": "Plaque constructeur, plaque d’identification ou de conformité : le métal porte l’identité de la machine."
+      },
+      "lien": {
+        "k": "t28",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/face-avant-plastique",
+      "href": "/pages/industrie/face-avant-plastique#usage-automobile",
+      "image": {
+        "k": "i3",
+        "src": "/img/faces-avant-plastique-fabrication-pim-industrie.webp",
+        "srcSet": "/img/faces-avant-plastique-fabrication-pim-industrie-800.webp 800w, /img/faces-avant-plastique-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Faces avant plastique, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600,
+        "cle": "/img/creations/IMG_1663-facade-de-commande-esthetique.webp"
+      },
+      "titre": {
+        "k": "t29",
+        "defaut": "Faces avant plastique"
+      },
+      "texte": {
+        "k": "t30",
+        "defaut": "Le décor qui habille, informe et protège votre produit. On l’appelle aussi insert plastique."
+      },
+      "lien": {
+        "k": "t31",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/circuit-souple",
+      "href": "/pages/industrie/circuit-souple#usage-automobile",
+      "image": {
+        "k": "i4",
+        "src": "/img/circuit-souple-film-en-main.webp",
+        "srcSet": "/img/circuit-souple-film-en-main-800.webp 800w, /img/circuit-souple-film-en-main.webp 1386w",
+        "alt": "Circuits souples, fabrication PIM Industrie",
+        "width": 1386,
+        "height": 1135
+      },
+      "titre": {
+        "k": "t32",
+        "defaut": "Circuits souples"
+      },
+      "texte": {
+        "k": "t33",
+        "defaut": "Un circuit imprimé sur film, léger et flexible, là où une carte rigide ne passe pas. On parle aussi de circuit flexible."
+      },
+      "lien": {
+        "k": "t34",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-membrane",
+      "href": "/pages/industrie/claviers/clavier-membrane#usage-automobile",
+      "image": {
+        "k": "i5",
+        "src": "/img/claviers-a-membrane-piece.webp",
+        "srcSet": "/img/claviers-a-membrane-piece-800.webp 800w, /img/claviers-a-membrane-piece.webp 986w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Claviers à membrane, fabrication PIM Industrie",
+        "width": 986,
+        "height": 605
+      },
+      "titre": {
+        "k": "t35",
+        "defaut": "Claviers à membrane"
+      },
+      "texte": {
+        "k": "t36",
+        "defaut": "Une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate (Lexan®) ou en polyester, à partir de 0,5 mm d’épaisseur."
+      },
+      "lien": {
+        "k": "t37",
+        "defaut": "Voir la fiche"
+      }
+    }
+  ],
+  "/pages/industrie/domaines/domaine-electronique": [
+    {
+      "produit": "/pages/industrie/electronique-imprimee",
+      "href": "/pages/industrie/electronique-imprimee#usage-electronique",
+      "image": {
+        "k": "i2",
+        "src": "/img/electronique-imprimee-pose-composants.webp",
+        "srcSet": "/img/electronique-imprimee-pose-composants-800.webp 800w, /img/electronique-imprimee-pose-composants.webp 1577w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Électronique imprimée, fabrication PIM Industrie",
+        "width": 1577,
+        "height": 997,
+        "cle": "/img/creations/IMG_1669-film-pim-en-forme-de-main.webp"
+      },
+      "titre": {
+        "k": "t26",
+        "defaut": "Électronique imprimée"
+      },
+      "texte": {
+        "k": "t27",
+        "defaut": "Des matériaux souples rendus fonctionnels : capteurs, retour haptique, microphones, éléments chauffants, haut-parleurs et actuateurs, imprimés directement sur film."
+      },
+      "lien": {
+        "k": "t28",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/circuit-souple",
+      "href": "/pages/industrie/circuit-souple#usage-electronique",
+      "image": {
+        "k": "i3",
+        "src": "/img/circuit-souple-film-en-main.webp",
+        "srcSet": "/img/circuit-souple-film-en-main-800.webp 800w, /img/circuit-souple-film-en-main.webp 1386w",
+        "alt": "Circuits souples, fabrication PIM Industrie",
+        "width": 1386,
+        "height": 1135
+      },
+      "titre": {
+        "k": "t29",
+        "defaut": "Circuits souples"
+      },
+      "texte": {
+        "k": "t30",
+        "defaut": "Un circuit imprimé sur film, léger et flexible, là où une carte rigide ne passe pas. On parle aussi de circuit flexible."
+      },
+      "lien": {
+        "k": "t31",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-capacitif",
+      "href": "/pages/industrie/claviers/clavier-capacitif#usage-electronique",
+      "image": {
+        "k": "i4",
+        "src": "/img/clavier-capacitif-fabrication-pim-industrie.webp",
+        "alt": "Clavier capacitif, fabrication PIM Industrie",
+        "width": 900,
+        "height": 900
+      },
+      "titre": {
+        "k": "t32",
+        "defaut": "Clavier capacitif"
+      },
+      "texte": {
+        "k": "t33",
+        "defaut": "Des zones tactiles sans touche mécanique, derrière une façade lisse. À ne pas confondre avec un écran tactile."
+      },
+      "lien": {
+        "k": "t34",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-membrane",
+      "href": "/pages/industrie/claviers/clavier-membrane#usage-electronique",
+      "image": {
+        "k": "i5",
+        "src": "/img/claviers-a-membrane-piece.webp",
+        "srcSet": "/img/claviers-a-membrane-piece-800.webp 800w, /img/claviers-a-membrane-piece.webp 986w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Claviers à membrane, fabrication PIM Industrie",
+        "width": 986,
+        "height": 605
+      },
+      "titre": {
+        "k": "t35",
+        "defaut": "Claviers à membrane"
+      },
+      "texte": {
+        "k": "t36",
+        "defaut": "Une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate (Lexan®) ou en polyester, à partir de 0,5 mm d’épaisseur."
+      },
+      "lien": {
+        "k": "t37",
+        "defaut": "Voir la fiche"
+      }
+    }
+  ],
+  "/pages/industrie/domaines/domaine-machines-outils": [
+    {
+      "produit": "/pages/industrie/facade-metal",
+      "href": "/pages/industrie/facade-metal#usage-machines",
+      "image": {
+        "k": "i2",
+        "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie.webp",
+        "srcSet": "/img/facades-et-plaques-metal-fabrication-pim-industrie-800.webp 800w, /img/facades-et-plaques-metal-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Façades et plaques métal, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600,
+        "cle": "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp"
+      },
+      "titre": {
+        "k": "t28",
+        "defaut": "Façades et plaques métal"
+      },
+      "texte": {
+        "k": "t29",
+        "defaut": "Plaque constructeur, plaque d’identification ou de conformité : le métal porte l’identité de la machine."
+      },
+      "lien": {
+        "k": "t30",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-membrane",
+      "href": "/pages/industrie/claviers/clavier-membrane#usage-machines",
+      "image": {
+        "k": "i3",
+        "src": "/img/claviers-a-membrane-piece.webp",
+        "srcSet": "/img/claviers-a-membrane-piece-800.webp 800w, /img/claviers-a-membrane-piece.webp 986w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Claviers à membrane, fabrication PIM Industrie",
+        "width": 986,
+        "height": 605
+      },
+      "titre": {
+        "k": "t31",
+        "defaut": "Claviers à membrane"
+      },
+      "texte": {
+        "k": "t32",
+        "defaut": "Une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate (Lexan®) ou en polyester, à partir de 0,5 mm d’épaisseur."
+      },
+      "lien": {
+        "k": "t33",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-elastomere",
+      "href": "/pages/industrie/claviers/clavier-elastomere#usage-machines",
+      "image": {
+        "k": "i4",
+        "src": "/img/clavier-elastomere-fabrication-pim-industrie.webp",
+        "srcSet": "/img/clavier-elastomere-fabrication-pim-industrie-800.webp 800w, /img/clavier-elastomere-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Clavier élastomère, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 900
+      },
+      "titre": {
+        "k": "t34",
+        "defaut": "Clavier élastomère"
+      },
+      "texte": {
+        "k": "t35",
+        "defaut": "Des touches en silicone, robustes et isolantes, dont on choisit la forme, la couleur et le relief."
+      },
+      "lien": {
+        "k": "t36",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-etanche",
+      "href": "/pages/industrie/claviers/clavier-etanche#usage-machines",
+      "image": {
+        "k": "i5",
+        "src": "/img/clavier-etanche-ip65-fabrication-pim-industrie.webp",
+        "srcSet": "/img/clavier-etanche-ip65-fabrication-pim-industrie-800.webp 800w, /img/clavier-etanche-ip65-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Clavier étanche IP65, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600
+      },
+      "titre": {
+        "k": "t37",
+        "defaut": "Clavier étanche IP65"
+      },
+      "texte": {
+        "k": "t38",
+        "defaut": "Tous nos claviers à membrane sont conçus étanches : IP65 en standard."
+      },
+      "lien": {
+        "k": "t39",
+        "defaut": "Voir la fiche"
+      }
+    }
+  ],
+  "/pages/industrie/domaines/domaine-medical": [
+    {
+      "produit": "/pages/industrie/claviers/clavier-membrane",
+      "href": "/pages/industrie/claviers/clavier-membrane#usage-medical",
+      "image": {
+        "k": "i2",
+        "src": "/img/claviers-a-membrane-piece.webp",
+        "srcSet": "/img/claviers-a-membrane-piece-800.webp 800w, /img/claviers-a-membrane-piece.webp 986w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Claviers à membrane, fabrication PIM Industrie",
+        "width": 986,
+        "height": 605
+      },
+      "titre": {
+        "k": "t26",
+        "defaut": "Claviers à membrane"
+      },
+      "texte": {
+        "k": "t27",
+        "defaut": "Une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate (Lexan®) ou en polyester, à partir de 0,5 mm d’épaisseur."
+      },
+      "lien": {
+        "k": "t28",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-etanche",
+      "href": "/pages/industrie/claviers/clavier-etanche#usage-medical",
+      "image": {
+        "k": "i3",
+        "src": "/img/clavier-etanche-ip65-fabrication-pim-industrie.webp",
+        "srcSet": "/img/clavier-etanche-ip65-fabrication-pim-industrie-800.webp 800w, /img/clavier-etanche-ip65-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Clavier étanche IP65, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600
+      },
+      "titre": {
+        "k": "t29",
+        "defaut": "Clavier étanche IP65"
+      },
+      "texte": {
+        "k": "t30",
+        "defaut": "Tous nos claviers à membrane sont conçus étanches : IP65 en standard."
+      },
+      "lien": {
+        "k": "t31",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-capacitif",
+      "href": "/pages/industrie/claviers/clavier-capacitif#usage-medical",
+      "image": {
+        "k": "i4",
+        "src": "/img/clavier-capacitif-fabrication-pim-industrie.webp",
+        "alt": "Clavier capacitif, fabrication PIM Industrie",
+        "width": 900,
+        "height": 900
+      },
+      "titre": {
+        "k": "t32",
+        "defaut": "Clavier capacitif"
+      },
+      "texte": {
+        "k": "t33",
+        "defaut": "Des zones tactiles sans touche mécanique, derrière une façade lisse. À ne pas confondre avec un écran tactile."
+      },
+      "lien": {
+        "k": "t34",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/face-avant-plastique",
+      "href": "/pages/industrie/face-avant-plastique#usage-medical",
+      "image": {
+        "k": "i5",
+        "src": "/img/faces-avant-plastique-fabrication-pim-industrie.webp",
+        "srcSet": "/img/faces-avant-plastique-fabrication-pim-industrie-800.webp 800w, /img/faces-avant-plastique-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Faces avant plastique, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600,
+        "cle": "/img/creations/IMG_1663-facade-de-commande-esthetique.webp"
+      },
+      "titre": {
+        "k": "t35",
+        "defaut": "Faces avant plastique"
+      },
+      "texte": {
+        "k": "t36",
+        "defaut": "Le décor qui habille, informe et protège votre produit. On l’appelle aussi insert plastique."
+      },
+      "lien": {
+        "k": "t37",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/circuit-souple",
+      "href": "/pages/industrie/circuit-souple#usage-medical",
+      "image": {
+        "k": "i6",
+        "src": "/img/circuit-souple-film-en-main.webp",
+        "srcSet": "/img/circuit-souple-film-en-main-800.webp 800w, /img/circuit-souple-film-en-main.webp 1386w",
+        "alt": "Circuits souples, fabrication PIM Industrie",
+        "width": 1386,
+        "height": 1135
+      },
+      "titre": {
+        "k": "t38",
+        "defaut": "Circuits souples"
+      },
+      "texte": {
+        "k": "t39",
+        "defaut": "Un circuit imprimé sur film, léger et flexible, là où une carte rigide ne passe pas. On parle aussi de circuit flexible."
+      },
+      "lien": {
+        "k": "t40",
+        "defaut": "Voir la fiche"
+      }
+    }
+  ],
+  "/pages/industrie/domaines/domaine-nautique": [
+    {
+      "produit": "/pages/industrie/claviers/clavier-etanche",
+      "href": "/pages/industrie/claviers/clavier-etanche#usage-nautique",
+      "image": {
+        "k": "i2",
+        "src": "/img/clavier-etanche-ip65-fabrication-pim-industrie.webp",
+        "srcSet": "/img/clavier-etanche-ip65-fabrication-pim-industrie-800.webp 800w, /img/clavier-etanche-ip65-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Clavier étanche IP65, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600
+      },
+      "titre": {
+        "k": "t26",
+        "defaut": "Clavier étanche IP65"
+      },
+      "texte": {
+        "k": "t27",
+        "defaut": "Tous nos claviers à membrane sont conçus étanches : IP65 en standard."
+      },
+      "lien": {
+        "k": "t28",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-elastomere",
+      "href": "/pages/industrie/claviers/clavier-elastomere#usage-nautique",
+      "image": {
+        "k": "i3",
+        "src": "/img/clavier-elastomere-fabrication-pim-industrie.webp",
+        "srcSet": "/img/clavier-elastomere-fabrication-pim-industrie-800.webp 800w, /img/clavier-elastomere-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Clavier élastomère, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 900
+      },
+      "titre": {
+        "k": "t29",
+        "defaut": "Clavier élastomère"
+      },
+      "texte": {
+        "k": "t30",
+        "defaut": "Des touches en silicone, robustes et isolantes, dont on choisit la forme, la couleur et le relief."
+      },
+      "lien": {
+        "k": "t31",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-retroeclaire",
+      "href": "/pages/industrie/claviers/clavier-retroeclaire#usage-nautique",
+      "image": {
+        "k": "i4",
+        "src": "/img/clavier-retroeclaire-fabrication-pim-industrie.webp",
+        "alt": "Clavier rétroéclairé, fabrication PIM Industrie",
+        "width": 900,
+        "height": 900
+      },
+      "titre": {
+        "k": "t32",
+        "defaut": "Clavier rétroéclairé"
+      },
+      "texte": {
+        "k": "t33",
+        "defaut": "Des touches et des symboles qui restent lisibles quand la lumière manque."
+      },
+      "lien": {
+        "k": "t34",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/facade-metal",
+      "href": "/pages/industrie/facade-metal#usage-nautique",
+      "image": {
+        "k": "i5",
+        "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie.webp",
+        "srcSet": "/img/facades-et-plaques-metal-fabrication-pim-industrie-800.webp 800w, /img/facades-et-plaques-metal-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Façades et plaques métal, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600,
+        "cle": "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp"
+      },
+      "titre": {
+        "k": "t35",
+        "defaut": "Façades et plaques métal"
+      },
+      "texte": {
+        "k": "t36",
+        "defaut": "Plaque constructeur, plaque d’identification ou de conformité : le métal porte l’identité de la machine."
+      },
+      "lien": {
+        "k": "t37",
+        "defaut": "Voir la fiche"
+      }
+    }
+  ],
+  "/pages/industrie/domaines/domaine-transports": [
+    {
+      "produit": "/pages/industrie/claviers/clavier-etanche",
+      "href": "/pages/industrie/claviers/clavier-etanche#usage-transports",
+      "image": {
+        "k": "i2",
+        "src": "/img/clavier-etanche-ip65-fabrication-pim-industrie.webp",
+        "srcSet": "/img/clavier-etanche-ip65-fabrication-pim-industrie-800.webp 800w, /img/clavier-etanche-ip65-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Clavier étanche IP65, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600
+      },
+      "titre": {
+        "k": "t26",
+        "defaut": "Clavier étanche IP65"
+      },
+      "texte": {
+        "k": "t27",
+        "defaut": "Tous nos claviers à membrane sont conçus étanches : IP65 en standard."
+      },
+      "lien": {
+        "k": "t28",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/claviers/clavier-retroeclaire",
+      "href": "/pages/industrie/claviers/clavier-retroeclaire#usage-transports",
+      "image": {
+        "k": "i3",
+        "src": "/img/clavier-retroeclaire-fabrication-pim-industrie.webp",
+        "alt": "Clavier rétroéclairé, fabrication PIM Industrie",
+        "width": 900,
+        "height": 900
+      },
+      "titre": {
+        "k": "t29",
+        "defaut": "Clavier rétroéclairé"
+      },
+      "texte": {
+        "k": "t30",
+        "defaut": "Des touches et des symboles qui restent lisibles quand la lumière manque."
+      },
+      "lien": {
+        "k": "t31",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/facade-metal",
+      "href": "/pages/industrie/facade-metal#usage-transports",
+      "image": {
+        "k": "i4",
+        "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie.webp",
+        "srcSet": "/img/facades-et-plaques-metal-fabrication-pim-industrie-800.webp 800w, /img/facades-et-plaques-metal-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Façades et plaques métal, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600,
+        "cle": "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp"
+      },
+      "titre": {
+        "k": "t32",
+        "defaut": "Façades et plaques métal"
+      },
+      "texte": {
+        "k": "t33",
+        "defaut": "Plaque constructeur, plaque d’identification ou de conformité : le métal porte l’identité de la machine."
+      },
+      "lien": {
+        "k": "t34",
+        "defaut": "Voir la fiche"
+      }
+    },
+    {
+      "produit": "/pages/industrie/face-avant-plastique",
+      "href": "/pages/industrie/face-avant-plastique#usage-transports",
+      "image": {
+        "k": "i5",
+        "src": "/img/faces-avant-plastique-fabrication-pim-industrie.webp",
+        "srcSet": "/img/faces-avant-plastique-fabrication-pim-industrie-800.webp 800w, /img/faces-avant-plastique-fabrication-pim-industrie.webp 1600w",
+        "sizes": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw",
+        "alt": "Faces avant plastique, fabrication PIM Industrie",
+        "width": 1600,
+        "height": 1600,
+        "cle": "/img/creations/IMG_1663-facade-de-commande-esthetique.webp"
+      },
+      "titre": {
+        "k": "t35",
+        "defaut": "Faces avant plastique"
+      },
+      "texte": {
+        "k": "t36",
+        "defaut": "Le décor qui habille, informe et protège votre produit. On l’appelle aussi insert plastique."
+      },
+      "lien": {
+        "k": "t37",
+        "defaut": "Voir la fiche"
+      }
+    }
+  ]
+}

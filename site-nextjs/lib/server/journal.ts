@@ -1,0 +1,64 @@
+/* Journaux (LOG_DIR) : contact.log pour le formulaire, admin.log pour l'administration.
+   Adresse IP en empreinte, rotation au-delà de 512 Ko. */
+import "server-only";
+import { appendFile, chmod, mkdir, readFile, rename, stat } from "node:fs/promises";
+import path from "node:path";
+import { config } from "./config";
+import { ipHash } from "./securite";
+
+/** Date ISO 8601 à l'heure de Paris, avec le décalage horaire. */
+export function dateParis(d: Date): string {
+  const parties = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Paris",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+    timeZoneName: "longOffset",
+  }).formatToParts(d);
+  const p = (t: Intl.DateTimeFormatPartTypes): string => parties.find((x) => x.type === t)?.value ?? "";
+  const decalage = p("timeZoneName").replace("GMT", "") || "+00:00";
+  return `${p("year")}-${p("month")}-${p("day")}T${p("hour")}:${p("minute")}:${p("second")}${decalage}`;
+}
+
+async function ecrire(fichierJournal: string, headers: Headers, niveau: string, msg: string): Promise<void> {
+  try {
+    const dossier = config().dossierJournaux;
+    await mkdir(dossier, { recursive: true, mode: 0o700 });
+    const fichier = path.join(dossier, fichierJournal);
+    const ligne = `${dateParis(new Date())} [${niveau}] ip=${await ipHash(headers)} ${msg.replace(/[\x00-\x1F\x7F]+/g, " ")}\n`;
+    try {
+      if ((await stat(fichier)).size > 524288) await rename(fichier, fichier + ".1");
+    } catch {
+      /* pas encore de journal : rien à faire tourner */
+    }
+    await appendFile(fichier, ligne, { mode: 0o600 });
+    await chmod(fichier, 0o600);
+  } catch {
+    /* le journal ne doit jamais bloquer une réponse */
+  }
+}
+
+/** Dernières actions de l'administration, sans l'empreinte d'adresse IP (la plus récente en premier). */
+export async function activiteAdmin(n: number): Promise<{ date: string; niveau: string; message: string }[]> {
+  try {
+    const lignes = (await readFile(path.join(config().dossierJournaux, "admin.log"), "utf8")).split("\n").filter(Boolean).slice(-n).reverse();
+    return lignes.flatMap((l) => {
+      const m = /^(\S+) \[([^\]]+)\] ip=\S+ (.*)$/.exec(l);
+      return m ? [{ date: m[1], niveau: m[2], message: m[3] }] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+export function journal(headers: Headers, niveau: string, msg: string): Promise<void> {
+  return ecrire("contact.log", headers, niveau, msg);
+}
+
+export function journalAdmin(headers: Headers, niveau: string, msg: string): Promise<void> {
+  return ecrire("admin.log", headers, niveau, msg);
+}

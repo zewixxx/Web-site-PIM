@@ -1,0 +1,18 @@
+# dépendances et builds
+/node_modules
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# secrets et données du formulaire (clé, limites, messages de test, journaux)
+.env
+.env.*
+!.env.example
+/data/
+/logs/
+
+# divers
+.DS_Store
+npm-debug.log*
