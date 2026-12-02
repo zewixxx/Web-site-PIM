@@ -1660,8 +1660,8 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
           <button type="button" className="adm-btn" disabled={occupe || !modifie} onClick={() => void enregistrer()} title="Enregistrer le brouillon (Ctrl+S)">
             Enregistrer le brouillon
           </button>
-          <button type="button" className="adm-btn primaire" disabled={occupe} onClick={() => void publier()}>
-            Publier
+          <button type="button" className="adm-btn primaire" disabled={occupe} onClick={() => void publier()} title="Met en ligne cette page uniquement ; les autres brouillons restent en attente (tableau de bord : « Publier le site »)">
+            Publier la page
           </button>
         </div>
       </header>

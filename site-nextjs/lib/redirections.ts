@@ -169,7 +169,21 @@ export const REGLES: readonly Regle[] = [
   { type: "redirection", motif: /^site\/[a-z]{2}\.cookie\.html$/, cible: "/pages/legal/confidentialite", garderRequete: false },
   { type: "redirection", motif: /^site\/rsepdf-fr-5-2\.html$/, cible: "/pages/entreprise/a-propos#engagements", garderRequete: false },
   { type: "redirection", motif: /^site\/flyer_systemes_plv_lumineuxpdf-fr-15-2\.html$/, cible: "/pages/luxe/plv-lumineuse", garderRequete: false },
+  /* Adresses du site de maintenance (en ligne avant la mise en production) */
+  { type: "redirection", motif: /^fr\/contact\/?$/, cible: "/pages/contact/contact", garderRequete: false },
+  { type: "redirection", motif: /^(fr\/mentions-legales|en\/legal-notice|de\/impressum)\/?$/, cible: "/pages/legal/mentions-legales", garderRequete: false },
   { type: "redirection", motif: /^(fr|en|de|uk)(\/.*)?$/, cible: "/", garderRequete: false },
+  /* Adresses de rubrique (URL raccourcie à la main) : vers la page qui présente la rubrique */
+  { type: "redirection", motif: /^pages\/?$/, cible: "/", garderRequete: false },
+  { type: "redirection", motif: /^pages\/industrie\/?$/, cible: "/pages/industrie/industrie", garderRequete: false },
+  { type: "redirection", motif: /^pages\/industrie\/claviers\/?$/, cible: "/pages/industrie/claviers/clavier-membrane", garderRequete: false },
+  { type: "redirection", motif: /^pages\/industrie\/domaines\/?$/, cible: "/pages/industrie/industrie", garderRequete: false },
+  { type: "redirection", motif: /^pages\/luxe\/?$/, cible: "/pages/luxe/luxe", garderRequete: false },
+  { type: "redirection", motif: /^pages\/entreprise\/?$/, cible: "/pages/entreprise/a-propos", garderRequete: false },
+  { type: "redirection", motif: /^pages\/contact\/?$/, cible: "/pages/contact/contact", garderRequete: false },
+  { type: "redirection", motif: /^pages\/legal\/?$/, cible: "/pages/legal/mentions-legales", garderRequete: false },
+  { type: "redirection", motif: /^pages\/ressources\/?$/, cible: "/pages/ressources/guide-clavier-membrane", garderRequete: false },
+  { type: "redirection", motif: /^pages\/savoir-faire\/?$/, cible: "/pages/entreprise/prestations", garderRequete: false },
   { type: "redirection", motif: /^index\.html$/, cible: "/", garderRequete: true },
   /* Les anciennes pages .html -> routes sans extension */
   { type: "pages-html", motif: /^(pages\/.+)\.html$/ },

@@ -43,15 +43,34 @@ async function ecrire(fichierJournal: string, headers: Headers, niveau: string, 
 }
 
 /** Dernières actions de l'administration, sans l'empreinte d'adresse IP (la plus récente en premier). */
+/* Niveaux liés aux tentatives d'accès : résumés à part pour ne pas noyer les actions de contenu */
+const NIVEAUX_SECURITE = new Set(["refus", "echec", "bloque"]);
+
 export async function activiteAdmin(n: number): Promise<{ date: string; niveau: string; message: string }[]> {
   try {
-    const lignes = (await readFile(path.join(config().dossierJournaux, "admin.log"), "utf8")).split("\n").filter(Boolean).slice(-n).reverse();
-    return lignes.flatMap((l) => {
-      const m = /^(\S+) \[([^\]]+)\] ip=\S+ (.*)$/.exec(l);
-      return m ? [{ date: m[1], niveau: m[2], message: m[3] }] : [];
-    });
+    const lignes = (await readFile(path.join(config().dossierJournaux, "admin.log"), "utf8")).split("\n").filter(Boolean).reverse();
+    return lignes
+      .flatMap((l) => {
+        const m = /^(\S+) \[([^\]]+)\] ip=\S+ (.*)$/.exec(l);
+        return m && !NIVEAUX_SECURITE.has(m[2]) ? [{ date: m[1], niveau: m[2], message: m[3] }] : [];
+      })
+      .slice(0, n);
   } catch {
     return [];
+  }
+}
+
+/** Nombre de tentatives d'accès refusées (mauvais mot de passe, blocage, requête d'origine étrangère) sur les dernières heures. */
+export async function alertesSecurite(heures = 24): Promise<number> {
+  try {
+    const depuis = Date.now() - heures * 3600 * 1000;
+    const lignes = (await readFile(path.join(config().dossierJournaux, "admin.log"), "utf8")).split("\n");
+    return lignes.filter((l) => {
+      const m = /^(\S+) \[([^\]]+)\]/.exec(l);
+      return m !== null && NIVEAUX_SECURITE.has(m[2]) && Date.parse(m[1]) >= depuis;
+    }).length;
+  } catch {
+    return 0;
   }
 }
 

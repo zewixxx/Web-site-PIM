@@ -11,7 +11,7 @@ import { catalogue, groupesDe } from "@/lib/server/catalogue";
 import { historique, libelleDe, manifeste } from "@/lib/server/contenu";
 import { lireBrouillon } from "@/lib/server/contenu-lecture";
 import Courbe, { Variation } from "@/components/admin/Courbe";
-import { activiteAdmin } from "@/lib/server/journal";
+import { activiteAdmin, alertesSecurite } from "@/lib/server/journal";
 import { statistiques } from "@/lib/server/stats";
 
 const MESSAGES: Record<string, string> = {
@@ -29,9 +29,19 @@ export default async function PageAdmin({ searchParams }: { searchParams: Promis
   if ((await sessionCourante()) === null) return <Connexion erreur={MESSAGES[(await searchParams).e ?? ""]} />;
 
   const { session, modifiees, publie } = await ecranProtege();
-  const [versions, activite, stats, brouillon] = await Promise.all([historique(), activiteAdmin(8), statistiques(7), lireBrouillon()]);
+  const [versions, activite, alertes, stats, brouillon] = await Promise.all([historique(), activiteAdmin(8), alertesSecurite(24), statistiques(7), lireBrouillon()]);
   const nbPages = Object.keys(manifeste).length + Object.values(brouillon.pages).filter((p) => p.creee !== undefined).length;
   const groupes = groupesDe(catalogue(brouillon));
+  /* Garde-fou : la publication remplace chaque page par son brouillon. On signale les pages dont le brouillon a perdu
+     des textes, photos ou volets « Ce produit chez vous » qui sont actuellement en ligne. */
+  const manquants = (avant?: object, apres?: object): number => Object.keys(avant ?? {}).filter((k) => !Object.hasOwn(apres ?? {}, k)).length;
+  const pertes = modifiees.flatMap((r) => {
+    const avant = publie.pages[r];
+    const apres = brouillon.pages[r];
+    if (avant === undefined || r.startsWith("_")) return [];
+    const n = manquants(avant.textes, apres?.textes) + manquants(avant.images, apres?.images) + manquants(avant.domaines, apres?.domaines);
+    return n > 0 ? [{ route: r, n }] : [];
+  });
 
   return (
     <Console csrf={session.csrf} actif="tableau" enAttente={modifiees.length}>
@@ -121,6 +131,21 @@ export default async function PageAdmin({ searchParams }: { searchParams: Promis
               ))}
             </ul>
           )}
+          {pertes.length > 0 && (
+            <div className="adm-note" role="alert">
+              <p>
+                <b>⚠ À vérifier avant de publier :</b> sur {pertes.length > 1 ? "ces pages" : "cette page"}, le brouillon ne contient plus certains textes ou photos
+                actuellement en ligne. Publier les remplacerait par le contenu d’origine.
+              </p>
+              <ul className="adm-simple">
+                {pertes.map((p) => (
+                  <li key={p.route}>
+                    <Link href={"/admin/editer?page=" + encodeURIComponent(p.route)}>{libelleDe(p.route, brouillon.pages, publie.pages)}</Link> : {p.n} élément{p.n > 1 ? "s" : ""}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <BoutonsPublication csrf={session.csrf} nombre={modifiees.length} />
         </section>
 
@@ -137,6 +162,11 @@ export default async function PageAdmin({ searchParams }: { searchParams: Promis
 
         <section className="adm-widget" aria-labelledby="w-activite">
           <h2 id="w-activite">Activité récente</h2>
+          {alertes > 0 && (
+            <p className="adm-note" role="status">
+              ⚠ {alertes} tentative{alertes > 1 ? "s" : ""} d’accès refusée{alertes > 1 ? "s" : ""} ces dernières 24 h (mauvais mot de passe ou requête suspecte). Si ce n’était pas vous, changez le mot de passe.
+            </p>
+          )}
           {activite.length === 0 ? (
             <p className="adm-note">Rien à signaler pour le moment.</p>
           ) : (
