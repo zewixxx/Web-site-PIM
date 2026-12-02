@@ -287,6 +287,10 @@ figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .card p { margin: 0; font-size: 15px; }
 .card .more { margin-top: auto; }
 .card.quote-card p { font-size: 17px; line-height: 1.55; color: var(--ink); }
+/* Citation dont le texte est masqué dans l’administration : la carte (et la rangée si toutes le sont) disparaît, sans cadre vide */
+.quote-card:has(> p:empty) { display: none; }
+.cards:has(> .quote-card):not(:has(> .quote-card > p:not(:empty))) { display: none; }
+.note:empty { display: none; }
 .person { display: flex; align-items: center; gap: 14px; margin-top: auto; }
 .avatar, img.avatar { width: 52px; height: 52px; border-radius: 50%; border: 2px dashed #c9b7bd; background: var(--paper); flex: none; object-fit: cover; }
 .person p { margin: 0; font-size: 14px; line-height: 1.4; }

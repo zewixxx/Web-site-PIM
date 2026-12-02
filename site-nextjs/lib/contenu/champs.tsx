@@ -21,6 +21,11 @@ type LienProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & { k: st
 type BlocProps = { id: string; fixe?: boolean; children?: ReactNode };
 type AjoutProps = { bloc: BlocPerso };
 
+/** Typographie française : espace insécable avant ; : ? ! » et après «, pour qu'un signe ne passe jamais seul à la ligne. */
+function typographie(texte: string): string {
+  return texte.replace(/ ([:;?!»])/g, " $1").replace(/(«) /g, "$1 ");
+}
+
 const ESPACES_BORD = /^([ \t\r\n]*)[\s\S]*?([ \t\r\n]*)$/;
 
 function avecAlignement(children: ReactNode, align: string | undefined): ReactNode {
@@ -49,7 +54,7 @@ export function champs(route: string) {
       return createElement("pim-t", { "data-pim-r": route, "data-pim-k": k, ...(masque ? { "data-pim-retiree": "1" } : {}) }, contenu);
     }
     if (masque) return null;
-    return <>{contenu}</>;
+    return <>{typeof contenu === "string" ? typographie(contenu) : contenu}</>;
   }
 
   /* Une image remplacée « partout » (page spéciale _images, rangée par adresse d'origine) s'affiche sur chaque page qui

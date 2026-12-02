@@ -384,7 +384,7 @@ export default function Page() {
                   </div>
                 </article>
                 <article>
-                  <div className="ph-wait" aria-hidden="true"><span><T k="t132">Photo à venir</T></span></div>
+                  <Img k="i22" src="/img/teca-print-tpe-151.webp" srcSet="/img/teca-print-tpe-151-800.webp 800w, /img/teca-print-tpe-151.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Tampographie Teca-Print TPE 151 dans l’atelier PIM Industrie" loading="lazy" width="1600" height="1000" />
                   <div className="body">
                     <h3><T k="t133">Tampographie</T></h3>
                     <table className="kv">
@@ -396,7 +396,7 @@ export default function Page() {
                   </div>
                 </article>
                 <article>
-                  <div className="ph-wait" aria-hidden="true"><span><T k="t138">Photo à venir</T></span></div>
+                  <Img k="i23" src="/img/parc-vernissage.svg" alt="Schéma d’un vernissage : un rouleau dépose le vernis sur toute la surface" loading="lazy" width="1600" height="1000" />
                   <div className="body">
                     <h3><T k="t139">Vernissage</T></h3>
                     <table className="kv">
@@ -489,7 +489,7 @@ export default function Page() {
               </div>
               <div className="parc parc-view n3" id="parc-controle" data-view="" role="region" aria-label="Test et contrôle">
                 <article>
-                  <div className="ph-wait" aria-hidden="true"><span><T k="t180">Photo à venir</T></span></div>
+                  <Img k="i24" src="/img/parc-test-electrique.svg" alt="Schéma d’un test électrique : une pointe de test vérifie les touches d’un clavier" loading="lazy" width="1600" height="1000" />
                   <div className="body">
                     <h3><T k="t181">Test électrique</T></h3>
                     <table className="kv">
@@ -512,7 +512,7 @@ export default function Page() {
                   </div>
                 </article>
                 <article>
-                  <div className="ph-wait" aria-hidden="true"><span><T k="t189">Photo à venir</T></span></div>
+                  <Img k="i25" src="/img/parc-norme-npi002.svg" alt="Écusson de la norme NPI002" loading="lazy" width="1600" height="1000" />
                   <div className="body">
                     <h3><T k="t190">Norme NPI002</T></h3>
                     <table className="kv">

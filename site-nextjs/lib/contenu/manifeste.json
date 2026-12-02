@@ -3569,12 +3569,6 @@
     "defaut": "Prototypes, petites séries et décors à tester, sans écran"
    },
    {
-    "k": "t132",
-    "bloc": "b4",
-    "libelle": "Texte",
-    "defaut": "Photo à venir"
-   },
-   {
     "k": "t133",
     "bloc": "b4",
     "libelle": "Sous-titre",
@@ -3603,12 +3597,6 @@
     "bloc": "b4",
     "libelle": "Tableau : valeur",
     "defaut": "Impression sur pièces en relief ou de forme"
-   },
-   {
-    "k": "t138",
-    "bloc": "b4",
-    "libelle": "Texte",
-    "defaut": "Photo à venir"
    },
    {
     "k": "t139",
@@ -3857,12 +3845,6 @@
     "defaut": "Coupelles, LED et CMS"
    },
    {
-    "k": "t180",
-    "bloc": "b4",
-    "libelle": "Texte",
-    "defaut": "Photo à venir"
-   },
-   {
     "k": "t181",
     "bloc": "b4",
     "libelle": "Sous-titre",
@@ -3909,12 +3891,6 @@
     "bloc": "b4",
     "libelle": "Tableau : valeur",
     "defaut": "100 % des pièces avant expédition"
-   },
-   {
-    "k": "t189",
-    "bloc": "b4",
-    "libelle": "Texte",
-    "defaut": "Photo à venir"
    },
    {
     "k": "t190",
@@ -4097,6 +4073,22 @@
     "height": 720
    },
    {
+    "k": "i22",
+    "bloc": "b4",
+    "src": "/img/teca-print-tpe-151.webp",
+    "alt": "Tampographie Teca-Print TPE 151 dans l’atelier PIM Industrie",
+    "width": 1600,
+    "height": 1000
+   },
+   {
+    "k": "i23",
+    "bloc": "b4",
+    "src": "/img/parc-vernissage.svg",
+    "alt": "Schéma d’un vernissage : un rouleau dépose le vernis sur toute la surface",
+    "width": 1600,
+    "height": 1000
+   },
+   {
     "k": "i15",
     "bloc": "b4",
     "src": "/img/presse-de-decoupe-dans-latelier-pim.webp",
@@ -4145,12 +4137,28 @@
     "height": 900
    },
    {
+    "k": "i24",
+    "bloc": "b4",
+    "src": "/img/parc-test-electrique.svg",
+    "alt": "Schéma d’un test électrique : une pointe de test vérifie les touches d’un clavier",
+    "width": 1600,
+    "height": 1000
+   },
+   {
     "k": "i21",
     "bloc": "b4",
     "src": "/img/controle-qualite.webp",
     "alt": "Contrôle visuel",
     "width": 1024,
     "height": 682
+   },
+   {
+    "k": "i25",
+    "bloc": "b4",
+    "src": "/img/parc-norme-npi002.svg",
+    "alt": "Écusson de la norme NPI002",
+    "width": 1600,
+    "height": 1000
    }
   ],
   "liens": [

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Norme NPI002">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf0f3"/><stop offset="1" stop-color="#f0d8e0"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#fond)"/>
+  <circle cx="1290" cy="190" r="360" fill="#fff" opacity=".38"/>
+  <circle cx="250" cy="880" r="300" fill="#fff" opacity=".32"/>
+  <g transform="translate(800 500) scale(1.28) translate(-800 -500)" fill="none" stroke="#970232" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M800 190l190 76v200c0 130-80 200-190 240-110-40-190-110-190-240V266z" fill="#970232" fill-opacity=".12"/>
+    <path d="M708 440l64 64 120-132"/>
+  </g>
+  <text x="800" y="880" text-anchor="middle" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="78" font-weight="700" letter-spacing="6" fill="#970232">NPI002</text>
+</svg>
