@@ -753,8 +753,10 @@ async function archiver(ancien: Contenu): Promise<void> {
 /** Rend le brouillon public (toutes les pages modifiées, ou seulement `routes`) : l'ancienne version est archivée,
  *  les pages concernées sont régénérées. */
 export function publier(demande?: string[]): Promise<{ pages: string[] }> {
-  /* une page publiée seule emporte les images partagées (elles s'affichent sur elle) */
-  const routes = demande === undefined ? undefined : demande.some((r) => !r.startsWith("_")) ? [...demande, ROUTE_IMAGES] : demande;
+  const routes = demande;
+  /* Une page publiée seule n'emporte que les images partagées qu'elle affiche elle-même : les remplacements d'images
+     qui concernent d'autres pages restent dans le brouillon (avant, tout « _images » partait avec n'importe quelle page). */
+  const clesPartagees = demande === undefined || demande.includes(ROUTE_IMAGES) ? null : new Set(demande.filter((r) => !r.startsWith("_")).flatMap(clesImagesDe));
   return serialiser(async () => {
     const [ancien, brouillon] = await Promise.all([lireContenu("publie"), lireBrouillon()]);
     const concernees = [
@@ -764,7 +766,23 @@ export function publier(demande?: string[]): Promise<{ pages: string[] }> {
         ),
       ),
     ].sort();
-    if (concernees.length === 0) return { pages: [] };
+
+    /* images partagées affichées sur la (les) page(s) publiée(s) seule(s) : publication clé par clé */
+    let imagesPartielles: NonNullable<ContenuPage["images"]> | null = null;
+    if (clesPartagees !== null && clesPartagees.size > 0) {
+      const avant = ancien.pages[ROUTE_IMAGES]?.images ?? {};
+      const apres = brouillon.pages[ROUTE_IMAGES]?.images ?? {};
+      const fusion = { ...avant };
+      let change = false;
+      for (const cle of clesPartagees) {
+        if (canonique(avant[cle] ?? null) === canonique(apres[cle] ?? null)) continue;
+        change = true;
+        if (apres[cle] === undefined) delete fusion[cle];
+        else fusion[cle] = structuredClone(apres[cle]);
+      }
+      if (change) imagesPartielles = fusion;
+    }
+    if (concernees.length === 0 && imagesPartielles === null) return { pages: [] };
 
     await archiver(ancien);
 
@@ -777,9 +795,14 @@ export function publier(demande?: string[]): Promise<{ pages: string[] }> {
         delete dates[route];
       } else publie.pages[route] = structuredClone(brouillon.pages[route]);
     }
+    if (imagesPartielles !== null) {
+      if (Object.keys(imagesPartielles).length === 0) delete publie.pages[ROUTE_IMAGES];
+      else publie.pages[ROUTE_IMAGES] = { ...(publie.pages[ROUTE_IMAGES] ?? {}), images: imagesPartielles };
+      dates[ROUTE_IMAGES] = new Date().toISOString();
+    }
     await ecrireContenu("publie", publie);
     await ecrireContenu("brouillon", { ...brouillon, dates });
-    return { pages: concernees };
+    return { pages: imagesPartielles !== null ? [...concernees, ROUTE_IMAGES] : concernees };
   });
 }
 
