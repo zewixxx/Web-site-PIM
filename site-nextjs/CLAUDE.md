@@ -11,6 +11,15 @@ Site vitrine en français + administration « façon WordPress » (`/admin`). R�
 - Ne pas inventer de photos de machines ni de contenu ; utiliser les images du site / de la médiathèque ou demander.
 - Ne pas parcourir tout le dépôt : lire d'abord la carte ci-dessous, puis seulement les fichiers utiles.
 
+## Économie de jetons (protocole à suivre)
+1. **Début de conversation** : lire ce fichier et `ETAT-DU-PROJET.md` (fait / reste à faire). Rien d'autre tant que la demande ne l'exige pas.
+2. **Localiser avant de lire** : `Grep`/`Glob` sur un mot précis, puis `Read` d'une plage (`offset`/`limit`). Jamais un fichier entier de plus de 300 lignes (`Editeur.tsx`, `contenu.ts`, `manifeste.json`, `style.css`).
+3. **Pas d'exploration générale** : si la demande ne dit pas la page ou le fichier, poser **une** question courte plutôt que balayer le dépôt. Exploration large = sous-agent `Explore`, qui ne renvoie que la conclusion.
+4. **Sorties courtes** : filtrer (`head`, `grep -c`, `cut -c1-160`) ; ne jamais afficher un JSON ou un HTML entier ; préférer un test DOM/`curl | grep` à une capture d'écran (le panneau navigateur est étroit).
+5. **Pas de contrôle global à chaque demande** : `audit-site`, build complet, lint global seulement avant un commit ou sur demande ; sinon vérifier uniquement ce qui a changé.
+6. **Un skill avant d'improviser** : contenu → `contenu-admin`, photo → `images-site`, contrôle → `audit-site`, commit/mise en ligne → `deploiement`.
+7. **Fin de tâche** : mettre à jour `ETAT-DU-PROJET.md` (2-3 lignes), proposer `/clear` ou une nouvelle conversation entre deux sujets, et rappeler qu'une conversation longue coûte plus cher.
+
 ## Carte du projet (où regarder)
 | Besoin | Où |
 |---|---|
