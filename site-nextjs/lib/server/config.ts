@@ -18,7 +18,7 @@ function borne(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
 
-export type ModeEnvoi = "smtp" | "fichier";
+export type ModeEnvoi = "smtp" | "fichier" | "sendmail";
 
 export interface Config {
   to: string;
@@ -31,6 +31,7 @@ export interface Config {
   dossierJournaux: string;
   dossierImages: string;
   smtp: { host: string; port: number; secure: boolean; user: string; pass: string };
+  sendmailChemin: string;
   delaiMin: number;
   delaiMax: number;
   maxLiens: number;
@@ -70,7 +71,9 @@ export function config(): Config {
   const cwd = process.cwd();
   const racine =
     path.basename(cwd) === "standalone" && path.basename(path.dirname(cwd)) === ".next" ? path.resolve(cwd, "..", "..") : cwd;
-  const mode: ModeEnvoi = texte("CONTACT_MODE", "smtp") === "fichier" ? "fichier" : "smtp";
+  /* sendmail = messagerie locale du serveur (comme mail() de PHP sur l'hébergement OVH), sans identifiants SMTP */
+  const brutMode = texte("CONTACT_MODE", "smtp");
+  const mode: ModeEnvoi = brutMode === "fichier" ? "fichier" : brutMode === "sendmail" ? "sendmail" : "smtp";
   const port = entier("SMTP_PORT", 465);
   return {
     to: texte("CONTACT_TO", "info@pim-industrie.fr"),
@@ -91,6 +94,7 @@ export function config(): Config {
       user: texte("SMTP_USER", ""),
       pass: process.env.SMTP_PASS ?? "",
     },
+    sendmailChemin: texte("SENDMAIL_PATH", "/usr/sbin/sendmail"),
     delaiMin: 4, // secondes minimum entre l'affichage du formulaire et l'envoi
     delaiMax: 7200, // jeton valable 2 h
     maxLiens: 3, // au-delà, message refusé

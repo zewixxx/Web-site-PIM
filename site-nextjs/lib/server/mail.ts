@@ -101,6 +101,13 @@ export async function envoyer(dm: Demande): Promise<void> {
     return;
   }
 
+  /* Messagerie locale du serveur : équivalent de mail() de PHP (aucun identifiant ; l'expéditeur d'enveloppe est CONTACT_FROM, comme « -f ») */
+  if (cfg.mode === "sendmail") {
+    if (!/^[\w./-]+$/.test(cfg.sendmailChemin)) throw new Error("SENDMAIL_PATH invalide");
+    await nodemailer.createTransport({ sendmail: true, path: cfg.sendmailChemin, newline: "unix" }).sendMail(message);
+    return;
+  }
+
   if (!cfg.smtp.host) throw new Error("SMTP_HOST manquant");
   const transport = nodemailer.createTransport({
     host: cfg.smtp.host,

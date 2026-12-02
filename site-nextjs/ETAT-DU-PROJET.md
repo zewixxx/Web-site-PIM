@@ -17,6 +17,8 @@ Dernière mise à jour : 2026-12-02. Dernier commit sur `main` : `f5bee65`.
 
 - 2026-12-02 : SEO étendu à tout le site (matrice 31 mots-clés × 43 pages) : textes ajoutés sur clavier à membrane, Lexan, élastomère, gravure aluminium, étiquettes (souples, vins, cosmétique), contact. À faire côté utilisateur pour monter encore : Google Business Profile, Search Console, liens entrants, contenu plus riche sur les pages courtes (impression numérique ~130 mots, PLV/luxe ~150-220 mots).
 
+- 2026-12-02 : mode d'envoi `CONTACT_MODE=sendmail` ajouté (équivalent de `mail()` de PHP sur OVH, sans identifiants SMTP ; `SENDMAIL_PATH` facultatif, défaut `/usr/sbin/sendmail`) dans `lib/server/config.ts` et `mail.ts`. Non testé (pas de messagerie locale sur le poste de dev) : à vérifier à la mise en ligne. Expéditeur du site de maintenance : `postmaster@pim-industrie.com`.
+
 ## Reste à faire
 - **Photos à obtenir de l'utilisateur** : vernisseuse Robert Bürkle, testeur électrique, poste de création graphique, **vraie plaque constructeur** (l'ovale chromé actuel ressemble à une pièce de luxe), photos propres à chaque domaine pour les volets « Ce produit chez vous » (~35 volets répètent les mêmes images). Version pleine taille de la photo Swissqprint (800 px actuellement).
 - **Textes à décider** : reformuler la phrase « le clavier qui la pilote, protégé de l'huile et de la poussière » (page Machines-outils) ; libellés « Domaine » → « Secteur d'activité » proposés, **non appliqués** ; témoignages de À propos non validés par les personnes.
