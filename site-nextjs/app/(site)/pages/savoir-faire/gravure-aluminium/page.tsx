@@ -253,7 +253,7 @@ export default function Page() {
               <div>
                 <p className="k"><T k="t10">Ce que c’est</T></p>
                 <p className="copy"><T k="t11">La gravure marque l’aluminium dans la matière : le marquage ne s’efface pas avec le temps. Elle sert à identifier une machine, à signer un produit ou à décorer une pièce.</T></p>
-                <p className="copy"><T k="t12">Nous gravons au laser : textes, formes et logos sont marqués de façon définitive. Sur le métal, une gravure chimique est aussi possible, selon la pièce.</T></p>
+                <p className="copy"><T k="t12">Pour la gravure aluminium, nous gravons au laser : textes, formes et logos sont marqués de façon définitive. Sur le métal, une gravure chimique est aussi possible, selon la pièce.</T></p>
                 <p className="copy"><T k="t13">L’aluminium, son épaisseur et sa finition sont choisis selon votre cahier des charges et l’usage de la pièce, puis validés avec vous avant de lancer la série.</T></p>
               </div>
               <div style={{ marginTop: "36px" }}>

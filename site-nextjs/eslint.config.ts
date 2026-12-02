@@ -13,6 +13,6 @@ export default defineConfig([
       "@typescript-eslint/ban-ts-comment": "error",
     },
   },
-  globalIgnores([".next/**", ".next-test/**", "out/**", "build/**", "next-env.d.ts", "data/**", "logs/**"]),
+  globalIgnores([".next/**", ".next-test/**", "out/**", "build/**", "next-env.d.ts", "data/**", "logs/**", ".claude/**"]),
 ]);
 

@@ -63,6 +63,10 @@ async function pagesMasquees(): Promise<Set<string>> {
 }
 
 export async function proxy(request: NextRequest): Promise<NextResponse> {
+  /* Le site n'utilise que GET, HEAD, POST et OPTIONS : TRACE, PUT, DELETE, PATCH… sont refusés d'emblée */
+  if (!["GET", "HEAD", "POST", "OPTIONS"].includes(request.method)) {
+    return avecEnTetes(new NextResponse("Méthode non autorisée.", { status: 405, headers: { Allow: "GET, HEAD, POST, OPTIONS", "Cache-Control": "no-store" } }));
+  }
   const uri = request.nextUrl.pathname;
   let chemin: string;
   try {

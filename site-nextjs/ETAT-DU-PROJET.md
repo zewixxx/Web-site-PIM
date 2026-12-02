@@ -9,10 +9,18 @@ Dernière mise à jour : 2026-12-02. Dernier commit sur `main` : `f5bee65`.
 - Page À propos remise **à l'identique de 8 h le 2026-12-02** (citations visibles, note interne visible) sur demande de l'utilisateur.
 - Typographie française (espaces insécables) ; citations masquées sans cadre vide.
 
+- 2026-12-02 (soir) : contrôle complet OK (49 pages, 264 liens, affichage 375/768/1280 px sans défaut). Page Plaque constructeur remise en ligne avec images industrielles (laser, face avant, étiquette SNCF) ; photo de pupitre manquante réparée. Admin non testé en connecté (login par l'utilisateur).
+
+- 2026-12-02 : audit sécurité (code + attaques locales) : connexion `/admin` (blocage après 5 échecs, CSRF, origine, sessions serveur), formulaire de contact (jeton, cookie lié, captcha, anti-rejeu, limites, pas de pièce jointe, anti-injection d'en-têtes), fichiers sensibles (403), traversée de chemin, API admin sans session (401/403), `npm audit` (0 faille), pas de secret dans git. Ajout : `proxy.ts` refuse PUT/DELETE/PATCH (405). Côté serveur : `CONTACT_MODE=smtp` (le poste de dev est en mode « fichier »), `ADMIN_USER` non standard, nginx (X-Real-IP, limite de débit, blocage TRACE, IP de bureau pour `/admin`).
+
+- 2026-12-02 : SEO ciblé sur les mots-clés sans bon classement (étiquettes aluminium / métalliques / souples / industrielle) : titres, descriptions et une phrase de texte sur `etiquette-vins-spiritueux`, `facade-metal`, `etiquette-plastique` (code, non commité). Pages déjà 1res à 3es (Lexan, insert alu cosmétique, devis/fabrication clavier à membrane) volontairement non touchées.
+
+- 2026-12-02 : SEO étendu à tout le site (matrice 31 mots-clés × 43 pages) : textes ajoutés sur clavier à membrane, Lexan, élastomère, gravure aluminium, étiquettes (souples, vins, cosmétique), contact. À faire côté utilisateur pour monter encore : Google Business Profile, Search Console, liens entrants, contenu plus riche sur les pages courtes (impression numérique ~130 mots, PLV/luxe ~150-220 mots).
+
 ## Reste à faire
 - **Photos à obtenir de l'utilisateur** : vernisseuse Robert Bürkle, testeur électrique, poste de création graphique, **vraie plaque constructeur** (l'ovale chromé actuel ressemble à une pièce de luxe), photos propres à chaque domaine pour les volets « Ce produit chez vous » (~35 volets répètent les mêmes images). Version pleine taille de la photo Swissqprint (800 px actuellement).
 - **Textes à décider** : reformuler la phrase « le clavier qui la pilote, protégé de l'huile et de la poussière » (page Machines-outils) ; libellés « Domaine » → « Secteur d'activité » proposés, **non appliqués** ; témoignages de À propos non validés par les personnes.
-- **Avant la production** : retirer `Disallow: /admin` de `public/robots.txt` ; limiter `/admin` (IP/double authentification) ; sortir `public/PIM_Industrie_photos_web.zip` ; tester le formulaire de contact en mode SMTP réel ; configurer `.env`.
+- **Avant la production** : FAIT le 2026-12-02 : `Disallow: /admin` retiré de `robots.txt`, zip sorti de `public/` (déplacé dans le dossier parent), build/tsc/eslint OK, SEO des 43 pages OK. RESTE : limiter `/admin` (IP/double authentification) ; tester le formulaire de contact en SMTP réel ; configurer `.env` serveur ; copier `data/` ; **page À propos : retirer `[Prénom]`/`[année]` et la note interne**.
 - Vidéo YouTube « Les moyens d'impression » : extraction bloquée (yt-dlp refusé) ; passer par le fichier d'origine fourni par l'utilisateur.
 
 ## Décisions et préférences de l'utilisateur

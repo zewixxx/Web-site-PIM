@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin
 Disallow: /contact-envoi.php
 
 Sitemap: https://www.pim-industrie.com/sitemap.xml

@@ -10,9 +10,9 @@ const { T, Img, Lien, Bloc, Blocs } = champs(ROUTE);
 
 const metadata: Metadata = {
   title: {
-    absolute: "Étiquette plastique et étiquette souple | PIM Industrie",
+    absolute: "Étiquettes souples sur mesure, étiquette industrielle | PIM Industrie",
   },
-  description: "Étiquettes plastique et façades sur mesure en polyester ou polycarbonate, sérigraphiées et découpées, pour rendre un produit visible. Fabrication en Alsace.",
+  description: "Étiquettes souples sur mesure en polyester ou polycarbonate, sérigraphiées et découpées : étiquette plastique, industrielle ou de marque.",
   robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
     canonical: "https://www.pim-industrie.com/pages/luxe/etiquette-plastique",
@@ -22,8 +22,8 @@ const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Étiquette plastique et étiquette souple | PIM Industrie",
-    description: "Étiquettes plastique et façades sur mesure en polyester ou polycarbonate, sérigraphiées et découpées, pour rendre un produit visible. Fabrication en Alsace.",
+    title: "Étiquettes souples sur mesure, étiquette industrielle | PIM Industrie",
+    description: "Étiquettes souples sur mesure en polyester ou polycarbonate, sérigraphiées et découpées : étiquette plastique, industrielle ou de marque.",
     type: "website",
     locale: "fr_FR",
     url: "https://www.pim-industrie.com/pages/luxe/etiquette-plastique",
@@ -39,8 +39,8 @@ const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Étiquette plastique et étiquette souple | PIM Industrie",
-    description: "Étiquettes plastique et façades sur mesure en polyester ou polycarbonate, sérigraphiées et découpées, pour rendre un produit visible. Fabrication en Alsace.",
+    title: "Étiquettes souples sur mesure, étiquette industrielle | PIM Industrie",
+    description: "Étiquettes souples sur mesure en polyester ou polycarbonate, sérigraphiées et découpées : étiquette plastique, industrielle ou de marque.",
     images: ["https://www.pim-industrie.com/img/insert_plastique3.jpg"],
   },
 };
@@ -110,8 +110,8 @@ const jsonLd: Json = {
       "@type": "WebPage",
       "@id": "https://www.pim-industrie.com/pages/luxe/etiquette-plastique#page",
       url: "https://www.pim-industrie.com/pages/luxe/etiquette-plastique",
-      name: "Étiquette plastique et étiquette souple | PIM Industrie",
-      description: "Étiquettes plastique et façades sur mesure en polyester ou polycarbonate, sérigraphiées et découpées, pour rendre un produit visible. Fabrication en Alsace.",
+      name: "Étiquettes souples sur mesure, étiquette industrielle | PIM Industrie",
+      description: "Étiquettes souples sur mesure en polyester ou polycarbonate, sérigraphiées et découpées : étiquette plastique, industrielle ou de marque.",
       inLanguage: "fr-FR",
       isPartOf: {
         "@type": "WebSite",
@@ -149,7 +149,7 @@ const jsonLd: Json = {
     {
       "@type": "Service",
       name: "L’étiquette plastique",
-      description: "Étiquettes plastique et façades sur mesure en polyester ou polycarbonate, sérigraphiées et découpées, pour rendre un produit visible. Fabrication en Alsace.",
+      description: "Étiquettes souples sur mesure en polyester ou polycarbonate, sérigraphiées et découpées : étiquette plastique, industrielle ou de marque.",
       provider: {
         "@id": "https://www.pim-industrie.com/#organisation",
       },
@@ -177,7 +177,7 @@ export default function Page() {
                 <h1><T k="t7">L’étiquette plastique</T></h1>
               </div>
               <div>
-                <p className="lead"><T k="t8">Façades et étiquettes plastique sur mesure, pour rendre un produit visible.</T></p>
+                <p className="lead"><T k="t8">Façades et étiquettes souples sur mesure, pour rendre un produit visible.</T></p>
                 <div className="actions"><Lien k="l3" className="btn" href="/pages/contact/contact"><T k="t9">Nous contacter</T></Lien></div>
               </div>
             </div>
@@ -190,11 +190,11 @@ export default function Page() {
             <div>
               <div>
                 <p className="k"><T k="t10">Ce que c’est</T></p>
-                <p className="copy"><T k="t11">Aussi appelée sticker ou top : un support plastique imprimé en sérigraphie puis découpé au laser, adhésif ou non.</T></p>
+                <p className="copy"><T k="t11">Aussi appelée sticker ou top, l’étiquette souple est un support plastique imprimé en sérigraphie puis découpé au laser, adhésif ou non.</T></p>
               </div>
               <div style={{ marginTop: "36px" }}>
                 <p className="k"><T k="t12">Pourquoi le choisir</T></p>
-                <p className="copy"><T k="t13">Teintes Pantone ou RAL, encres miroir, de l’unité à la grande série. La tenue dépend de la matière et du traitement choisis ensemble.</T></p>
+                <p className="copy"><T k="t13">Étiquette sur mesure, étiquette industrielle : teintes Pantone ou RAL, encres miroir, de l’unité à la grande série. La tenue dépend de la matière et du traitement choisis ensemble.</T></p>
               </div>
             </div>
             <div><Img k="i1" className="photo tall" src="/img/etiquette-plastique-decoupe.webp" srcSet="/img/etiquette-plastique-decoupe-800.webp 800w, /img/etiquette-plastique-decoupe.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Étiquette plastique imprimée et découpée, PIM Industrie" width="1600" height="1456" /></div>

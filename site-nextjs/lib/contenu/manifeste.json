@@ -1475,7 +1475,7 @@
     "k": "t6",
     "bloc": "b2",
     "libelle": "Introduction",
-    "defaut": "Une question, un projet ou simplement une idée : écrivez-nous, même si le procédé n’est pas encore choisi. Pour un chiffrage, décrivez la pièce avec ce que vous savez déjà : usage, matière, quantité. Un plan ou un croquis aide beaucoup : vous pourrez nous l’envoyer par e-mail à"
+    "defaut": "Une question, un projet ou simplement une idée : écrivez-nous, même si le procédé n’est pas encore choisi. Pour un devis de clavier à membrane, de face avant, de plaque constructeur ou d’étiquette, décrivez la pièce avec ce que vous savez déjà : usage, matière, quantité. Un plan ou un croquis aide beaucoup : vous pourrez nous l’envoyer par e-mail à"
    },
    {
     "k": "t8",
@@ -7224,7 +7224,7 @@
     "k": "t10",
     "bloc": "b2",
     "libelle": "Introduction",
-    "defaut": "Des touches en silicone, robustes et isolantes, dont on choisit la forme, la couleur et le relief."
+    "defaut": "Clavier silicone sur mesure : des touches en silicone, robustes et isolantes, dont on choisit la forme, la couleur et le relief."
    },
    {
     "k": "t11",
@@ -9298,7 +9298,7 @@
     "k": "t8",
     "bloc": "b2",
     "libelle": "Introduction",
-    "defaut": "Une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate (Lexan®) ou en polyester, à partir de 0,5 mm d’épaisseur."
+    "defaut": "Fabrication de clavier à membrane (clavier souple) sur mesure : une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate (Lexan®) ou en polyester, à partir de 0,5 mm d’épaisseur."
    },
    {
     "k": "t9",
@@ -9328,7 +9328,7 @@
     "k": "t13",
     "bloc": "b3",
     "libelle": "Paragraphe",
-    "defaut": "ou clavier mou."
+    "defaut": "ou clavier mou. On dit aussi, plus simplement, clavier membrane."
    },
    {
     "k": "t14",
@@ -9370,7 +9370,7 @@
     "k": "t20",
     "bloc": "b4",
     "libelle": "Paragraphe",
-    "defaut": "Quantités et délais sont précisés au devis, selon la pièce et la série."
+    "defaut": "Pour un devis de clavier à membrane, quantités et délais sont précisés selon la pièce et la série."
    },
    {
     "k": "t21",
@@ -13950,11 +13950,11 @@
  },
  "/pages/industrie/facade-metal": {
   "fichier": "app/(site)/pages/industrie/facade-metal/page.tsx",
-  "libelle": "Plaque constructeur et façade métal",
+  "libelle": "Étiquettes métalliques, plaques et façades métal",
   "groupe": "Industrie",
   "seo": {
-   "title": "Plaque constructeur et façade métal | PIM Industrie",
-   "description": "Plaques constructeur, plaques d’identification et de conformité, façades en aluminium, inox ou laiton : imprimées, découpées, embossées sur mesure en Alsace.",
+   "title": "Étiquettes métalliques, plaques et façades métal | PIM Industrie",
+   "description": "Étiquettes métalliques, plaques constructeur et façades en aluminium, inox ou laiton : gravées, imprimées, découpées sur mesure en Alsace.",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   },
   "blocs": [
@@ -14090,7 +14090,7 @@
     "k": "t17",
     "bloc": "b3",
     "libelle": "Paragraphe",
-    "defaut": "Autres usages : plaque d’outillage, plaque de tare, plaque de conformité électrique ou de certification (type CE). Et pour le décor, voyez nos étiquettes métal."
+    "defaut": "Autres usages : plaque d’outillage, plaque de tare, plaque de conformité électrique ou de certification (type CE), étiquettes métalliques d’identification. Et pour le décor, voyez nos étiquettes métal."
    },
    {
     "k": "t18",
@@ -16516,7 +16516,7 @@
     "k": "t8",
     "bloc": "b2",
     "libelle": "Introduction",
-    "defaut": "Le Lexan® est un film en polycarbonate. Chez PIM, il devient face décor de clavier à membrane, face avant plastique ou étiquette, sérigraphié et découpé sur mesure à Marckolsheim."
+    "defaut": "Fabrication de clavier Lexan® : le Lexan® est un film en polycarbonate. Chez PIM, il devient face décor de clavier à membrane, face avant plastique ou étiquette, sérigraphié et découpé sur mesure à Marckolsheim."
    },
    {
     "k": "t9",
@@ -17787,10 +17787,10 @@
    {
     "k": "i1",
     "bloc": "b3",
-    "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp",
-    "alt": "Plaque constructeur en métal gravée et découpée, réalisation PIM Industrie",
-    "width": 1213,
-    "height": 925
+    "src": "/img/decoupe-laser-dans-latelier-pim.webp",
+    "alt": "Découpe laser d’une face avant dans l’atelier PIM Industrie",
+    "width": 1600,
+    "height": 900
    },
    {
     "k": "i2",
@@ -19773,11 +19773,11 @@
  },
  "/pages/luxe/etiquette-plastique": {
   "fichier": "app/(site)/pages/luxe/etiquette-plastique/page.tsx",
-  "libelle": "Étiquette plastique et étiquette souple",
+  "libelle": "Étiquettes souples sur mesure, étiquette industrielle",
   "groupe": "Luxe & PLV",
   "seo": {
-   "title": "Étiquette plastique et étiquette souple | PIM Industrie",
-   "description": "Étiquettes plastique et façades sur mesure en polyester ou polycarbonate, sérigraphiées et découpées, pour rendre un produit visible. Fabrication en Alsace.",
+   "title": "Étiquettes souples sur mesure, étiquette industrielle | PIM Industrie",
+   "description": "Étiquettes souples sur mesure en polyester ou polycarbonate, sérigraphiées et découpées : étiquette plastique, industrielle ou de marque.",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   },
   "blocs": [
@@ -19853,7 +19853,7 @@
     "k": "t8",
     "bloc": "b2",
     "libelle": "Introduction",
-    "defaut": "Façades et étiquettes plastique sur mesure, pour rendre un produit visible."
+    "defaut": "Façades et étiquettes souples sur mesure, pour rendre un produit visible."
    },
    {
     "k": "t9",
@@ -19871,7 +19871,7 @@
     "k": "t11",
     "bloc": "b3",
     "libelle": "Paragraphe",
-    "defaut": "Aussi appelée sticker ou top : un support plastique imprimé en sérigraphie puis découpé au laser, adhésif ou non."
+    "defaut": "Aussi appelée sticker ou top, l’étiquette souple est un support plastique imprimé en sérigraphie puis découpé au laser, adhésif ou non."
    },
    {
     "k": "t12",
@@ -19883,7 +19883,7 @@
     "k": "t13",
     "bloc": "b3",
     "libelle": "Paragraphe",
-    "defaut": "Teintes Pantone ou RAL, encres miroir, de l’unité à la grande série. La tenue dépend de la matière et du traitement choisis ensemble."
+    "defaut": "Étiquette sur mesure, étiquette industrielle : teintes Pantone ou RAL, encres miroir, de l’unité à la grande série. La tenue dépend de la matière et du traitement choisis ensemble."
    },
    {
     "k": "t14",
@@ -20153,11 +20153,11 @@
  },
  "/pages/luxe/etiquette-vins-spiritueux": {
   "fichier": "app/(site)/pages/luxe/etiquette-vins-spiritueux/page.tsx",
-  "libelle": "Étiquette métal, alu pour vins et spiritueux",
+  "libelle": "Étiquettes aluminium champagne et cognac",
   "groupe": "Luxe & PLV",
   "seo": {
-   "title": "Étiquette métal, alu pour vins et spiritueux | PIM Industrie",
-   "description": "Étiquette métal, médaillon ou insert alu sur mesure pour bouteilles de champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
+   "title": "Étiquettes aluminium champagne et cognac | PIM Industrie",
+   "description": "Étiquettes aluminium sur mesure, médaillon ou insert alu pour champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
   },
   "blocs": [
@@ -20251,7 +20251,7 @@
     "k": "t12",
     "bloc": "b3",
     "libelle": "Paragraphe",
-    "defaut": "La pièce peut être adhésive ou non, selon la pose sur la bouteille ou le coffret. On parle aussi d’étiquette alu, pour le champagne comme pour le cognac."
+    "defaut": "La pièce peut être adhésive ou non, selon la pose sur la bouteille ou le coffret. On parle aussi d’étiquettes aluminium ou d’étiquette alu, pour le champagne comme pour le cognac."
    },
    {
     "k": "t13",
@@ -20269,7 +20269,7 @@
     "k": "t15",
     "bloc": "b3",
     "libelle": "Paragraphe",
-    "defaut": "Étiquette alu pour le champagne ou le cognac, médaillon, insert de coffret : nous l’étudions avec votre agence ou votre service packaging."
+    "defaut": "Étiquette alu champagne, étiquette alu cognac, médaillon, insert de coffret : nous l’étudions avec votre agence ou votre service packaging."
    },
    {
     "k": "t16",
@@ -20635,7 +20635,7 @@
     "k": "t8",
     "bloc": "b2",
     "libelle": "Introduction",
-    "defaut": "Le détail métal qui habille un flacon ou un coffret."
+    "defaut": "Le détail métal qui habille un flacon ou un coffret : insert alu et étiquette cosmétique."
    },
    {
     "k": "t9",
@@ -20671,7 +20671,7 @@
     "k": "t14",
     "bloc": "b3",
     "libelle": "Paragraphe",
-    "defaut": "Pour les flacons de parfum, les coffrets et les produits cosmétiques, mais aussi les spiritueux."
+    "defaut": "Insert alu cosmétique pour les flacons de parfum, les coffrets et les produits cosmétiques, mais aussi les spiritueux."
    },
    {
     "k": "t15",
@@ -23747,7 +23747,7 @@
     "k": "t12",
     "bloc": "b3",
     "libelle": "Paragraphe",
-    "defaut": "Nous gravons au laser : textes, formes et logos sont marqués de façon définitive. Sur le métal, une gravure chimique est aussi possible, selon la pièce."
+    "defaut": "Pour la gravure aluminium, nous gravons au laser : textes, formes et logos sont marqués de façon définitive. Sur le métal, une gravure chimique est aussi possible, selon la pièce."
    },
    {
     "k": "t13",

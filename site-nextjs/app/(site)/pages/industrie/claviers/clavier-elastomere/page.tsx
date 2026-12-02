@@ -184,7 +184,7 @@ export default function Page() {
                 <h1><T k="t9">Le clavier élastomère (silicone)</T></h1>
               </div>
               <div>
-                <p className="lead"><T k="t10">Des touches en silicone, robustes et isolantes, dont on choisit la forme, la couleur et le relief.</T></p>
+                <p className="lead"><T k="t10">Clavier silicone sur mesure : des touches en silicone, robustes et isolantes, dont on choisit la forme, la couleur et le relief.</T></p>
                 <div className="actions"><Lien k="l4" className="btn" href="/pages/contact/contact"><T k="t11">Nous contacter</T></Lien></div>
               </div>
             </div>

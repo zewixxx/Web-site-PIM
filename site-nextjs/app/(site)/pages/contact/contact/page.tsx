@@ -160,7 +160,7 @@ export default function Page() {
                 <h1><T k="t5">Nous contacter</T></h1>
               </div>
               <div>
-                <p className="lead"><T k="t6">Une question, un projet ou simplement une idée : écrivez-nous, même si le procédé n’est pas encore choisi. Pour un chiffrage, décrivez la pièce avec ce que vous savez déjà : usage, matière, quantité. Un plan ou un croquis aide beaucoup : vous pourrez nous l’envoyer par e-mail à</T>{" "}<a className="link" href="mailto:info@pim-industrie.fr">info@pim-industrie.fr</a>.</p>
+                <p className="lead"><T k="t6">Une question, un projet ou simplement une idée : écrivez-nous, même si le procédé n’est pas encore choisi. Pour un devis de clavier à membrane, de face avant, de plaque constructeur ou d’étiquette, décrivez la pièce avec ce que vous savez déjà : usage, matière, quantité. Un plan ou un croquis aide beaucoup : vous pourrez nous l’envoyer par e-mail à</T>{" "}<a className="link" href="mailto:info@pim-industrie.fr">info@pim-industrie.fr</a>.</p>
               </div>
             </div>
           </div>

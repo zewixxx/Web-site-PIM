@@ -233,7 +233,7 @@ export default function Page() {
                 <h1><T k="t7">Le Lexan®, pour vos claviers et faces avant</T></h1>
               </div>
               <div>
-                <p className="lead"><T k="t8">Le Lexan® est un film en polycarbonate. Chez PIM, il devient face décor de clavier à membrane, face avant plastique ou étiquette, sérigraphié et découpé sur mesure à Marckolsheim.</T></p>
+                <p className="lead"><T k="t8">Fabrication de clavier Lexan® : le Lexan® est un film en polycarbonate. Chez PIM, il devient face décor de clavier à membrane, face avant plastique ou étiquette, sérigraphié et découpé sur mesure à Marckolsheim.</T></p>
                 <div className="actions"><Lien k="l3" className="btn" href="/pages/contact/contact"><T k="t9">Nous contacter</T></Lien></div>
               </div>
             </div>

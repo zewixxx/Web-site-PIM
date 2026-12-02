@@ -10,9 +10,9 @@ const { T, Img, Lien, Bloc, Blocs } = champs(ROUTE);
 
 const metadata: Metadata = {
   title: {
-    absolute: "Étiquette métal, alu pour vins et spiritueux | PIM Industrie",
+    absolute: "Étiquettes aluminium champagne et cognac | PIM Industrie",
   },
-  description: "Étiquette métal, médaillon ou insert alu sur mesure pour bouteilles de champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
+  description: "Étiquettes aluminium sur mesure, médaillon ou insert alu pour champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
   robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
     canonical: "https://www.pim-industrie.com/pages/luxe/etiquette-vins-spiritueux",
@@ -22,8 +22,8 @@ const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Étiquette métal, alu pour vins et spiritueux | PIM Industrie",
-    description: "Étiquette métal, médaillon ou insert alu sur mesure pour bouteilles de champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
+    title: "Étiquettes aluminium champagne et cognac | PIM Industrie",
+    description: "Étiquettes aluminium sur mesure, médaillon ou insert alu pour champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
     type: "website",
     locale: "fr_FR",
     url: "https://www.pim-industrie.com/pages/luxe/etiquette-vins-spiritueux",
@@ -39,8 +39,8 @@ const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Étiquette métal, alu pour vins et spiritueux | PIM Industrie",
-    description: "Étiquette métal, médaillon ou insert alu sur mesure pour bouteilles de champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
+    title: "Étiquettes aluminium champagne et cognac | PIM Industrie",
+    description: "Étiquettes aluminium sur mesure, médaillon ou insert alu pour champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
     images: ["https://www.pim-industrie.com/img/etiquette_metal_courvoisier.jpg"],
   },
 };
@@ -110,8 +110,8 @@ const jsonLd: Json = {
       "@type": "WebPage",
       "@id": "https://www.pim-industrie.com/pages/luxe/etiquette-vins-spiritueux#page",
       url: "https://www.pim-industrie.com/pages/luxe/etiquette-vins-spiritueux",
-      name: "Étiquette métal, alu pour vins et spiritueux | PIM Industrie",
-      description: "Étiquette métal, médaillon ou insert alu sur mesure pour bouteilles de champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
+      name: "Étiquettes aluminium champagne et cognac | PIM Industrie",
+      description: "Étiquettes aluminium sur mesure, médaillon ou insert alu pour champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
       inLanguage: "fr-FR",
       isPartOf: {
         "@type": "WebSite",
@@ -149,7 +149,7 @@ const jsonLd: Json = {
     {
       "@type": "Service",
       name: "L’étiquette métal pour vins et spiritueux",
-      description: "Étiquette métal, médaillon ou insert alu sur mesure pour bouteilles de champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
+      description: "Étiquettes aluminium sur mesure, médaillon ou insert alu pour champagne, cognac et spiritueux : sérigraphie, encres miroir, découpe laser.",
       provider: {
         "@id": "https://www.pim-industrie.com/#organisation",
       },
@@ -191,12 +191,12 @@ export default function Page() {
               <div>
                 <p className="k"><T k="t10">Ce que c’est</T></p>
                 <p className="copy"><T k="t11">Un métal souple ou rigide, imprimé en sérigraphie puis découpé au laser. Les encres couleur et miroir jouent avec la lumière.</T></p>
-                <p className="copy"><T k="t12">La pièce peut être adhésive ou non, selon la pose sur la bouteille ou le coffret. On parle aussi d’étiquette alu, pour le champagne comme pour le cognac.</T></p>
+                <p className="copy"><T k="t12">La pièce peut être adhésive ou non, selon la pose sur la bouteille ou le coffret. On parle aussi d’étiquettes aluminium ou d’étiquette alu, pour le champagne comme pour le cognac.</T></p>
               </div>
               <div style={{ marginTop: "36px" }}>
                 <p className="k"><T k="t13">Pourquoi le choisir</T></p>
                 <p className="copy"><T k="t14">Elle donne du relief à la marque et se reconnaît au premier regard en rayon.</T></p>
-                <p className="copy"><T k="t15">Étiquette alu pour le champagne ou le cognac, médaillon, insert de coffret : nous l’étudions avec votre agence ou votre service packaging.</T></p>
+                <p className="copy"><T k="t15">Étiquette alu champagne, étiquette alu cognac, médaillon, insert de coffret : nous l’étudions avec votre agence ou votre service packaging.</T></p>
               </div>
             </div>
             <div><Img k="i1" className="photo tall" src="/img/creations/IMG_1659-nicolas-feuillatte-detail.webp" srcSet="/img/creations/IMG_1659-nicolas-feuillatte-detail-800.webp 800w, /img/creations/IMG_1659-nicolas-feuillatte-detail.webp 1086w" sizes="(max-width: 900px) 100vw, 50vw" alt="Étiquette métal Nicolas Feuillatte, PIM Industrie" width="1086" height="1448" /><Img k="i2" className="photo" src="/img/creations/IMG_1670-etiquettes-de-cuvees-speciales.webp" srcSet="/img/creations/IMG_1670-etiquettes-de-cuvees-speciales-800.webp 800w, /img/creations/IMG_1670-etiquettes-de-cuvees-speciales.webp 1448w" sizes="(max-width: 900px) 100vw, 50vw" alt="Étiquettes métal de cuvées spéciales, PIM Industrie" loading="lazy" width="1448" height="1086" /><Img k="i3" className="photo" src="/img/creations/IMG_1658-magnum-nicolas-feuillatte.webp" srcSet="/img/creations/IMG_1658-magnum-nicolas-feuillatte-800.webp 800w, /img/creations/IMG_1658-magnum-nicolas-feuillatte.webp 1086w" sizes="(max-width: 900px) 100vw, 50vw" alt="Magnum Nicolas Feuillatte habillé d’une étiquette métal, PIM Industrie" loading="lazy" width="1086" height="1448" /><Img k="i4" className="photo" src="/img/creations/IMG_1672-medaillon-the-real-blue-gin.webp" srcSet="/img/creations/IMG_1672-medaillon-the-real-blue-gin-800.webp 800w, /img/creations/IMG_1672-medaillon-the-real-blue-gin.webp 1086w" sizes="(max-width: 900px) 100vw, 50vw" alt="Médaillon métal The Real Blue Gin, PIM Industrie" loading="lazy" width="1086" height="1448" /><Img k="i5" className="photo" src="/img/creations/IMG_1660-palmes-dor-1992.webp" srcSet="/img/creations/IMG_1660-palmes-dor-1992-800.webp 800w, /img/creations/IMG_1660-palmes-dor-1992.webp 1086w" sizes="(max-width: 900px) 100vw, 50vw" alt="Médaillon Palmes d’Or 1992, PIM Industrie" loading="lazy" width="1086" height="1448" /><Img k="i6" className="photo" src="/img/creations/IMG_1674-decors-de-couvercles-loccitane.webp" srcSet="/img/creations/IMG_1674-decors-de-couvercles-loccitane-800.webp 800w, /img/creations/IMG_1674-decors-de-couvercles-loccitane.webp 1086w" sizes="(max-width: 900px) 100vw, 50vw" alt="Décors métal de couvercles L’Occitane, PIM Industrie" loading="lazy" width="1086" height="1448" /></div>

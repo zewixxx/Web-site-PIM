@@ -11,9 +11,9 @@ const { T, Img, Lien, Bloc, Blocs } = champs(ROUTE);
 
 const metadata: Metadata = {
   title: {
-    absolute: "Plaque constructeur et façade métal | PIM Industrie",
+    absolute: "Étiquettes métalliques, plaques et façades métal | PIM Industrie",
   },
-  description: "Plaques constructeur, plaques d’identification et de conformité, façades en aluminium, inox ou laiton : imprimées, découpées, embossées sur mesure en Alsace.",
+  description: "Étiquettes métalliques, plaques constructeur et façades en aluminium, inox ou laiton : gravées, imprimées, découpées sur mesure en Alsace.",
   robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   alternates: {
     canonical: "https://www.pim-industrie.com/pages/industrie/facade-metal",
@@ -23,8 +23,8 @@ const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Plaque constructeur et façade métal | PIM Industrie",
-    description: "Plaques constructeur, plaques d’identification et de conformité, façades en aluminium, inox ou laiton : imprimées, découpées, embossées sur mesure en Alsace.",
+    title: "Étiquettes métalliques, plaques et façades métal | PIM Industrie",
+    description: "Étiquettes métalliques, plaques constructeur et façades en aluminium, inox ou laiton : gravées, imprimées, découpées sur mesure en Alsace.",
     type: "website",
     locale: "fr_FR",
     url: "https://www.pim-industrie.com/pages/industrie/facade-metal",
@@ -40,8 +40,8 @@ const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Plaque constructeur et façade métal | PIM Industrie",
-    description: "Plaques constructeur, plaques d’identification et de conformité, façades en aluminium, inox ou laiton : imprimées, découpées, embossées sur mesure en Alsace.",
+    title: "Étiquettes métalliques, plaques et façades métal | PIM Industrie",
+    description: "Étiquettes métalliques, plaques constructeur et façades en aluminium, inox ou laiton : gravées, imprimées, découpées sur mesure en Alsace.",
     images: ["https://www.pim-industrie.com/img/identification_boite_de_vitesse_copie2.jpg"],
   },
 };
@@ -111,8 +111,8 @@ const jsonLd: Json = {
       "@type": "WebPage",
       "@id": "https://www.pim-industrie.com/pages/industrie/facade-metal#page",
       url: "https://www.pim-industrie.com/pages/industrie/facade-metal",
-      name: "Plaque constructeur et façade métal | PIM Industrie",
-      description: "Plaques constructeur, plaques d’identification et de conformité, façades en aluminium, inox ou laiton : imprimées, découpées, embossées sur mesure en Alsace.",
+      name: "Étiquettes métalliques, plaques et façades métal | PIM Industrie",
+      description: "Étiquettes métalliques, plaques constructeur et façades en aluminium, inox ou laiton : gravées, imprimées, découpées sur mesure en Alsace.",
       inLanguage: "fr-FR",
       isPartOf: {
         "@type": "WebSite",
@@ -150,7 +150,7 @@ const jsonLd: Json = {
     {
       "@type": "Service",
       name: "Façades et plaques métal",
-      description: "Plaques constructeur, plaques d’identification et de conformité, façades en aluminium, inox ou laiton : imprimées, découpées, embossées sur mesure en Alsace.",
+      description: "Étiquettes métalliques, plaques constructeur et façades en aluminium, inox ou laiton : gravées, imprimées, découpées sur mesure en Alsace.",
       provider: {
         "@id": "https://www.pim-industrie.com/#organisation",
       },
@@ -197,7 +197,7 @@ export default function Page() {
               <div style={{ marginTop: "36px" }}>
                 <p className="k"><T k="t13">Pourquoi le choisir</T></p>
                 <p className="copy"><T k="t14">Son premier rôle est d’informer : identifier une machine, un équipement ou une marque, et porter les mentions obligatoires. La</T>{" "}<Lien k="l4" className="link" href="/pages/industrie/plaque-constructeur"><T k="t15">plaque constructeur</T></Lien>{" "}<T k="t16">assure la traçabilité et doit tenir dans le temps.</T></p>
-                <p className="copy"><T k="t17">Autres usages : plaque d’outillage, plaque de tare, plaque de conformité électrique ou de certification (type CE). Et pour le décor, voyez nos étiquettes métal.</T></p>
+                <p className="copy"><T k="t17">Autres usages : plaque d’outillage, plaque de tare, plaque de conformité électrique ou de certification (type CE), étiquettes métalliques d’identification. Et pour le décor, voyez nos étiquettes métal.</T></p>
               </div>
             </div>
             <div><Img k="i1" className="photo tall" src="/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp" srcSet="/img/facades-et-plaques-metal-fabrication-pim-industrie-piece-800.webp 800w, /img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp 1213w" sizes="(max-width: 900px) 100vw, 50vw" alt="Façades et plaques métal, réalisation PIM Industrie" width="1213" height="925" /><Img k="i2" className="photo" src="/img/decoupe-laser-dans-latelier-pim.webp" srcSet="/img/decoupe-laser-dans-latelier-pim-800.webp 800w, /img/decoupe-laser-dans-latelier-pim.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Façades et plaques métal, détail" loading="lazy" style={{ marginTop: "24px" }} width="1600" height="900" /></div>

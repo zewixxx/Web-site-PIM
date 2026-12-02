@@ -177,7 +177,7 @@ export default function Page() {
                 <h1><T k="t7">L’insert pour parfums et cosmétiques</T></h1>
               </div>
               <div>
-                <p className="lead"><T k="t8">Le détail métal qui habille un flacon ou un coffret.</T></p>
+                <p className="lead"><T k="t8">Le détail métal qui habille un flacon ou un coffret : insert alu et étiquette cosmétique.</T></p>
                 <div className="actions"><Lien k="l3" className="btn" href="/pages/contact/contact"><T k="t9">Nous contacter</T></Lien></div>
               </div>
             </div>
@@ -195,7 +195,7 @@ export default function Page() {
               </div>
               <div style={{ marginTop: "36px" }}>
                 <p className="k"><T k="t13">Pourquoi le choisir</T></p>
-                <p className="copy"><T k="t14">Pour les flacons de parfum, les coffrets et les produits cosmétiques, mais aussi les spiritueux.</T></p>
+                <p className="copy"><T k="t14">Insert alu cosmétique pour les flacons de parfum, les coffrets et les produits cosmétiques, mais aussi les spiritueux.</T></p>
                 <p className="copy"><T k="t15">La finition est choisie avec vous, sur échantillon.</T></p>
               </div>
             </div>

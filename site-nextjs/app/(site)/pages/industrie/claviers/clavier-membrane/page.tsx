@@ -178,7 +178,7 @@ export default function Page() {
                 <h1><T k="t7">Le clavier à membrane</T></h1>
               </div>
               <div>
-                <p className="lead"><T k="t8">Une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate (Lexan®) ou en polyester, à partir de 0,5 mm d’épaisseur.</T></p>
+                <p className="lead"><T k="t8">Fabrication de clavier à membrane (clavier souple) sur mesure : une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate (Lexan®) ou en polyester, à partir de 0,5 mm d’épaisseur.</T></p>
                 <div className="actions"><Lien k="l3" className="btn" href="/pages/contact/contact"><T k="t9">Nous contacter</T></Lien></div>
               </div>
             </div>
@@ -191,7 +191,7 @@ export default function Page() {
             <div>
               <div>
                 <p className="k"><T k="t10">Ce que c’est</T></p>
-                <p className="copy"><T k="t11">Un clavier à membrane est un assemblage de films (polyester ou polycarbonate) et d’adhésifs. La face du dessus porte le décor ; en dessous, des circuits souples assurent le contact électrique. Une languette souple, la limande, se branche directement sur votre électronique. On l’appelle aussi clavier souple,</T>{" "}<Lien k="l4" className="link" href="/pages/industrie/lexan"><T k="t12">clavier Lexan</T></Lien>{" "}<T k="t13">ou clavier mou.</T></p>
+                <p className="copy"><T k="t11">Un clavier à membrane est un assemblage de films (polyester ou polycarbonate) et d’adhésifs. La face du dessus porte le décor ; en dessous, des circuits souples assurent le contact électrique. Une languette souple, la limande, se branche directement sur votre électronique. On l’appelle aussi clavier souple,</T>{" "}<Lien k="l4" className="link" href="/pages/industrie/lexan"><T k="t12">clavier Lexan</T></Lien>{" "}<T k="t13">ou clavier mou. On dit aussi, plus simplement, clavier membrane.</T></p>
                 <p className="copy"><T k="t14">Par rapport à un clavier mécanique, il est plus fin, se nettoie facilement et prend la forme que vous voulez.</T></p>
               </div>
               <div style={{ marginTop: "36px" }}>
@@ -210,7 +210,7 @@ export default function Page() {
             <div>
               <p className="k"><T k="t18">Spécifications</T></p>
               <h2><T k="t19">En bref</T></h2>
-              <p className="copy" style={{ marginTop: "16px" }}><T k="t20">Quantités et délais sont précisés au devis, selon la pièce et la série.</T></p>
+              <p className="copy" style={{ marginTop: "16px" }}><T k="t20">Pour un devis de clavier à membrane, quantités et délais sont précisés selon la pièce et la série.</T></p>
               <p className="note"><T k="t21">Fichiers acceptés avec la demande : PDF, DXF, DWG, AI, JPG ou PNG. Un mot technique vous échappe ?</T>{" "}<Lien k="l5" className="link" href="/pages/ressources/glossaire"><T k="t22">Le glossaire</T></Lien>.</p>
               <div className="actions"><Lien k="l6" className="btn" href="/pages/contact/contact"><T k="t24">Nous contacter</T></Lien></div>
             </div>
