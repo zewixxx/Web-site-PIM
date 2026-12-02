@@ -49,7 +49,7 @@ export default async function PageAdmin({ searchParams }: { searchParams: Promis
           <div>
             <b>2</b>
             <h3>Cliquez sur ce que vous voulez changer</h3>
-            <p>Dans la page affichée, cliquez sur un texte, une image, un bouton ou un bloc, puis modifiez-le dans le panneau de gauche. « + Bloc » ajoute du contenu.</p>
+            <p>Dans la page affichée, cliquez sur un texte, une image, un bouton ou un bloc, puis modifiez-le dans le panneau de gauche. « + Ajouter un bloc » ajoute du contenu.</p>
           </div>
           <div>
             <b>3</b>
@@ -179,7 +179,7 @@ function Connexion({ erreur }: { erreur: string | undefined }) {
           </button>
         </form>
         <p className="adm-retour">
-          <Link href="/">← Aller sur le site PIM Industrie</Link>
+          <Link href="/">← Retour au site</Link>
         </p>
       </div>
     </main>

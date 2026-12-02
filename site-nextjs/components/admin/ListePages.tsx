@@ -153,7 +153,7 @@ export default function ListePages({ pages, csrf, filtreInitial, ordreGroupes, g
                         <>
                           <span aria-hidden="true"> | </span>
                           <button type="button" className="supprimer" disabled={occupe} onClick={() => void agir("/admin/api/annuler", { route: p.route }, `Abandonner les modifications non publiées de « ${p.libelle} » ?`, `Brouillon de « ${p.libelle} » abandonné.`)}>
-                            Abandonner le brouillon
+                            Annuler les modifications
                           </button>
                         </>
                       )}

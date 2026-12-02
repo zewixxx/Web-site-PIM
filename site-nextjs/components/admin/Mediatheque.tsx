@@ -71,7 +71,7 @@ export default function Mediatheque({ images, csrf, aSynchroniser }: { images: I
   }
 
   async function retablir(im: ImageSite) {
-    if (!(await confirmer(`L’image d’origine revient sur ${nb(im)}. Rien n’est public avant la publication.`, { titre: "Rétablir l’image d’origine ?", confirmer: "Rétablir" }))) return;
+    if (!(await confirmer(`L’image d’origine revient sur ${nb(im)}. Rien n’est public avant la publication.`, { titre: "Rétablir l’image d’origine ?", confirmer: "Revenir à l’origine" }))) return;
     void agir(im, () => enregistrer(im.cle, null, "Image d’origine rétablie partout (brouillon)."));
   }
 
@@ -79,7 +79,7 @@ export default function Mediatheque({ images, csrf, aSynchroniser }: { images: I
     if (
       !(await confirmer("Les photos changées sur une seule page seront appliquées à toutes les pages qui montrent la même image. Les photos retirées d’une page restent retirées. Rien n’est public avant la publication.", {
         titre: "Synchroniser les images entre les pages ?",
-        confirmer: "Synchroniser",
+        confirmer: "Appliquer partout",
       }))
     )
       return;
@@ -161,7 +161,7 @@ export default function Mediatheque({ images, csrf, aSynchroniser }: { images: I
                 </details>
                 <div className="mim-actions">
                   <label className="adm-btn primaire" aria-disabled={occupe !== ""}>
-                    {occupe === im.cle ? "Remplacement…" : "Envoyer une photo"}
+                    {occupe === im.cle ? "Remplacement…" : "Importer une photo"}
                     <input
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
@@ -178,7 +178,7 @@ export default function Mediatheque({ images, csrf, aSynchroniser }: { images: I
                   </button>
                   {commune !== undefined && (
                     <button type="button" className="adm-btn" disabled={occupe !== ""} onClick={() => void retablir(im)}>
-                      Rétablir l’originale
+                      Revenir à l’image d’origine
                     </button>
                   )}
                 </div>

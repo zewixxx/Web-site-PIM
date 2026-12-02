@@ -365,9 +365,9 @@ figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .row .actions { margin-top: 20px; }
 
 /* Parc machines */
-.parc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.parc article { background: #fff; border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column; }
-.parc img { width: 100%; height: 190px; object-fit: cover; }
+.parc { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 24px; } /* toutes les cartes d’une vue à la même hauteur, rangée après rangée */
+.parc article { background: #fff; border-radius: var(--r-card); overflow: hidden; display: flex; flex-direction: column; min-height: var(--parc-h, auto); }
+.parc img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10 !important; object-fit: cover !important; }
 .parc .body { padding: 24px; }
 .parc h3 { margin-bottom: 10px; }
 .parc ul { padding-left: 18px; margin: 0; }
@@ -729,7 +729,6 @@ form:not([data-mode]) span[data-only="devis"] { display: none; }
 /* Volets « Selon votre domaine » : image limitée en largeur sur tablette / mobile */
 @media (max-width: 900px) {
   .acc .in img { max-width: 480px; }
-  .parc img { height: clamp(190px, 40vw, 300px); }
 }
 /* Pages légales, 404, merci / erreur : colonne de texte alignée sur le titre */
 .wrap.prose { max-width: none; }
@@ -748,12 +747,11 @@ details[id] { scroll-margin-top: 100px; }
 .parc-view[hidden] { display: none; }
 .parc .body { display: flex; flex-direction: column; flex: 1; }
 .parc .more { margin-top: auto; align-self: flex-start; font: inherit; font-size: 14.5px; font-weight: 500; color: var(--pim); background: none; border: 1px solid var(--pim); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
-.parc .kv + .more { margin-top: 18px; }
+.parc .kv:has(+ .more) { margin-bottom: 18px; }
+.parc .kv + .more { margin-top: auto; }
 .parc .more:hover { background: var(--pim); color: #fff; }
-.parc.n3 { grid-template-columns: repeat(3, 1fr); }
-.ph-wait { height: 190px; background: var(--pim-tint); display: flex; align-items: center; justify-content: center; }
+.ph-wait { aspect-ratio: 16 / 10; background: var(--pim-tint); display: flex; align-items: center; justify-content: center; }
 .ph-wait span { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--pim); }
-@media (max-width: 900px) { .parc.n3 { grid-template-columns: 1fr; } }
 
 /* Formulaire de contact : captcha « puzzle » auto-hébergé — états : chargement, pret, verif, reussi, inactif, erreur */
 .pz-zone { gap: 6px; }

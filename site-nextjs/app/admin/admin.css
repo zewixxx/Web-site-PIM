@@ -455,12 +455,12 @@
 .apr-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
 /* Cadrage d'une image : la photo entière, et le format affiché en pointillés. */
 .cad-voile { z-index: 340; }
-.cad-fenetre { width: min(860px, 100%); }
+.cad-fenetre { width: min(1240px, 100%); max-height: min(920px, 100%); }
 .cad-fenetre .adm-espace { flex: 1; }
 .cad-fenetre .mdl-haut { align-items: flex-start; }
 .cad-fenetre .mdl-haut h2 { margin-bottom: 4px; }
 .cad-corps { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 22px; padding: 18px 20px 16px; }
-.cad-scene { position: relative; flex: none; overflow: hidden; border-radius: 14px; background: #2a2727; }
+.cad-scene { position: relative; flex: none; overflow: hidden; border-radius: 14px; background-color: #3a3636; background-image: linear-gradient(45deg, #2e2b2b 25%, transparent 25%, transparent 75%, #2e2b2b 75%), linear-gradient(45deg, #2e2b2b 25%, transparent 25%, transparent 75%, #2e2b2b 75%); background-size: 22px 22px; background-position: 0 0, 11px 11px; touch-action: none; }
 .cad-scene img { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; }
 .cad-cadre { position: absolute; box-sizing: border-box; border: 3px dashed #fff; outline: 3px dashed var(--pim); outline-offset: -7px; box-shadow: 0 0 0 9999px rgba(18, 16, 16, .58); cursor: grab; touch-action: none; }
 .cad-cadre:active { cursor: grabbing; }
@@ -648,3 +648,9 @@
 .gdm-absents img { width: 56px; height: 42px; object-fit: cover; border-radius: 8px; filter: grayscale(.6); opacity: .8; }
 .gdm-absents span { flex: 1; font-weight: 500; }
 .wpe-note-domaine { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #edf7f0; font-size: 13px; color: #24543a; }
+
+.cad-rapides { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-bottom: 8px; }
+.cad-rapides .adm-btn { width: 100%; }
+.cad-info { max-width: 200px; margin: 6px 0 0; text-align: center; }
+.cad-cadre.deborde { border-color: #ffd36b; }
+.mdl-fenetre .cad-corps { overflow-y: auto; }

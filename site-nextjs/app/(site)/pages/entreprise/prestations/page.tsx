@@ -299,7 +299,7 @@ export default function Page() {
             <div className="parc-views" data-parc-box="">
               <div className="parc parc-view" id="parc-familles" data-view="">
                 <article>
-                  <Img k="i9" src="/img/serigraphie.webp" srcSet="/img/serigraphie-800.webp 800w, /img/serigraphie.webp 1152w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Impression" loading="lazy" width="1152" height="864" />
+                  <Img k="i9" src="/img/etiquette-plastique-serigraphie.webp" srcSet="/img/etiquette-plastique-serigraphie-800.webp 800w, /img/etiquette-plastique-serigraphie.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Façade imprimée en sérigraphie, PIM Industrie" loading="lazy" width="1600" height="1600" />
                   <div className="body">
                     <h3><T k="t84">Impression</T></h3>
                     <table className="kv">

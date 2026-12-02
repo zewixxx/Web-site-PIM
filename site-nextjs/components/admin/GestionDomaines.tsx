@@ -152,7 +152,7 @@ export default function GestionDomaines({ csrf, lignes: lignesInitiales, domaine
                     Choisir une photo
                   </button>
                   <label className="adm-btn" aria-disabled={occupe !== ""}>
-                    Envoyer
+                    Importer
                     <input
                       type="file"
                       accept="image/jpeg,image/png,image/webp"
@@ -166,7 +166,7 @@ export default function GestionDomaines({ csrf, lignes: lignesInitiales, domaine
                   </label>
                   {infos.photo?.origine === "domaine" && (
                     <button type="button" className="adm-btn" disabled={occupe !== ""} onClick={() => void agir(l, { action: "photo" }, `« ${l.libelle} » reprend sa photo par défaut pour ${domaine.libelle}.`)}>
-                      Photo par défaut
+                      Reprendre la photo habituelle
                     </button>
                   )}
                 </div>

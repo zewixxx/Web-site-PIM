@@ -5,7 +5,7 @@ import { estPageProduit } from "@/lib/server/admin-ecrans";
 import { manifesteEditeur } from "@/lib/server/contenu";
 import { journalAdmin } from "@/lib/server/journal";
 import { imageValide } from "@/lib/contenu/liens";
-import { ErreurImage, enregistrerImage, lireCadrage } from "@/lib/server/images";
+import { ErreurImage, enregistrerImage, lireCadrage, lireRatio } from "@/lib/server/images";
 import { lireOctetsImage } from "@/lib/server/medias";
 import { config } from "@/lib/server/config";
 
@@ -45,7 +45,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     /* Toujours recadré au format de l'emplacement : la mise en page ne bouge pas.
        Si un cadrage est fourni, c'est la zone choisie dans l'éditeur qui est gardée. */
-    const media = await enregistrerImage(octets, photoDomaine ? 1600 : champ!.width, photoDomaine ? 1200 : champ!.height, true, { nom, cadrage: lireCadrage(form.get("cadrage")) });
+    const media = await enregistrerImage(octets, photoDomaine ? 1600 : champ!.width, photoDomaine ? 1200 : champ!.height, true, { nom, cadrage: lireCadrage(form.get("cadrage")), ratio: lireRatio(form.get("ratio")) });
     await journalAdmin(request.headers, "image", `image ${media} envoyée pour ${route} (${cle})`);
     return reponseJson({ ok: true, media });
   } catch (e) {

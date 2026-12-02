@@ -1,5 +1,5 @@
 "use client";
-/* Boutons « Publier » et « Abandonner » du tableau de bord, et rechargement d'une ancienne version. */
+/* Boutons « Publier le site » et « Annuler toutes les modifications » du tableau de bord, et rechargement d'une ancienne version. */
 import { useState } from "react";
 import { appelerApi } from "@/lib/client/admin";
 import { confirmer } from "@/lib/client/dialogue";
@@ -28,7 +28,7 @@ export function BoutonsPublication({ csrf, nombre }: { csrf: string; nombre: num
           Publier le site
         </button>
         <button type="button" className="adm-btn danger" disabled={occupe || nombre === 0} onClick={() => agir("/admin/api/annuler", "Abandonner toutes les modifications non publiées ? Le brouillon revient à la version publiée.", "Brouillon abandonné.")}>
-          Abandonner les modifications
+          Annuler toutes les modifications
         </button>
       </div>
       {message !== null && <p className={"adm-alerte" + (message.erreur ? "" : " adm-ok")}>{message.texte}</p>}
@@ -40,7 +40,7 @@ export function Historique({ csrf, versions }: { csrf: string; versions: { nom: 
   const [message, setMessage] = useState<string | null>(null);
 
   async function restaurer(nom: string) {
-    if (!(await confirmer("Les modifications non publiées actuelles seront remplacées. Rien n’est public tant que vous n’avez pas publié.", { titre: "Recharger cette version dans le brouillon ?", confirmer: "Recharger", danger: true }))) return;
+    if (!(await confirmer("Les modifications non publiées actuelles seront remplacées. Rien n’est public tant que vous n’avez pas publié.", { titre: "Restaurer cette version ?", confirmer: "Restaurer", danger: true }))) return;
     const r = await appelerApi("/admin/api/restaurer", csrf, { nom });
     if (r.ok) window.location.reload();
     else setMessage(r.message ?? "Échec.");
@@ -57,7 +57,7 @@ export function Historique({ csrf, versions }: { csrf: string; versions: { nom: 
               <small>Version publiée avant cette date</small>
             </div>
             <button type="button" className="adm-btn" onClick={() => restaurer(v.nom)}>
-              Recharger dans le brouillon
+              Restaurer cette version
             </button>
           </li>
         ))}

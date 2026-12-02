@@ -33,6 +33,31 @@ export function initParc({ signal }: Portee): void {
       { signal },
     );
   });
+  /* Tous les encadrés à la même taille, quelle que soit la vue : on mesure la carte la plus haute de toutes les vues
+     (affichées un instant, sans rendu à l'écran) et on l'impose à toutes. Recalculé quand la largeur change. */
+  function egaliser(): void {
+    if (!box) return;
+    box.style.removeProperty("--parc-h");
+    const cachees = Array.from(views).filter((v) => v.hidden);
+    cachees.forEach((v) => (v.hidden = false));
+    let max = 0;
+    box.querySelectorAll<HTMLElement>("[data-view] > article").forEach((a) => {
+      max = Math.max(max, a.getBoundingClientRect().height);
+    });
+    cachees.forEach((v) => (v.hidden = true));
+    if (max > 0) box.style.setProperty("--parc-h", Math.ceil(max) + "px");
+  }
+  let minuteur = 0;
+  const plusTardEgaliser = () => {
+    window.clearTimeout(minuteur);
+    minuteur = window.setTimeout(egaliser, 120);
+  };
+  window.addEventListener("resize", plusTardEgaliser, { signal });
+  /* les photos chargées après coup peuvent changer la hauteur des cartes */
+  box.querySelectorAll("img").forEach((img) => img.addEventListener("load", plusTardEgaliser, { signal, once: true }));
+  signal.addEventListener("abort", () => window.clearTimeout(minuteur));
+  egaliser();
+
   if (!show(location.hash.replace("#", ""), true)) show("parc-familles", false);
   window.addEventListener("hashchange", () => show(location.hash.replace("#", ""), true), { signal });
 }

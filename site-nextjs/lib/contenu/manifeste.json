@@ -2343,7 +2343,7 @@
    {
     "k": "t75",
     "bloc": "b6",
-    "libelle": "Texte en italique",
+    "libelle": "Texte en gras",
     "defaut": "[Prénom]"
    },
    {
@@ -2355,7 +2355,7 @@
    {
     "k": "t77",
     "bloc": "b6",
-    "libelle": "Texte en italique",
+    "libelle": "Texte",
     "defaut": "[année]"
    },
    {
@@ -2367,7 +2367,7 @@
    {
     "k": "t79",
     "bloc": "b6",
-    "libelle": "Texte en italique",
+    "libelle": "Texte en gras",
     "defaut": "[Prénom]"
    },
    {
@@ -2379,7 +2379,7 @@
    {
     "k": "t81",
     "bloc": "b6",
-    "libelle": "Texte en italique",
+    "libelle": "Texte",
     "defaut": "[formation]"
    },
    {
@@ -2391,7 +2391,7 @@
    {
     "k": "t83",
     "bloc": "b6",
-    "libelle": "Texte en italique",
+    "libelle": "Texte",
     "defaut": "[année]"
    },
    {
@@ -2403,13 +2403,13 @@
    {
     "k": "t85",
     "bloc": "b6",
-    "libelle": "Texte en italique",
+    "libelle": "Texte en gras",
     "defaut": "[Prénom]"
    },
    {
     "k": "t86",
     "bloc": "b6",
-    "libelle": "Texte en italique",
+    "libelle": "Texte",
     "defaut": "[Poste]"
    },
    {
@@ -2421,7 +2421,7 @@
    {
     "k": "t88",
     "bloc": "b6",
-    "libelle": "Texte en italique",
+    "libelle": "Texte",
     "defaut": "[année]"
    },
    {
@@ -4051,10 +4051,10 @@
    {
     "k": "i9",
     "bloc": "b4",
-    "src": "/img/serigraphie.webp",
-    "alt": "Impression",
-    "width": 1152,
-    "height": 864
+    "src": "/img/etiquette-plastique-serigraphie.webp",
+    "alt": "Façade imprimée en sérigraphie, PIM Industrie",
+    "width": 1600,
+    "height": 1600
    },
    {
     "k": "i10",
@@ -21038,6 +21038,60 @@
     "defaut": "Nous contacter"
    },
    {
+    "k": "t81",
+    "bloc": "b2",
+    "libelle": "Bouton",
+    "defaut": "Voir nos réalisations"
+   },
+   {
+    "k": "t82",
+    "bloc": "b2",
+    "libelle": "Texte",
+    "defaut": "1961"
+   },
+   {
+    "k": "t83",
+    "bloc": "b2",
+    "libelle": "Texte",
+    "defaut": "un savoir-faire alsacien, à Marckolsheim"
+   },
+   {
+    "k": "t84",
+    "bloc": "b2",
+    "libelle": "Texte",
+    "defaut": "100 %"
+   },
+   {
+    "k": "t85",
+    "bloc": "b2",
+    "libelle": "Texte",
+    "defaut": "des pièces contrôlées avant expédition"
+   },
+   {
+    "k": "t86",
+    "bloc": "b2",
+    "libelle": "Texte",
+    "defaut": "± 0,3 mm"
+   },
+   {
+    "k": "t87",
+    "bloc": "b2",
+    "libelle": "Texte",
+    "defaut": "de tolérance en découpe laser"
+   },
+   {
+    "k": "t88",
+    "bloc": "b2",
+    "libelle": "Texte",
+    "defaut": "48 h"
+   },
+   {
+    "k": "t89",
+    "bloc": "b2",
+    "libelle": "Texte",
+    "defaut": "pour répondre à votre demande, en jours ouvrés"
+   },
+   {
     "k": "t8",
     "bloc": "b3",
     "libelle": "Surtitre",
@@ -21626,6 +21680,12 @@
     "bloc": "b2",
     "libelle": "Nous contacter",
     "defaut": "/pages/contact/contact"
+   },
+   {
+    "k": "l20",
+    "bloc": "b2",
+    "libelle": "Voir nos réalisations",
+    "defaut": "/pages/entreprise/references#luxe"
    },
    {
     "k": "l3",

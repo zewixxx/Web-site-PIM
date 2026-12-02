@@ -164,17 +164,23 @@ export default function Page() {
         <section className="hero">
           <div className="wrap">
             <p className="crumbs"><Lien k="l1" href="/"><T k="t1">Accueil</T></Lien><span>/</span><T k="t3">{"Luxe & PLV"}</T></p>
-            <div className="split">
+            <div className="split start">
               <div>
                 <p className="k"><T k="t4">{"Luxe & PLV"}</T></p>
                 <h1><T k="t5">L’exception, en série.</T></h1>
               </div>
               <div>
                 <p className="lead"><T k="t6">Étiquettes et médaillons métal, inserts, dômage résine, PLV et présentoirs pour les maisons de vins, de spiritueux, de parfums et de cosmétiques. Chaque pièce est contrôlée une à une, pour que la centième soit aussi juste que la première.</T></p>
-                <div className="actions"><Lien k="l2" className="btn" href="/pages/contact/contact"><T k="t7">Nous contacter</T></Lien></div>
+                <div className="actions"><Lien k="l2" className="btn" href="/pages/contact/contact"><T k="t7">Nous contacter</T></Lien><Lien k="l20" className="btn line" href="/pages/entreprise/references#luxe"><T k="t81">Voir nos réalisations</T></Lien></div>
               </div>
             </div>
             <Img k="i1" className="photo hero-img" src="/img/pieces-de-luxe-etiquettes-flacons-coffrets.webp" srcSet="/img/pieces-de-luxe-etiquettes-flacons-coffrets-800.webp 800w, /img/pieces-de-luxe-etiquettes-flacons-coffrets.webp 1600w" sizes="(max-width: 1168px) calc(100vw - 48px), 1120px" alt="Pièces de luxe : étiquettes, flacons, coffrets" fetchPriority="high" width="1600" height="1000" />
+            <div className="stats">
+              <div><b><T k="t82">1961</T></b><span><T k="t83">un savoir-faire alsacien, à Marckolsheim</T></span></div>
+              <div><b><T k="t84">100 %</T></b><span><T k="t85">des pièces contrôlées avant expédition</T></span></div>
+              <div><b><T k="t86">± 0,3 mm</T></b><span><T k="t87">de tolérance en découpe laser</T></span></div>
+              <div><b><T k="t88">48 h</T></b><span><T k="t89">pour répondre à votre demande, en jours ouvrés</T></span></div>
+            </div>
           </div>
         </section>
         </Bloc>

@@ -88,7 +88,7 @@ export default function MesImages({ csrf }: { csrf: string }) {
       setMessage({ erreur: false, texte: "Toutes les images sont utilisées : rien à nettoyer." });
       return;
     }
-    if (!(await confirmer(`${inutiles} image${inutiles > 1 ? "s" : ""} qu’aucune page n’utilise (ni aucune version archivée) ${inutiles > 1 ? "seront supprimées" : "sera supprimée"} définitivement.`, { titre: "Nettoyer la médiathèque ?", confirmer: "Supprimer", danger: true }))) return;
+    if (!(await confirmer(`${inutiles} image${inutiles > 1 ? "s" : ""} qu’aucune page n’utilise (ni aucune version archivée) ${inutiles > 1 ? "seront supprimées" : "sera supprimée"} définitivement.`, { titre: "Supprimer les images inutilisées ?", confirmer: "Supprimer", danger: true }))) return;
     const r = await appelerApi("/admin/api/medias", csrf, { action: "purger" });
     setMessage({ erreur: !r.ok, texte: r.ok ? `${String(r.supprimees ?? 0)} image(s) supprimée(s).` : (r.message ?? "Nettoyage impossible.") });
     await charger();
@@ -113,7 +113,7 @@ export default function MesImages({ csrf }: { csrf: string }) {
     >
       <div className="adm-outils-liste">
         <button type="button" className="adm-btn primaire" onClick={() => champ.current?.click()}>
-          Ajouter des images
+          Importer des images
         </button>
         <input
           ref={champ}
@@ -130,7 +130,7 @@ export default function MesImages({ csrf }: { csrf: string }) {
         <span className="adm-espace" />
         <span className="adm-note">{medias === null ? "Chargement…" : `${liste.length} image${liste.length > 1 ? "s" : ""}`}</span>
         <button type="button" className="adm-btn" onClick={() => void purger()}>
-          Nettoyer les images inutilisées
+          Supprimer les images inutilisées
         </button>
       </div>
       {message !== null && (

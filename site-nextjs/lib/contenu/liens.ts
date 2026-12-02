@@ -27,7 +27,8 @@ export function lienValide(valeur: unknown): string {
 export const estLienExterne = (href: string): boolean => /^https?:\/\//i.test(href);
 
 const IMAGE_MEDIA = /^\/media\/[a-f0-9]{24}\.webp$/;
-const IMAGE_SITE = /^\/img\/[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.(webp|jpe?g|png|svg|gif)$/i;
+/* un sous-dossier d'images du site est accepté (creations, logos) */
+const IMAGE_SITE = /^\/img\/(?:creations\/|logos\/)?[A-Za-z0-9][A-Za-z0-9._-]{0,120}\.(webp|jpe?g|png|svg|gif)$/i;
 
 /** Source d'image acceptée : image envoyée (/media/<id>.webp) ou image du site (/img/…). Renvoie "" sinon. */
 export function imageValide(valeur: unknown): string {

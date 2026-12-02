@@ -159,7 +159,7 @@ export default function SelecteurMedia({ csrf, onFermer }: { csrf: string; onFer
           <span className="adm-espace" />
           <input type="search" value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher…" aria-label="Rechercher une image" />
           <button type="button" className="adm-btn primaire" onClick={() => champFichier.current?.click()}>
-            Envoyer une image
+            Importer une image
           </button>
           <input
             ref={champFichier}
@@ -191,7 +191,7 @@ export default function SelecteurMedia({ csrf, onFermer }: { csrf: string; onFer
             ) : mediasFiltres.length === 0 ? (
               <div className="mdl-vide">
                 <strong>{medias.length === 0 ? "Aucune image envoyée pour l’instant" : "Aucune image ne correspond"}</strong>
-                <p>Glissez-déposez des images ici, ou cliquez sur « Envoyer une image ». Formats JPEG, PNG ou WebP, 8 Mo au maximum.</p>
+                <p>Glissez-déposez des images ici, ou cliquez sur « Importer une image ». Formats JPEG, PNG ou WebP, 8 Mo au maximum.</p>
               </div>
             ) : (
               <ul className="mdl-grille">

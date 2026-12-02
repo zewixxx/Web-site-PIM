@@ -106,7 +106,7 @@ const noeudElement = (cible: EventTarget | null): Element | null => {
 /** « /page/?x=1#ancre » -> « /page » */
 const cheminDe = (href: string): string => href.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
 
-/** Rend visible un élément caché dans un volet replié (<details>) ou un onglet inactif de la page affichée. */
+/** Rend visible un élément caché dans un volet replié (<details>), un onglet inactif ou une vue masquée de la page affichée. */
 function reveler(el: Element): void {
   for (let n: Element | null = el; n !== null; n = n.parentElement) {
     if (n.tagName === "DETAILS" && !(n as HTMLDetailsElement).open) (n as HTMLDetailsElement).open = true;
@@ -114,6 +114,8 @@ function reveler(el: Element): void {
       const onglet = n.ownerDocument.querySelector<HTMLElement>(`[role="tab"][aria-controls="${CSS.escape(n.id)}"]`);
       onglet?.click();
     }
+    /* bloc caché qui s’ouvre par un bouton de la page (vues du parc machines : data-parc) */
+    if ((n as HTMLElement).hidden && n.id !== "") n.ownerDocument.querySelector<HTMLElement>(`[data-parc="${CSS.escape(n.id)}"], [aria-controls="${CSS.escape(n.id)}"]`)?.click();
   }
 }
 
@@ -189,7 +191,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
   const modifieesAuChargement = useRef(new Set(page.images.filter((c) => imageEffective(initialPage.images?.[c.k], partageesInitiales[cleImage(c)]).modif?.media !== undefined || imageEffective(initialPage.images?.[c.k], partageesInitiales[cleImage(c)]).modif?.src !== undefined).map((c) => c.k)));
   const [message, setMessage] = useState<{ type: "ok" | "erreur"; texte: string } | null>(null);
   const [occupe, setOccupe] = useState(false);
-  const [attente, setAttente] = useState<{ champ: ChampImage; src: string; fichier?: File; objet?: boolean; ou: "partout" | "page" } | null>(null);
+  const [attente, setAttente] = useState<{ champ: ChampImage; src: string; fichier?: File; objet?: boolean; ou: "partout" | "page"; format: { ratio: number; legende: string } } | null>(null);
   const [erreurCadrage, setErreurCadrage] = useState<string | null>(null);
   const [nonPublie, setNonPublie] = useState(nonPublieInitial);
   const [jamaisPubliee, setJamaisPubliee] = useState(jamaisInitial);
@@ -387,7 +389,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
   }
 
   async function abandonner() {
-    if (!(await confirmer("Elles seront perdues.", { titre: "Abandonner les modifications non publiées ?", confirmer: "Abandonner", danger: true }))) return;
+    if (!(await confirmer("Les modifications non publiées de cette page seront perdues.", { titre: "Revenir à la version publiée ?", confirmer: "Annuler les modifications", danger: true }))) return;
     const r = await appelerApi("/admin/api/annuler", csrf, { route });
     if (r.ok) {
       depart.current = true;
@@ -562,6 +564,22 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
       return { ...c, liens: sansVide(liens) };
     });
 
+  /** Format de l'emplacement tel qu'il est affiché dans l'aperçu (le CSS de la page peut différer des dimensions du code). */
+  const formatAffiche = (champ: ChampImage): { ratio: number; legende: string } => {
+    let el: Element | undefined;
+    try {
+      const tous = Array.from(cadre.current?.contentDocument?.querySelectorAll<HTMLElement>("img[data-pim-k]") ?? []).filter((e) => e.dataset.pimR === route && e.dataset.pimK === champ.k);
+      /* image dans une partie repliée de la page : on l’affiche pour mesurer son vrai format */
+      if (tous.length > 0 && tous.every((e) => e.getBoundingClientRect().width === 0)) reveler(tous[0]);
+      el = tous.find((e) => e.getBoundingClientRect().width > 0);
+    } catch {
+      el = undefined;
+    }
+    const r = el?.getBoundingClientRect();
+    if (r !== undefined && r.width > 0 && r.height > 0) return { ratio: r.width / r.height, legende: `format de l’emplacement : ${Math.round(r.width)} × ${Math.round(r.height)} px à l’écran` };
+    return { ratio: champ.width / Math.max(1, champ.height), legende: `${champ.width} × ${champ.height} px` };
+  };
+
   /** Une image affichée sur d'autres pages est remplacée partout, sauf si l'administrateur a choisi « cette page seulement ». */
   const porteeDe = (champ: ChampImage): "partout" | "page" => ((usages[cleImage(champ)]?.length ?? 0) > 0 ? portee : "partout");
 
@@ -579,7 +597,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
     }
     if (attente?.objet === true) URL.revokeObjectURL(attente.src);
     setErreurCadrage(null);
-    setAttente({ champ, src: URL.createObjectURL(fichier), fichier, objet: true, ou: porteeDe(champ) });
+    setAttente({ champ, src: URL.createObjectURL(fichier), fichier, objet: true, ou: porteeDe(champ), format: formatAffiche(champ) });
   }
 
   async function choisirPourImage(champ: ChampImage) {
@@ -587,7 +605,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
     if (r === null) return;
     if (attente?.objet === true) URL.revokeObjectURL(attente.src);
     setErreurCadrage(null);
-    setAttente({ champ, src: r.src, ou: porteeDe(champ) });
+    setAttente({ champ, src: r.src, ou: porteeDe(champ), format: formatAffiche(champ) });
   }
 
   async function appliquerCadrage(cadrage: Cadrage) {
@@ -599,6 +617,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
     form.set("route", route);
     form.set("k", attente.champ.k);
     form.set("cadrage", JSON.stringify(cadrage));
+    form.set("ratio", String(attente.format.ratio));
     if (attente.fichier !== undefined) form.set("fichier", attente.fichier);
     else form.set("source", attente.src);
     const rep = await appelerApi("/admin/api/image", csrf, form);
@@ -818,6 +837,8 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
     d.addEventListener(
       "click",
       (e) => {
+        /* clics simulés par l’éditeur lui-même (ouverture d’un onglet ou d’une vue pour montrer un élément) : laissés à la page */
+        if (!e.isTrusted) return;
         const el = noeudElement(e.target);
         const lienPage = el?.closest<HTMLAnchorElement>("a[href]");
         const href = lienPage?.getAttribute("href") ?? "";
@@ -1160,7 +1181,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
     if (!modifie) return;
     e.preventDefault();
     const cible = e.currentTarget.href;
-    if (await confirmer("Des modifications ne sont pas encore enregistrées.", { titre: "Quitter sans enregistrer ?", confirmer: "Quitter", danger: true })) {
+    if (await confirmer("Des modifications ne sont pas encore enregistrées.", { titre: "Quitter sans enregistrer ?", confirmer: "Quitter sans enregistrer", danger: true })) {
       depart.current = true;
       window.location.href = cible;
     }
@@ -1372,10 +1393,10 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
               )}
               <div className="wpe-rangee">
                 <button type="button" className="adm-btn primaire" disabled={occupe} onClick={() => void choisirPourImage(champ)}>
-                  Changer
+                  Remplacer
                 </button>
                 <label className="adm-btn wpe-fichier">
-                  Envoyer
+                  Importer
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
@@ -1621,7 +1642,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
             ))}
           </div>
           <button type="button" className="adm-btn wpe-ajout" onClick={() => setBibliotheque({})}>
-            <span aria-hidden="true">+</span> Bloc
+            <span aria-hidden="true">+</span> Ajouter un bloc
           </button>
         </div>
 
@@ -1637,7 +1658,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
             <span className="sr">Voir la page (nouvel onglet)</span>
           </a>
           <button type="button" className="adm-btn" disabled={occupe || !modifie} onClick={() => void enregistrer()} title="Enregistrer le brouillon (Ctrl+S)">
-            Enregistrer
+            Enregistrer le brouillon
           </button>
           <button type="button" className="adm-btn primaire" disabled={occupe} onClick={() => void publier()}>
             Publier
@@ -1650,10 +1671,10 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
           <div className="wpe-onglets" role="tablist">
             {(
               [
-                ["element", "Élément"],
+                ["element", "Sélection"],
                 ["page", "Page"],
                 ["blocs", "Blocs"],
-                ["contenus", "Contenus"],
+                ["contenus", "Contenu"],
               ] as const
             ).map(([id, nom]) => (
               <button key={id} type="button" role="tab" aria-selected={onglet === id} className={onglet === id ? "actif" : undefined} onClick={() => setOnglet(id)}>
@@ -1819,12 +1840,12 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
                 </button>
               ) : (
                 <button type="button" className="wpe-lien-danger" disabled={occupe} onClick={() => void abandonner()}>
-                  Abandonner les modifications non publiées
+                  Revenir à la version publiée
                 </button>
               )
             ) : (
               <button type="button" className="wpe-lien-danger" disabled={occupe} onClick={() => void abandonner()}>
-                Abandonner les modifications non publiées
+                Revenir à la version publiée
               </button>
             )}
           </footer>
@@ -1872,8 +1893,8 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
       {attente !== null && (
         <CadrageImage
           src={attente.src}
-          ratio={attente.champ.width / Math.max(1, attente.champ.height)}
-          legende={`${attente.champ.width} × ${attente.champ.height} px`}
+          ratio={attente.format.ratio}
+          legende={attente.format.legende}
           occupe={occupe}
           erreur={erreurCadrage}
           onAnnuler={fermerCadrage}
