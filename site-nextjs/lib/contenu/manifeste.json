@@ -18262,7 +18262,7 @@
     "k": "t9",
     "bloc": "b2",
     "libelle": "Paragraphe",
-    "defaut": "Par le formulaire de contact : nom, société, e-mail, téléphone et votre message. Par la demande de devis : les mêmes informations, la description de la pièce et la quantité estimée."
+    "defaut": "Par le formulaire de contact : nom, société (facultative), e-mail, téléphone, type de projet et votre message, avec les fichiers que vous choisissez de nous envoyer ensuite par e-mail."
    },
    {
     "k": "t10",
@@ -18274,7 +18274,7 @@
     "k": "t11",
     "bloc": "b2",
     "libelle": "Paragraphe",
-    "defaut": "Pour répondre à votre demande, préparer une étude ou une offre."
+    "defaut": "Pour répondre à votre demande, préparer une étude ou une offre. Base légale : les mesures précontractuelles prises à votre demande et notre intérêt légitime à répondre aux personnes qui nous contactent (article 6 du RGPD)."
    },
    {
     "k": "t12",
@@ -18286,7 +18286,7 @@
     "k": "t13",
     "bloc": "b2",
     "libelle": "Paragraphe",
-    "defaut": "Vos informations sont destinées à PIM Industrie, à des fins strictement professionnelles. Elles ne sont ni vendues ni cédées."
+    "defaut": "Vos informations sont destinées à PIM Industrie, à des fins strictement professionnelles. Elles ne sont ni vendues ni cédées. Le site et la messagerie sont hébergés en France par OVH SAS (Roubaix), qui agit comme sous-traitant technique : aucune donnée n’est transférée hors de l’Union européenne."
    },
    {
     "k": "t14",
@@ -18334,7 +18334,7 @@
     "k": "t21",
     "bloc": "b2",
     "libelle": "Paragraphe",
-    "defaut": "Des cookies peuvent servir à la sécurité, à la navigation et aux statistiques de visite. Le bandeau affiché à votre première visite vous permet de les accepter ou de les refuser."
+    "defaut": "Le site ne dépose aucun cookie publicitaire ni de mesure d’audience : c’est pourquoi aucun bandeau de consentement ne s’affiche. Seul le formulaire de contact dépose un cookie technique de sécurité, décrit ci-dessous. Les statistiques de visite sont établies sans cookie : pour chaque page vue, le site enregistre l’adresse de la page, le site d’où vous venez et une empreinte chiffrée de votre adresse IP et de votre navigateur (jamais l’adresse elle-même), effacée chaque jour. Seuls des totaux anonymes sont conservés, 13 mois au plus. Aucune statistique n’est enregistrée si votre navigateur demande de ne pas être suivi. Les polices de caractères sont hébergées sur le serveur du site : aucun service extérieur n’est contacté lors de votre visite."
    },
    {
     "k": "t22",
@@ -18657,7 +18657,7 @@
     "k": "t49",
     "bloc": "b2",
     "libelle": "Paragraphe",
-    "defaut": "Pour l’affichage des textes, le site utilise les polices de caractères Roboto fournies par le service Google Fonts : à l’ouverture d’une page, votre navigateur se connecte aux serveurs de Google, qui reçoivent votre adresse IP. Vous pouvez à tout moment supprimer ou bloquer les cookies dans les réglages de votre navigateur."
+    "defaut": "Les statistiques de visite sont mesurées sans cookie, et les polices de caractères sont hébergées sur le serveur du site : aucun service extérieur n’est contacté lors de votre visite (détails sur la page Protection des données). Vous pouvez à tout moment supprimer ou bloquer les cookies dans les réglages de votre navigateur."
    },
    {
     "k": "t50",
@@ -18693,7 +18693,7 @@
     "k": "t55",
     "bloc": "b2",
     "libelle": "Élément de liste",
-    "defaut": "Polices de caractères : Roboto et Roboto Mono (Google Fonts, licence libre)"
+    "defaut": "Polices de caractères : Roboto et Roboto Mono (licence libre), hébergées sur le site"
    },
    {
     "k": "t56",

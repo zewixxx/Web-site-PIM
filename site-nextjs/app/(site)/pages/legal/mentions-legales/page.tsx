@@ -192,14 +192,14 @@ export default function Page() {
             <p><T k="t44">Tous les détails (données recueillies, finalités, durées de conservation, sécurité du formulaire) figurent sur la page</T>{" "}<Lien k="l5" className="link" href="/pages/legal/confidentialite"><T k="t45">Protection des données</T></Lien>.</p>
             <h2 id="cookies"><T k="t47">Cookies</T></h2>
             <p><T k="t48">Le site ne dépose aucun cookie publicitaire ni de mesure d’audience. Seul le formulaire de contact dépose un cookie technique de sécurité (« pim_cf »), valable deux heures, qui sert uniquement à bloquer les envois automatiques. Strictement nécessaire au fonctionnement du formulaire, il est dispensé de consentement (article 82 de la loi « Informatique et Libertés »).</T></p>
-            <p><T k="t49">Pour l’affichage des textes, le site utilise les polices de caractères Roboto fournies par le service Google Fonts : à l’ouverture d’une page, votre navigateur se connecte aux serveurs de Google, qui reçoivent votre adresse IP. Vous pouvez à tout moment supprimer ou bloquer les cookies dans les réglages de votre navigateur.</T></p>
+            <p><T k="t49">Les statistiques de visite sont mesurées sans cookie, et les polices de caractères sont hébergées sur le serveur du site : aucun service extérieur n’est contacté lors de votre visite (détails sur la page Protection des données). Vous pouvez à tout moment supprimer ou bloquer les cookies dans les réglages de votre navigateur.</T></p>
             <h2 id="droit-applicable"><T k="t50">Droit applicable et litiges</T></h2>
             <p><T k="t51">Les présentes mentions légales sont régies par le droit français. En cas de litige, et à défaut d’accord amiable, les tribunaux compétents seront ceux du ressort du siège social de PIM Industrie, sauf disposition légale impérative contraire. La langue de référence est le français.</T></p>
             <h2 id="credits"><T k="t52">Crédits</T></h2>
             <ul>
               <li><T k="t53">Conception et réalisation du site : PIM Industrie</T></li>
               <li><T k="t54">Photographies : PIM Industrie</T></li>
-              <li><T k="t55">Polices de caractères : Roboto et Roboto Mono (Google Fonts, licence libre)</T></li>
+              <li><T k="t55">Polices de caractères : Roboto et Roboto Mono (licence libre), hébergées sur le site</T></li>
             </ul>
             <p className="muted" style={{ marginTop: "32px", fontSize: "14px" }}><T k="t56">Dernière mise à jour : 23 novembre 2026.</T></p>
           </div>

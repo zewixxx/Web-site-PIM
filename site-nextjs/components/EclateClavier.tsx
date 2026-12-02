@@ -40,7 +40,7 @@ function Face() {
           <circle cx={x} cy={y} r="11" fill="none" stroke="#d4cfc8" />
         </g>
       ))}
-      <text x="20" y="186" fontSize="13" fill="#970232" fontFamily="Roboto, sans-serif" fontWeight="700">PIM</text>
+      <text x="20" y="186" fontSize="13" fill="#970232" fontFamily="var(--font-roboto), Roboto, sans-serif" fontWeight="700">PIM</text>
     </svg>
   );
 }

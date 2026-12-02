@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Roboto, Roboto_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import { reglagesCourants } from "@/lib/contenu/courant";
 import { cssTheme } from "@/lib/contenu/reglages";
@@ -18,6 +19,11 @@ export const metadata: Metadata = {
   },
 };
 
+/* Polices hébergées par le site lui-même (téléchargées au build) : aucune requête vers Google, donc aucune adresse IP
+   de visiteur transmise à un tiers (RGPD). */
+const roboto = Roboto({ weight: ["300", "400", "500", "700"], subsets: ["latin"], display: "swap", variable: "--font-roboto" });
+const robotoMono = Roboto_Mono({ weight: "500", subsets: ["latin"], display: "swap", variable: "--font-roboto-mono" });
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -28,12 +34,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   /* couleur principale choisie dans l'administration (la valeur est vérifiée : « #rrggbb » uniquement) */
   const theme = cssTheme((await reglagesCourants()).theme.couleur);
   return (
-    <html lang="fr">
+    <html lang="fr" className={`${roboto.variable} ${robotoMono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
         {theme !== "" && <style dangerouslySetInnerHTML={{ __html: theme }} />}
       </head>
       <body>

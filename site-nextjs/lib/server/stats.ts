@@ -19,7 +19,7 @@ interface Fichier {
   vus?: Record<string, string[]>;
 }
 
-const CONSERVATION_JOURS = 400;
+const CONSERVATION_JOURS = 395; // 13 mois au plus (recommandation CNIL), annoncé dans « Protection des données »
 const VISITEURS_MAX = 20000;
 const jourParis = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(d);
 
