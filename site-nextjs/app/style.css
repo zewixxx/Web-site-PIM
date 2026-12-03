@@ -992,23 +992,26 @@ details[id] { scroll-margin-top: 100px; }
   .foot-grid[data-n="5"] { grid-template-columns: 1.3fr repeat(5, 1fr); }
   .foot-grid[data-n="6"] { grid-template-columns: 1.3fr repeat(6, 1fr); }
 }
-/* Logos LinkedIn et YouTube à la fin du menu */
-.nav .soc { display: flex; align-items: center; gap: 2px; margin-left: 6px; }
-.nav .soc a { display: inline-flex; padding: 8px; border-radius: 999px; }
-.nav .soc a:hover { background: var(--pim-tint); }
-.nav .soc svg { display: block; width: 20px; height: 20px; }
-.nav .soc .li { color: #0a66c2; }
-.nav .soc .yt { color: #ff0000; }
+/* Logos LinkedIn et YouTube : à droite de « Nous contacter » sur ordinateur, en bas du menu sur mobile */
+.soc { display: flex; align-items: center; gap: 2px; }
+.soc a { display: inline-flex; padding: 8px; border-radius: 999px; }
+.soc a:hover { background: var(--pim-tint); }
+.soc svg { display: block; width: 20px; height: 20px; }
+.soc .li { color: #0a66c2; }
+.soc .yt { color: #ff0000; }
+.top-soc { margin-left: -14px; }
+.nav .nav-soc { display: none; }
 @media (max-width: 900px) {
-  .nav .soc { margin: 10px 0 0 -10px; gap: 6px; }
-  .nav .soc a { padding: 10px; }
-  .nav .soc svg { width: 26px; height: 26px; }
+  .top-soc { display: none; }
+  .nav .nav-soc { display: flex; margin: 10px 0 0 -10px; gap: 6px; }
+  .nav .nav-soc a { padding: 10px; }
+  .nav .nav-soc svg { width: 26px; height: 26px; }
 }
 @media (min-width: 901px) and (max-width: 1080px) {
   .top-in { gap: 16px; }
   .nav a { padding: 10px 6px; }
-  .nav .soc { margin-left: 0; gap: 0; }
-  .nav .soc a { padding: 6px; }
+  .top-soc { margin-left: -8px; gap: 0; }
+  .top-soc a { padding: 6px; }
 }
 @media (min-width: 901px) and (max-width: 960px) {
   .nav a { padding: 10px 5px; font-size: 14px; }

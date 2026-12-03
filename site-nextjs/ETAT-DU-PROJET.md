@@ -37,6 +37,7 @@ Dernière mise à jour : 2026-12-03. Dernier commit sur `main` : `5c9989a` (pous
 - 2026-12-03 : pictogrammes des 8 onglets de Prestations remplacés par ceux de l'accueil (même dessin ; changement visible surtout sur Création et Sérigraphie). Non commité.
 - 2026-12-03 : logos LinkedIn et YouTube (comptes PIM) ajoutés à la fin du menu (`components/Header.tsx`, styles en fin de `style.css`) ; menu resserré entre 901 et 1080 px pour tenir sur une ligne. Non commité.
 - 2026-12-03 : phrase sous « Et si vous ajoutiez une touche d’exception ? » remplacée sur les 42 pages (43 occurrences, dont le bloc « Notre signature » de Luxe) + modèle de bloc admin (`blocs.ts`) : « Ensemble, nous étudions… Nos devis sont gratuits. » Non commité.
+- 2026-12-03 : logos LinkedIn/YouTube déplacés à droite de « Nous contacter » sur ordinateur (composant `Reseaux` dans `Header.tsx`) ; sur mobile ils restent en bas du menu. Non commité.
 
 ## Reste à faire
 - **Photos à obtenir de l'utilisateur** : vernisseuse Robert Bürkle, testeur électrique, poste de création graphique, **vraie plaque constructeur** (l'ovale chromé actuel ressemble à une pièce de luxe), photos propres à chaque domaine pour les volets « Ce produit chez vous » (~35 volets répètent les mêmes images). Version pleine taille de la photo Swissqprint (800 px actuellement).
