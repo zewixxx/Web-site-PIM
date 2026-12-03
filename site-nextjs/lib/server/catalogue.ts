@@ -3,7 +3,7 @@
 import "server-only";
 import type { InfoPage } from "@/components/blocs/RenduBloc";
 import manifesteBrut from "@/lib/contenu/manifeste.json";
-import { imageEffective, ROUTE_IMAGES } from "@/lib/contenu/images";
+import { cleImage, imageEffective, ROUTE_IMAGES } from "@/lib/contenu/images";
 import { imageValide } from "@/lib/contenu/liens";
 import { ROUTE_REGLAGES, type Contenu, type Manifeste } from "@/lib/contenu/types";
 import { imagesDeDonnees } from "@/lib/contenu/valide";
@@ -24,7 +24,7 @@ export function catalogue(contenu: Contenu): InfoPage[] {
   for (const [route, page] of Object.entries(manifeste)) {
     const modif = contenu.pages[route];
     const premiere = page.images[0];
-    const media = premiere !== undefined ? imageEffective(modif?.images?.[premiere.k], contenu.pages[ROUTE_IMAGES]?.images?.[premiere.src]).modif : undefined;
+    const media = premiere !== undefined ? imageEffective(modif?.images?.[premiere.k], contenu.pages[ROUTE_IMAGES]?.images?.[cleImage(premiere)]).modif : undefined;
     const image = media?.masquee === true ? null : media?.media !== undefined ? `/media/${media.media}.webp` : (media?.src ?? premiere?.src ?? null);
     liste.push({
       route,

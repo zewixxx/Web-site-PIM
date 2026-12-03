@@ -9,7 +9,7 @@ import MesImages from "@/components/admin/MesImages";
 import { ecranProtege } from "@/lib/server/admin-ecrans";
 import { ROUTE_IMAGES } from "@/lib/contenu/images";
 import { catalogue, groupesDe } from "@/lib/server/catalogue";
-import { imagesDuSite, imagesNonSynchronisees } from "@/lib/server/contenu";
+import { clesOrphelines, imagesDuSite, imagesNonSynchronisees, usagesAvecEtat } from "@/lib/server/contenu";
 import { lireBrouillon } from "@/lib/server/contenu-lecture";
 
 export default async function PageMedias({ searchParams }: { searchParams: Promise<{ onglet?: string }> }) {
@@ -20,14 +20,10 @@ export default async function PageMedias({ searchParams }: { searchParams: Promi
     brouillon === null
       ? []
       : [...imagesDuSite().values()]
-          .map((im) => ({
-            ...im,
-            partagee: brouillon.pages[ROUTE_IMAGES]?.images?.[im.cle],
-            locales: im.usages.filter((u) => {
-              const img = brouillon.pages[u.route]?.images?.[u.k];
-              return img !== undefined && img.masquee !== true && (img.media !== undefined || img.src !== undefined);
-            }).length,
-          }))
+          .map((im) => {
+            const usages = usagesAvecEtat(brouillon, im.cle);
+            return { ...im, usages, partagee: brouillon.pages[ROUTE_IMAGES]?.images?.[im.cle], locales: usages.filter((u) => u.etat === "page").length };
+          })
           .sort((a, b) => b.usages.length - a.usages.length || a.src.localeCompare(b.src));
   const pages = brouillon === null ? [] : catalogue(brouillon);
 
@@ -49,7 +45,7 @@ export default async function PageMedias({ searchParams }: { searchParams: Promi
             brouillon jusqu’à la publication (tableau de bord, puis « Publier le site »).
           </p>
           <FournisseurAdmin csrf={session.csrf} pages={pages} groupes={groupesDe(pages)}>
-            <Mediatheque images={liste} csrf={session.csrf} aSynchroniser={imagesNonSynchronisees(brouillon)} />
+            <Mediatheque images={liste} orphelines={clesOrphelines(brouillon)} csrf={session.csrf} aSynchroniser={imagesNonSynchronisees(brouillon)} />
           </FournisseurAdmin>
         </>
       ) : (

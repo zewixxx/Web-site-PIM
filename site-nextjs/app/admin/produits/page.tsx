@@ -10,7 +10,7 @@ import { ecranProtege, estPageProduit, ORDRE_GROUPES } from "@/lib/server/admin-
 import { catalogue, groupesDe } from "@/lib/server/catalogue";
 import { libelleDe, manifeste } from "@/lib/server/contenu";
 import { lireBrouillon } from "@/lib/server/contenu-lecture";
-import { imageEffective, ROUTE_IMAGES, srcAffichee } from "@/lib/contenu/images";
+import { cleImage, imageEffective, ROUTE_IMAGES, srcAffichee } from "@/lib/contenu/images";
 import { tuileProduit } from "@/lib/contenu/tuiles-domaines";
 import { imagesDeDonnees } from "@/lib/contenu/valide";
 
@@ -74,7 +74,7 @@ export default async function PageProduits({ searchParams }: { searchParams: Pro
     .filter(([r]) => estPageProduit(r))
     .map(([r, page]) => {
       const premiere = page.images[0];
-      const modif = premiere !== undefined ? imageEffective(brouillon.pages[r]?.images?.[premiere.k], brouillon.pages[ROUTE_IMAGES]?.images?.[premiere.src]).modif : undefined;
+      const modif = premiere !== undefined ? imageEffective(brouillon.pages[r]?.images?.[premiere.k], brouillon.pages[ROUTE_IMAGES]?.images?.[cleImage(premiere)]).modif : undefined;
       return {
         route: r,
         libelle: page.libelle,

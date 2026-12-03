@@ -15,6 +15,8 @@ interface Media {
   src: string;
   utilisations: number;
   protegee: boolean;
+  /** où l'image sert dans le brouillon */
+  emplacements?: { route: string; libelle: string; ou: string }[];
 }
 
 async function lireMedias(): Promise<{ medias: Media[]; erreur?: string }> {
@@ -75,10 +77,25 @@ export default function MesImages({ csrf }: { csrf: string }) {
     await charger();
   }
 
+  /** Supprimer = retirer partout : chaque endroit qui l'utilise (brouillon) revient à sa photo d'origine, puis le fichier
+   *  est effacé dès que plus aucune version (publiée ou archivée) ne l'utilise. */
   async function supprimer(m: Media) {
-    if (!(await confirmer("Elle sera définitivement supprimée de la médiathèque.", { titre: "Supprimer cette image ?", confirmer: "Supprimer", danger: true }))) return;
-    const r = await appelerApi("/admin/api/medias", csrf, { action: "supprimer", id: m.id });
-    setMessage({ erreur: !r.ok, texte: r.ok ? "Image supprimée." : (r.message ?? "Suppression impossible.") });
+    const n = m.emplacements?.length ?? 0;
+    const texte =
+      n > 0
+        ? `Elle sera retirée de ${n} endroit${n > 1 ? "s" : ""} (${(m.emplacements ?? []).map((e) => e.libelle).filter((v, i, t) => t.indexOf(v) === i).join(", ")}) : chacun reprend sa photo d’origine. Publiez ensuite pour que ce soit aussi le cas en ligne.`
+        : "Elle sera définitivement supprimée de la médiathèque.";
+    if (!(await confirmer(texte, { titre: n > 0 ? "Retirer cette image partout ?" : "Supprimer cette image ?", confirmer: n > 0 ? "Retirer partout" : "Supprimer", danger: true }))) return;
+    const r = await appelerApi("/admin/api/medias", csrf, { action: "retirer", id: m.id });
+    const retirees = Number(r.retirees ?? 0);
+    setMessage({
+      erreur: !r.ok,
+      texte: !r.ok
+        ? (r.message ?? "Suppression impossible.")
+        : r.supprimee === true
+          ? "Image supprimée."
+          : `Image retirée de ${retirees} endroit${retirees > 1 ? "s" : ""} du brouillon. Le fichier sera effacé quand plus aucune version publiée ou archivée ne l’utilisera (« Supprimer les images inutilisées »).`,
+    });
     await charger();
   }
 
@@ -155,9 +172,21 @@ export default function MesImages({ csrf }: { csrf: string }) {
                   {m.largeur > 0 ? `${m.largeur} × ${m.hauteur} px · ` : ""}
                   {taille(m.octets)}
                 </small>
-                <small>{m.utilisations > 0 ? `Utilisée ${m.utilisations} fois` : m.protegee ? "Dans une version archivée" : "Inutilisée"}</small>
-                <button type="button" className="adm-btn danger" disabled={m.protegee} title={m.protegee ? "Utilisée : retirez-la d’abord des pages" : undefined} onClick={() => void supprimer(m)}>
-                  Supprimer
+                <small>{m.utilisations > 0 ? `Utilisée ${m.utilisations} fois` : m.protegee ? "Dans une version publiée ou archivée" : "Inutilisée"}</small>
+                {(m.emplacements?.length ?? 0) > 0 && (
+                  <details className="mim-emplacements">
+                    <summary>Où ?</summary>
+                    <ul>
+                      {m.emplacements!.map((e, i) => (
+                        <li key={i}>
+                          {e.route.startsWith("_") ? e.libelle : <a href={"/admin/editer?page=" + encodeURIComponent(e.route)}>{e.libelle}</a>} : {e.ou}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+                <button type="button" className="adm-btn danger" title={(m.emplacements?.length ?? 0) > 0 ? "Retire l’image de tous les endroits qui l’utilisent" : undefined} onClick={() => void supprimer(m)}>
+                  {(m.emplacements?.length ?? 0) > 0 ? "Retirer partout" : "Supprimer"}
                 </button>
               </div>
             </li>

@@ -12,7 +12,6 @@ import { Children, cloneElement, createElement, isValidElement, type AnchorHTMLA
 import RenduBloc from "@/components/blocs/RenduBloc";
 import { contenuCourant, modeEdition } from "./courant";
 import { imageEffective, ROUTE_IMAGES, styleCadre } from "./images";
-import { photoVoletImposee } from "./produits-domaines";
 import { ID_MEDIA, type BlocPerso } from "./types";
 
 /** `partage` : clé de l'image partagée quand elle diffère de `src` ; `false` : emplacement jamais remplacé « partout ». */
@@ -57,16 +56,12 @@ export function champs(route: string) {
     return <>{typeof contenu === "string" ? typographie(contenu) : contenu}</>;
   }
 
-  /* Une image remplacée « partout » (page spéciale _images, rangée par adresse d'origine) s'affiche sur chaque page qui
-     montre la même photo ; un réglage propre à la page (photo retirée, photo de cette seule page) reste prioritaire. */
+  /* Règle unique (lib/contenu/images.ts, imageEffective) : retirée de la page > photo propre à la page > retirée partout
+     > photo commune (page spéciale _images, rangée par adresse d'origine) > image du code. */
   async function Img({ k, partage, style, className, ...props }: ImgProps) {
     const contenu = await contenuCourant();
     const cle = partage === false ? undefined : (partage ?? (typeof props.src === "string" ? props.src : undefined));
-    const effective = imageEffective(contenu.pages[route]?.images?.[k], cle !== undefined ? contenu.pages[ROUTE_IMAGES]?.images?.[cle] : undefined).modif;
-    /* image du volet d'un domaine sur une fiche produit : la photo choisie pour ce domaine l'emporte (voir produits-domaines.ts) */
-    const imposee = effective?.masquee === true ? null : photoVoletImposee(contenu.pages, route, k);
-    const modif = imposee === null ? effective : { ...effective, media: undefined, src: imposee.src };
-    const srcSetDomaine = imposee?.srcSet;
+    const modif = imageEffective(contenu.pages[route]?.images?.[k], cle !== undefined ? contenu.pages[ROUTE_IMAGES]?.images?.[cle] : undefined).modif;
     const edition = await modeEdition();
     const repere = edition ? { "data-pim-r": route, "data-pim-k": k } : {};
     /* Photo d'origine : rendu strictement celui du code (le CSS du site décide du cadrage).
@@ -90,7 +85,7 @@ export function champs(route: string) {
       }
     } else if (modif.src !== undefined) {
       p.src = modif.src;
-      p.srcSet = srcSetDomaine !== undefined && p.srcSet !== undefined ? srcSetDomaine : undefined;
+      p.srcSet = undefined;
     }
     if (modif.alt !== undefined) p.alt = modif.alt;
     return <img {...p} {...repere} />;

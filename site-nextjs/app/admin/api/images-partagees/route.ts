@@ -1,8 +1,9 @@
 /* POST /admin/api/images-partagees : images du site remplacées sur toutes les pages qui les affichent (brouillon).
    { action: "remplacer", changements: { <clé>: { media | src, alt? } | null } } : remplace (ou rétablit, avec null) ;
-   { action: "synchroniser" } : regroupe les photos remplacées sur une seule page en remplacements partagés. */
+   { action: "synchroniser" } : regroupe les photos remplacées sur une seule page en remplacements partagés ;
+   { action: "imposer", cle, sauf? } : retire les photos propres aux pages sur cette image (elles suivent la photo commune). */
 import { gardeEcriture, lireJson, reponseJson } from "@/lib/server/admin";
-import { enregistrerPartagees, normaliserPartagees, synchroniserImages } from "@/lib/server/contenu";
+import { enregistrerPartagees, imagesDuSite, imposerPartout, normaliserPartagees, synchroniserImages } from "@/lib/server/contenu";
 import { estObjet } from "@/lib/server/contenu-lecture";
 import { journalAdmin } from "@/lib/server/journal";
 
@@ -17,6 +18,13 @@ export async function POST(request: Request): Promise<Response> {
     const { synchronisees, conflits } = await synchroniserImages();
     await journalAdmin(request.headers, "brouillon", `images synchronisées sur toutes les pages : ${synchronisees} (${conflits.length} en conflit)`);
     return reponseJson({ ok: true, synchronisees, conflits });
+  }
+  if (corps.action === "imposer") {
+    const cle = typeof corps.cle === "string" ? corps.cle : "";
+    if (!imagesDuSite().has(cle)) return reponseJson({ ok: false, message: "Image inconnue." }, 400);
+    const retirees = await imposerPartout(cle, typeof corps.sauf === "string" ? corps.sauf : undefined);
+    await journalAdmin(request.headers, "brouillon", `image ${cle} : ${retirees} photo(s) propre(s) à une page retirée(s)`);
+    return reponseJson({ ok: true, retirees });
   }
   if (corps.action === "remplacer") {
     const changements = await normaliserPartagees(corps.changements);

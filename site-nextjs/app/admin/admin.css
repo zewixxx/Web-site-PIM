@@ -490,6 +490,13 @@
 .wpe-portee { margin: 8px 0 0; font-size: 13px; color: #50575e; }
 .wpe-portee.partout { color: #0a6b3d; }
 .wpe-portee.page { color: #8a5a00; }
+/* état d'un emplacement d'image sur une autre page (règle unique) */
+.wpe-etat { display: inline-block; padding: 0 6px; border-radius: 6px; font-size: 12px; background: #f0f0f1; color: #50575e; }
+.wpe-etat.page { background: #fcf0d9; color: #8a5a00; }
+.wpe-etat.partout { background: #e6f4ea; color: #0a6b3d; }
+.wpe-etat.retiree, .wpe-etat.retiree-partout { background: #fbeaea; color: #8a1f1f; }
+.mim-emplacements { font-size: 12px; }
+.mim-emplacements ul { margin: 4px 0; padding-left: 16px; }
 .wpe-choix-portee { display: grid; gap: 4px; margin: 10px 0 4px; padding: 10px 12px; border: 1px solid var(--line, #dcdcde); border-radius: 10px; }
 .wpe-choix-portee legend { padding: 0 4px; font-size: 13px; font-weight: 500; }
 .wpe-choix-portee label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }

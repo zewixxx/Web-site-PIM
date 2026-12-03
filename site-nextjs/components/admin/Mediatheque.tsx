@@ -1,11 +1,13 @@
 "use client";
-/* Médiathèque, « Images des pages du site » : chaque image d'origine se remplace une seule fois, et le remplacement
-   s'affiche sur toutes les pages qui la montrent (images partagées, voir lib/contenu/images.ts). Brouillon, à publier ensuite. */
+/* Médiathèque, « Images des pages du site » : chaque image d'origine se remplace (ou se retire) une seule fois, et le
+   changement s'applique à toutes les pages qui la montrent ; chaque emplacement est listé avec ce qui s'y applique (règle
+   unique, voir lib/contenu/images.ts). Brouillon, à publier ensuite. */
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { appelerApi } from "@/lib/client/admin";
 import { confirmer } from "@/lib/client/dialogue";
+import type { PorteeImage } from "@/lib/contenu/images";
 import type { ImageModifiee } from "@/lib/contenu/types";
 import { useAdmin } from "./ContexteAdmin";
 
@@ -14,14 +16,22 @@ export interface ImageSite {
   src: string;
   width: number;
   height: number;
-  usages: { route: string; libelle: string; k: string }[];
+  usages: { route: string; libelle: string; k: string; etat: PorteeImage }[];
   /** remplacement commun à toutes les pages (brouillon) */
   partagee?: ImageModifiee;
   /** nombre d'emplacements qui gardent une photo propre à leur page */
   locales: number;
 }
 
-export default function Mediatheque({ images, csrf, aSynchroniser }: { images: ImageSite[]; csrf: string; aSynchroniser: number }) {
+const ETATS: Record<PorteeImage, string> = {
+  retiree: "retirée de cette page",
+  "retiree-partout": "retirée partout",
+  page: "sa propre photo",
+  partout: "photo commune",
+  origine: "photo d’origine",
+};
+
+export default function Mediatheque({ images, orphelines, csrf, aSynchroniser }: { images: ImageSite[]; orphelines: { cle: string; image: ImageModifiee }[]; csrf: string; aSynchroniser: number }) {
   const routeur = useRouter();
   const admin = useAdmin();
   const [partagees, setPartagees] = useState<Record<string, ImageModifiee | undefined>>(() => Object.fromEntries(images.map((im) => [im.cle, im.partagee])));
@@ -68,6 +78,20 @@ export default function Mediatheque({ images, csrf, aSynchroniser }: { images: I
       const m = /^\/media\/([a-f0-9]{24})\.webp$/.exec(r.src);
       await enregistrer(im.cle, m !== null ? { media: m[1] } : { src: r.src }, `Image remplacée sur ${nb(im)} (brouillon). Publiez pour la mettre en ligne.`);
     });
+  }
+
+  async function retirerPartout(im: ImageSite) {
+    if (!(await confirmer(`L’image disparaît de ${nb(im)} (les photos propres à une page aussi). Rien n’est public avant la publication.`, { titre: "Retirer cette image partout ?", confirmer: "Retirer partout", danger: true }))) return;
+    void agir(im, () => enregistrer(im.cle, { masquee: true }, `Image retirée de ${nb(im)} (brouillon). Publiez pour l’appliquer en ligne.`));
+  }
+
+  async function oublier(cle: string) {
+    if (!(await confirmer("Ce remplacement ne s’affiche plus nulle part (la photo d’origine a changé dans le code). Il sera effacé du brouillon.", { titre: "Effacer ce remplacement ?", confirmer: "Effacer", danger: true }))) return;
+    setOccupe(cle);
+    const r = await appelerApi("/admin/api/images-partagees", csrf, { action: "remplacer", changements: { [cle]: null } });
+    setOccupe("");
+    setMessage({ erreur: !r.ok, texte: r.ok ? "Remplacement effacé (brouillon)." : (r.message ?? "Échec.") });
+    if (r.ok) routeur.refresh();
   }
 
   async function retablir(im: ImageSite) {
@@ -133,28 +157,47 @@ export default function Mediatheque({ images, csrf, aSynchroniser }: { images: I
           {message.texte}
         </p>
       )}
+      {orphelines.length > 0 && (
+        <div className="adm-alerte" role="status">
+          <b>
+            {orphelines.length} remplacement{orphelines.length > 1 ? "s" : ""} sans emplacement
+          </b>{" "}
+          : la photo d’origine a changé dans le code, ce remplacement ne s’affiche donc plus nulle part. Rien n’est effacé automatiquement.
+          <ul>
+            {orphelines.map((o) => (
+              <li key={o.cle}>
+                {o.cle.split("/").pop()} → {o.image.masquee === true ? "retirée" : o.image.media !== undefined ? `image ${o.image.media.slice(0, 6)}… de la médiathèque` : o.image.src}{" "}
+                <button type="button" className="adm-btn" disabled={occupe !== ""} onClick={() => void oublier(o.cle)}>
+                  Effacer
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <ul className="adm-mediatheque">
         {liste.map((im) => {
           const commune = partagees[im.cle];
+          const retiree = commune?.masquee === true;
           const miniature = commune?.media !== undefined ? `/media/${commune.media}-800.webp` : (commune?.src ?? im.src);
           const pages = [...new Map(im.usages.map((u) => [u.route, u])).values()];
           return (
             <li key={im.cle}>
-              <img src={miniature} alt="" loading="lazy" width={im.width} height={im.height} />
+              <img src={miniature} alt="" loading="lazy" width={im.width} height={im.height} style={retiree ? { opacity: 0.3 } : undefined} />
               <div>
                 <strong title={im.src}>{im.src.split("/").pop()}</strong>
                 <small>
-                  {im.width} × {im.height} px · {commune !== undefined ? "remplacée partout (brouillon)" : "image d’origine"}
+                  {im.width} × {im.height} px · {retiree ? "retirée partout (brouillon)" : commune !== undefined ? "remplacée partout (brouillon)" : "image d’origine"}
                   {im.locales > 0 ? ` · photo propre sur ${im.locales} emplacement${im.locales > 1 ? "s" : ""}` : ""}
                 </small>
-                <details>
+                <details open={im.locales > 0}>
                   <summary>
                     Sur {pages.length} page{pages.length > 1 ? "s" : ""} ({nb(im)})
                   </summary>
                   <ul>
                     {im.usages.map((u) => (
                       <li key={u.route + u.k}>
-                        <Link href={`/admin/editer?page=${encodeURIComponent(u.route)}&element=${u.k}`}>{u.libelle}</Link>
+                        <Link href={`/admin/editer?page=${encodeURIComponent(u.route)}&element=${u.k}`}>{u.libelle}</Link> <small className={"wpe-etat " + u.etat}>{ETATS[u.etat]}</small>
                       </li>
                     ))}
                   </ul>
@@ -178,7 +221,12 @@ export default function Mediatheque({ images, csrf, aSynchroniser }: { images: I
                   </button>
                   {commune !== undefined && (
                     <button type="button" className="adm-btn" disabled={occupe !== ""} onClick={() => void retablir(im)}>
-                      Revenir à l’image d’origine
+                      {retiree ? "Remettre l’image partout" : "Revenir à l’image d’origine"}
+                    </button>
+                  )}
+                  {!retiree && (
+                    <button type="button" className="adm-btn danger" disabled={occupe !== ""} onClick={() => void retirerPartout(im)}>
+                      Retirer partout
                     </button>
                   )}
                 </div>

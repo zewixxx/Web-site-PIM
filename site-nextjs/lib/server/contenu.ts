@@ -8,8 +8,8 @@ import path from "node:path";
 import { nouvelIdBloc } from "@/lib/contenu/blocs";
 import { blocsDuGabarit, blocsFicheProduit } from "@/lib/contenu/gabarits";
 import { DOMAINE_PAR_CLE } from "@/lib/contenu/domaines";
-import { cleImage, ROUTE_IMAGES } from "@/lib/contenu/images";
-import { produitDansDomaine, routesProduits } from "@/lib/contenu/produits-domaines";
+import { cleImage, imageEffective, ROUTE_IMAGES, type PorteeImage } from "@/lib/contenu/images";
+import { imageCodeDuVolet, imagesDesFiches, imageVoletPropre, produitDansDomaine, routesProduits } from "@/lib/contenu/produits-domaines";
 import { compterLiens, idMedia, imageValide, lienValide, renommerRoute, routeCreeeValide } from "@/lib/contenu/liens";
 import { tuilesDomaines } from "@/lib/contenu/tuiles-domaines";
 import manifesteBrut from "@/lib/contenu/manifeste.json";
@@ -31,7 +31,7 @@ import {
   type PageManifeste,
   type ServiceProduit,
 } from "@/lib/contenu/types";
-import { imagesDeDonnees, normaliserAjouts, normaliserCreee, retirerImages } from "@/lib/contenu/valide";
+import { imagesDeDonnees, mediasDeBlocs, normaliserAjouts, normaliserCreee, retirerImages } from "@/lib/contenu/valide";
 import { config } from "./config";
 import { dossierHistorique, dossierMedias, estObjet, fichier, lireBrouillon, lireContenu, normaliserContenu, type NomContenu } from "./contenu-lecture";
 import { ecrireFichier, serialiser } from "./ecriture";
@@ -187,13 +187,17 @@ export async function normaliserPartagees(brut: unknown): Promise<Record<string,
   if (!estObjet(brut)) return sortie;
   const connues = imagesDuSite();
   for (const [cle, v] of Object.entries(brut).slice(0, 400)) {
-    const origine = connues.get(cle);
-    if (origine === undefined) continue;
+    /* retour à l'origine : accepté aussi pour un remplacement orphelin (image qui n'est plus dans le code) */
     if (v === null) {
-      sortie[cle] = null;
+      if (cle.length <= 300) sortie[cle] = null;
       continue;
     }
-    if (!estObjet(v)) continue;
+    const origine = connues.get(cle);
+    if (origine === undefined || !estObjet(v)) continue;
+    if (v.masquee === true) {
+      sortie[cle] = { masquee: true };
+      continue;
+    }
     const img: ImageModifiee = {};
     if (typeof v.media === "string" && ID_MEDIA.test(v.media) && (await mediaExiste(v.media))) img.media = v.media;
     else if (typeof v.src === "string" && imageValide(v.src) !== "" && !v.src.startsWith("/media/") && v.src !== cle && (await existeImage(v.src))) img.src = v.src;
@@ -214,7 +218,7 @@ function appliquerPartagees(contenu: Contenu, changements: Record<string, ImageM
   const site = imagesDuSite();
   for (const [cle, img] of Object.entries(changements)) {
     const avant = images[cle];
-    const photoChangee = img === null || avant === undefined || avant.media !== img.media || avant.src !== img.src;
+    const photoChangee = img === null || avant === undefined || avant.media !== img.media || avant.src !== img.src || avant.masquee !== img.masquee;
     if (img === null) delete images[cle];
     else images[cle] = img;
     if (!photoChangee || !retirerLocales) continue;
@@ -234,6 +238,23 @@ function appliquerPartagees(contenu: Contenu, changements: Record<string, ImageM
   else contenu.pages[ROUTE_IMAGES] = { images };
 }
 
+/** Retire les photos propres aux pages (pas les retraits) sur cette image : chaque page suit la photo commune. `sauf` : page
+ *  ouverte dans l'éditeur (elle enregistre elle-même son contenu). Renvoie le nombre d'emplacements changés. */
+export function imposerPartout(cle: string, sauf?: string): Promise<number> {
+  return serialiser(async () => {
+    const brouillon = structuredClone(await lireBrouillon());
+    let n = 0;
+    for (const u of imagesDuSite().get(cle)?.usages ?? []) {
+      const locale = brouillon.pages[u.route]?.images?.[u.k];
+      if (u.route === sauf || locale === undefined || locale.masquee === true || (locale.media === undefined && locale.src === undefined)) continue;
+      poserEmplacement(brouillon.pages, u.route, u.k, locale.alt !== undefined ? { alt: locale.alt } : undefined);
+      n++;
+    }
+    if (n > 0) await ecrireContenu("brouillon", brouillon);
+    return n;
+  });
+}
+
 /** Remplace (ou rétablit) des images sur toutes les pages qui les affichent, dans le brouillon. */
 export function enregistrerPartagees(changements: Record<string, ImageModifiee | null>): Promise<void> {
   return serialiser(async () => {
@@ -246,6 +267,156 @@ export function enregistrerPartagees(changements: Record<string, ImageModifiee |
 /** Clés partagées des images d'une page codée. */
 export function clesImagesDe(route: string): string[] {
   return [...new Set((manifesteEditeur(route)?.images ?? []).map(cleImage))];
+}
+
+/** Pose (ou retire, avec undefined) le réglage d'un emplacement d'image dans un jeu de pages. */
+function poserEmplacement(pages: Contenu["pages"], route: string, k: string, img: ImageModifiee | undefined): void {
+  const page: ContenuPage = { ...(pages[route] ?? {}) };
+  const images = { ...(page.images ?? {}) };
+  if (img === undefined) delete images[k];
+  else images[k] = structuredClone(img);
+  if (Object.keys(images).length > 0) page.images = images;
+  else delete page.images;
+  if (pageVide(page)) delete pages[route];
+  else pages[route] = page;
+}
+
+/** Recopie de `source` vers `cible` le réglage de chaque emplacement qui affiche ces images (photos propres, retraits) :
+ *  une photo commune ne voyage jamais sans le nettoyage qu'elle a fait sur les autres pages. Renvoie les pages touchées. */
+function recopierEmplacements(source: Contenu["pages"], cible: Contenu["pages"], cles: Iterable<string>, sauf: readonly string[] = []): string[] {
+  const touchees = new Set<string>();
+  const site = imagesDuSite();
+  for (const cle of cles) {
+    for (const u of site.get(cle)?.usages ?? []) {
+      if (sauf.includes(u.route)) continue;
+      const voulu = source[u.route]?.images?.[u.k];
+      if (canonique(voulu ?? null) === canonique(cible[u.route]?.images?.[u.k] ?? null)) continue;
+      poserEmplacement(cible, u.route, u.k, voulu);
+      touchees.add(u.route);
+    }
+  }
+  return [...touchees];
+}
+
+/** Clés dont le remplacement partagé diffère entre deux contenus. */
+function clesPartageesChangees(a: Contenu, b: Contenu): string[] {
+  const ia = a.pages[ROUTE_IMAGES]?.images ?? {};
+  const ib = b.pages[ROUTE_IMAGES]?.images ?? {};
+  return [...new Set([...Object.keys(ia), ...Object.keys(ib)])].filter((c) => canonique(ia[c] ?? null) !== canonique(ib[c] ?? null));
+}
+
+export interface UsageEtat extends UsageImage {
+  etat: PorteeImage;
+}
+
+/** Chaque endroit qui affiche cette image d'origine, avec ce qui s'y applique (règle unique). */
+export function usagesAvecEtat(contenu: Contenu, cle: string): UsageEtat[] {
+  const commune = contenu.pages[ROUTE_IMAGES]?.images?.[cle];
+  return (imagesDuSite().get(cle)?.usages ?? []).map((u) => ({ ...u, etat: imageEffective(contenu.pages[u.route]?.images?.[u.k], commune).portee }));
+}
+
+/** Remplacements partagés dont l'image d'origine n'est plus dans le code (le code a changé) : rien ne les affiche. */
+export function clesOrphelines(contenu: Contenu): { cle: string; image: ImageModifiee }[] {
+  const site = imagesDuSite();
+  const fiches = imagesDesFiches();
+  return Object.entries(contenu.pages[ROUTE_IMAGES]?.images ?? {})
+    .filter(([cle]) => !site.has(cle) && !fiches.has(cle))
+    .map(([cle, image]) => ({ cle, image }));
+}
+
+/** Où une image de la médiathèque est utilisée dans un contenu (pour l'administration). */
+export function emplacementsMedia(contenu: Contenu, id: string): { route: string; libelle: string; ou: string }[] {
+  const sortie: { route: string; libelle: string; ou: string }[] = [];
+  const site = imagesDuSite();
+  for (const [route, p] of Object.entries(contenu.pages)) {
+    const libelle = libelleDe(route, contenu.pages);
+    for (const [k, v] of Object.entries(p.images ?? {})) {
+      if (v.media !== id) continue;
+      if (route === ROUTE_IMAGES) {
+        const n = site.get(k)?.usages.length ?? 0;
+        sortie.push({ route, libelle: "Photo commune", ou: `remplace ${k.split("/").pop()} (${n} emplacement${n > 1 ? "s" : ""})` });
+      } else sortie.push({ route, libelle, ou: `image ${k} (cette page seulement)` });
+    }
+    for (const [d, v] of Object.entries(p.domaines ?? {})) if (v.media === id) sortie.push({ route, libelle, ou: `photo du domaine ${DOMAINE_PAR_ROUTE_LIBELLE(d)}` });
+    for (const sv of p.services ?? []) if (sv.media === id) sortie.push({ route, libelle, ou: `service « ${sv.titre} »` });
+    if (mediasDeBlocs(p.ajouts).includes(id)) sortie.push({ route, libelle, ou: "bloc ajouté" });
+    if (p.creee?.image !== undefined && idMedia(p.creee.image) === id) sortie.push({ route, libelle, ou: "image de la carte" });
+    for (const [cote, logo] of [["en-tête", p.reglages?.entete?.logo], ["pied de page", p.reglages?.pied?.logo]] as const) {
+      if (logo !== undefined && idMedia(logo) === id) sortie.push({ route, libelle, ou: `logo (${cote})` });
+    }
+  }
+  return sortie;
+}
+
+const DOMAINE_PAR_ROUTE_LIBELLE = (route: string): string => [...DOMAINE_PAR_CLE.values()].find((d) => d.route === route)?.libelle ?? route;
+
+/** Retire une image de la médiathèque de tout le brouillon : chaque emplacement qui l'utilisait revient à sa photo d'origine
+ *  (photo commune, photo propre à une page, photo de domaine, service, bloc ajouté, image de carte, logo). Renvoie le nombre
+ *  d'utilisations retirées. Le fichier lui-même n'est effacé que lorsque plus aucun contenu (publié, archivé) ne l'utilise. */
+export function retirerMediaPartout(id: string): Promise<number> {
+  return serialiser(async () => {
+    const brouillon = structuredClone(await lireBrouillon());
+    let n = 0;
+    for (const [route, p0] of Object.entries(brouillon.pages)) {
+      const p: ContenuPage = { ...p0 };
+      if (p.images !== undefined) {
+        const images = { ...p.images };
+        for (const [k, v] of Object.entries(images)) {
+          if (v.media !== id) continue;
+          delete images[k];
+          n++;
+        }
+        if (Object.keys(images).length > 0) p.images = images;
+        else delete p.images;
+      }
+      if (p.domaines !== undefined) {
+        const domaines = { ...p.domaines };
+        for (const [d, v] of Object.entries(domaines)) {
+          if (v.media !== id) continue;
+          const reste = { ...v };
+          delete reste.media;
+          domaines[d] = reste;
+          n++;
+        }
+        p.domaines = domaines;
+      }
+      if (p.services !== undefined) {
+        p.services = p.services.map((sv) => {
+          if (sv.media !== id) return sv;
+          n++;
+          const reste = { ...sv };
+          delete reste.media;
+          delete reste.alt;
+          return reste;
+        });
+      }
+      if (p.ajouts !== undefined && mediasDeBlocs(p.ajouts).includes(id)) {
+        p.ajouts = p.ajouts.map((b) => ({ ...b, donnees: retirerImages(b.donnees, (src) => idMedia(src) !== id) }));
+        n++;
+      }
+      if (p.creee?.image !== undefined && idMedia(p.creee.image) === id) {
+        p.creee = { ...p.creee };
+        delete p.creee.image;
+        n++;
+      }
+      if (p.reglages !== undefined) {
+        const r = structuredClone(p.reglages);
+        if (r.entete?.logo !== undefined && idMedia(r.entete.logo) === id) {
+          delete r.entete.logo;
+          n++;
+        }
+        if (r.pied?.logo !== undefined && idMedia(r.pied.logo) === id) {
+          delete r.pied.logo;
+          n++;
+        }
+        p.reglages = r;
+      }
+      if (pageVide(p)) delete brouillon.pages[route];
+      else brouillon.pages[route] = p;
+    }
+    if (n > 0) await ecrireContenu("brouillon", brouillon);
+    return n;
+  });
 }
 
 /** Ramène les photos remplacées sur une seule page vers le remplacement partagé, quand la même image est affichée ailleurs
@@ -714,13 +885,17 @@ export function annulerBrouillon(route?: string): Promise<void> {
       return;
     }
     const brouillon = structuredClone(await lireBrouillon());
+    /* avant de remettre la page : quelles images partagées diffèrent de la version publiée */
+    const changees = new Set(clesPartageesChangees(publie, brouillon));
     if (publie.pages[route] === undefined) delete brouillon.pages[route];
     else brouillon.pages[route] = structuredClone(publie.pages[route]);
     /* les images partagées remplacées depuis cette page reviennent aussi à leur version publiée */
-    if (route !== ROUTE_IMAGES && route !== ROUTE_REGLAGES) {
+    if (route !== ROUTE_REGLAGES) {
+      const cles = (route === ROUTE_IMAGES ? [...changees] : clesImagesDe(route)).filter((c) => changees.has(c));
       const retour: Record<string, ImageModifiee | null> = {};
-      for (const cle of clesImagesDe(route)) retour[cle] = publie.pages[ROUTE_IMAGES]?.images?.[cle] ?? null;
+      for (const cle of cles) retour[cle] = publie.pages[ROUTE_IMAGES]?.images?.[cle] ?? null;
       appliquerPartagees(brouillon, retour, { retirerLocales: false });
+      recopierEmplacements(publie.pages, brouillon.pages, cles);
     }
     await ecrireContenu("brouillon", brouillon);
   });
@@ -800,9 +975,13 @@ export function publier(demande?: string[]): Promise<{ pages: string[] }> {
       else publie.pages[ROUTE_IMAGES] = { ...(publie.pages[ROUTE_IMAGES] ?? {}), images: imagesPartielles };
       dates[ROUTE_IMAGES] = new Date().toISOString();
     }
+    /* Une photo commune (ou un retrait partout) publiée emporte le réglage de chaque emplacement qui affiche cette image,
+       sur toutes les pages : sinon une ancienne photo propre à une autre page resterait en ligne. */
+    const emportees = routes === undefined ? [] : recopierEmplacements(brouillon.pages, publie.pages, clesPartageesChangees(ancien, publie), concernees);
+    for (const r of emportees) dates[r] = new Date().toISOString();
     await ecrireContenu("publie", publie);
     await ecrireContenu("brouillon", { ...brouillon, dates });
-    return { pages: imagesPartielles !== null ? [...concernees, ROUTE_IMAGES] : concernees };
+    return { pages: [...new Set([...concernees, ...(imagesPartielles !== null ? [ROUTE_IMAGES] : []), ...emportees])] };
   });
 }
 
@@ -831,21 +1010,47 @@ export function modifierProduitDomaine(produit: string, cleDomaine: string, chan
     const page: ContenuPage = { ...(brouillon.pages[produit] ?? {}) };
     const domaines = { ...(page.domaines ?? {}) };
     const entree: DomaineProduit = { ...(domaines[domaine.route] ?? {}) };
+    let partageeVolet: Record<string, ImageModifiee | null> | null = null;
 
     if (changement.action === "presence") {
       if (changement.present || !infos.prevu) delete entree.absent;
       else entree.absent = true;
     } else if (changement.action === "photo") {
-      delete entree.media;
-      delete entree.src;
+      let photo: ImageModifiee | null = null;
       if (changement.media !== undefined) {
         if (!ID_MEDIA.test(changement.media) || !(await mediaExiste(changement.media))) return "Image introuvable.";
-        entree.media = changement.media;
+        photo = { media: changement.media };
       } else if (changement.src !== undefined) {
         const src = imageValide(changement.src);
         if (src === "" || src.startsWith("/media/") || !(await existeImage(src))) return "Image introuvable.";
-        entree.src = src;
+        photo = { src };
       }
+      /* Règle unique (voir produitDansDomaine) : la photo d'un produit pour un domaine est la photo commune de l'image du
+         volet (elle change aussi ailleurs où cette image apparaît). Exception (photo propre à la fiche, ou photo à part du
+         domaine) quand l'image du volet n'est pas propre à ce domaine (aucune, bandeau de la page domaine, photo de base
+         ou photo d'un autre volet de la fiche : la remplacer partout changerait d'autres domaines).
+         Revenir en arrière retire d'abord l'exception s'il y en a une, sinon la photo commune. */
+      const image = imageCodeDuVolet(produit, domaine.cle);
+      const commune = image !== null && imageVoletPropre(produit, domaine.cle);
+      const exception = entree.media !== undefined || entree.src !== undefined || (image?.k !== undefined && page.images?.[image.k] !== undefined && page.images[image.k].masquee !== true && (page.images[image.k].media !== undefined || page.images[image.k].src !== undefined));
+      const images = { ...(page.images ?? {}) };
+      const poserException = (p: ImageModifiee | null) => {
+        delete entree.media;
+        delete entree.src;
+        if (image?.k !== undefined) {
+          const alt = images[image.k]?.alt;
+          if (p !== null) images[image.k] = { ...p, ...(alt !== undefined ? { alt } : {}) };
+          else if (alt !== undefined) images[image.k] = { alt };
+          else delete images[image.k];
+        } else if (p !== null) Object.assign(entree, p);
+      };
+      if (!commune || (photo === null && exception)) poserException(photo);
+      else {
+        poserException(null);
+        partageeVolet = { [image.src]: photo };
+      }
+      if (Object.keys(images).length > 0) page.images = images;
+      else delete page.images;
     } else {
       const valeur = nettoyerTexte(changement.valeur, LONGUEUR_TEXTE_MAX)?.trim() ?? "";
       if (infos.texte.k !== undefined) {
@@ -870,6 +1075,7 @@ export function modifierProduitDomaine(produit: string, cleDomaine: string, chan
     else delete page.domaines;
     if (pageVide(page)) delete brouillon.pages[produit];
     else brouillon.pages[produit] = page;
+    if (partageeVolet !== null) appliquerPartagees(brouillon, partageeVolet);
     await ecrireContenu("brouillon", brouillon);
     return null;
   });

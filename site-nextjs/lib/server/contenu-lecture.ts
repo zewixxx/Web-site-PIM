@@ -4,6 +4,7 @@ import "server-only";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { idMedia, imageValide, lienValide } from "@/lib/contenu/liens";
+import { migrerPhotosDomaines } from "@/lib/contenu/produits-domaines";
 import { CONTENU_VIDE, ID_MEDIA, ROUTE_REGLAGES, type Contenu, type ContenuPage, type DomaineProduit, type ServiceProduit } from "@/lib/contenu/types";
 import { estObjet, mediasDeBlocs, normaliserAjouts, normaliserCreee, normaliserReglages } from "@/lib/contenu/valide";
 import { config } from "./config";
@@ -112,6 +113,9 @@ export function normaliserContenu(brut: unknown): Contenu {
     }
     pages[route] = sortie;
   }
+  /* ancien format (photo de domaine à part pour un volet qui a son image sur la fiche) : converti à la lecture,
+     y compris pour une version archivée que l'on restaure */
+  migrerPhotosDomaines(pages);
   const dates: Record<string, string> = {};
   if (estObjet(brut.dates)) {
     for (const [route, date] of Object.entries(brut.dates)) if (typeof date === "string" && !Number.isNaN(Date.parse(date))) dates[route] = date;

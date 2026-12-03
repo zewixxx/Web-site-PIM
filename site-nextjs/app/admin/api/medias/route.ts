@@ -1,11 +1,14 @@
 /* /admin/api/medias
    GET  : médiathèque (images envoyées avec leur nombre d'utilisations, et photos déjà présentes sur le site).
    POST { action: "supprimer", id } : supprime une image envoyée si aucun contenu (brouillon, publié, versions archivées) ne l'utilise.
+   POST { action: "retirer", id }   : retire l'image de tout le brouillon (chaque emplacement revient à sa photo d'origine),
+                                      puis efface le fichier s'il ne sert plus nulle part (sinon : effacé plus tard par « purger »).
    POST { action: "purger" }        : supprime toutes les images envoyées qui ne servent nulle part. */
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { administrationActive, gardeEcriture, lireJson, reponseJson, sessionCourante } from "@/lib/server/admin";
 import { dossierHistorique, estObjet, identifiantsMedias, lireBrouillon, lireContenu, normaliserContenu } from "@/lib/server/contenu-lecture";
+import { emplacementsMedia, retirerMediaPartout } from "@/lib/server/contenu";
 import { journalAdmin } from "@/lib/server/journal";
 import { imagesDuSite, listerMedias, supprimerMedia } from "@/lib/server/medias";
 import { ID_MEDIA } from "@/lib/contenu/types";
@@ -32,10 +35,10 @@ async function usages(): Promise<{ brouillon: Map<string, number>; protegees: Se
 
 export async function GET(): Promise<Response> {
   if (!administrationActive() || (await sessionCourante()) === null) return reponseJson({ ok: false, message: "Session expirée : reconnectez-vous." }, 401);
-  const [medias, site, u] = await Promise.all([listerMedias(), imagesDuSite(), usages()]);
+  const [medias, site, u, brouillon] = await Promise.all([listerMedias(), imagesDuSite(), usages(), lireBrouillon()]);
   return reponseJson({
     ok: true,
-    medias: medias.map((m) => ({ ...m, src: `/media/${m.id}.webp`, utilisations: u.brouillon.get(m.id) ?? 0, protegee: u.protegees.has(m.id) })),
+    medias: medias.map((m) => ({ ...m, src: `/media/${m.id}.webp`, utilisations: u.brouillon.get(m.id) ?? 0, protegee: u.protegees.has(m.id), emplacements: emplacementsMedia(brouillon, m.id) })),
     site,
   });
 }
@@ -54,6 +57,16 @@ export async function POST(request: Request): Promise<Response> {
     await supprimerMedia(id);
     await journalAdmin(request.headers, "image", `image ${id} supprimée`);
     return reponseJson({ ok: true });
+  }
+  if (corps.action === "retirer") {
+    const id = typeof corps.id === "string" ? corps.id : "";
+    if (!ID_MEDIA.test(id)) return reponseJson({ ok: false, message: "Image inconnue." }, 400);
+    const retirees = await retirerMediaPartout(id);
+    const apres = await usages();
+    const supprimee = !apres.protegees.has(id);
+    if (supprimee) await supprimerMedia(id);
+    await journalAdmin(request.headers, "image", `image ${id} retirée de ${retirees} emplacement(s) du brouillon${supprimee ? ", fichier supprimé" : ""}`);
+    return reponseJson({ ok: true, retirees, supprimee });
   }
   if (corps.action === "purger") {
     const inutiles = (await listerMedias()).filter((m) => !u.protegees.has(m.id));

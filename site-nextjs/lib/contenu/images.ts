@@ -1,10 +1,8 @@
 /* Images partagées : une même photo du site (même fichier d'origine) affichée sur plusieurs pages n'est remplacée qu'à un
    seul endroit, la page spéciale `_images` du contenu, dont les entrées sont rangées par « clé » (l'adresse de l'image
    d'origine, ou celle de la photo principale du produit pour une tuile de page domaine).
-   Ordre de priorité pour un emplacement :
-     1. ce qui est réglé sur la page elle-même (photo retirée de la page, ou photo propre à cette seule page) ;
-     2. le remplacement partagé (toutes les pages qui montrent cette image) ;
-     3. l'image d'origine du code.
+   Ordre de priorité : voir `imageEffective` (règle unique). La photo d'un produit pour un domaine n'est pas un réglage à
+   part : c'est la photo de l'image du volet de ce domaine sur la fiche (voir produits-domaines.ts).
    Module partagé entre le serveur et l'éditeur (navigateur) : aucune dépendance serveur. */
 import type { ChampImage, ImageModifiee } from "./types";
 
@@ -16,12 +14,19 @@ export const cleImage = (champ: Pick<ChampImage, "src" | "cle">): string => cham
 
 const aUnePhoto = (img: ImageModifiee | undefined): boolean => img !== undefined && (img.media !== undefined || img.src !== undefined);
 
-export type PorteeImage = "retiree" | "page" | "partout" | "origine";
+/** `retiree` : retirée de cette page ; `retiree-partout` : retirée de toutes les pages qui l'affichent. */
+export type PorteeImage = "retiree" | "retiree-partout" | "page" | "partout" | "origine";
 
-/** Ce qui s'applique réellement à un emplacement : réglage de la page, sinon remplacement partagé, sinon rien (origine). */
+/** RÈGLE UNIQUE, la même pour chaque endroit du site (page, tuile, volet de domaine, Réalisations, aperçu de l'administration) :
+ *    1. retirée de cette page            (pages[route].images[k].masquee)
+ *    2. photo propre à cette page        (pages[route].images[k].media|src) — exception, signalée dans l'administration
+ *    3. retirée de toutes les pages      (pages._images.images[clé].masquee)
+ *    4. photo commune                    (pages._images.images[clé].media|src)
+ *    5. image d'origine du code. */
 export function imageEffective(locale: ImageModifiee | undefined, partagee: ImageModifiee | undefined): { modif: ImageModifiee | undefined; portee: PorteeImage } {
   if (locale?.masquee === true) return { modif: { masquee: true }, portee: "retiree" };
   if (aUnePhoto(locale)) return { modif: locale, portee: "page" };
+  if (partagee?.masquee === true) return { modif: { masquee: true }, portee: "retiree-partout" };
   if (aUnePhoto(partagee)) {
     const modif: ImageModifiee = { ...partagee };
     if (locale?.alt !== undefined) modif.alt = locale.alt;
