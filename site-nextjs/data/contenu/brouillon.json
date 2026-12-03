@@ -1,0 +1,410 @@
+{
+ "version": 1,
+ "modifie": "2026-12-03T11:03:21.990Z",
+ "dates": {
+  "/pages/industrie/circuit-souple": "2026-12-02T08:21:57.454Z",
+  "/pages/luxe/etiquette-vins-spiritueux": "2026-11-30T13:23:33.277Z",
+  "/pages/entreprise/a-propos": "2026-12-03T10:13:58.758Z",
+  "/pages/industrie/domaines/domaine-automatisation": "2026-12-02T08:12:47.054Z",
+  "/pages/industrie/industrie": "2026-12-02T08:12:47.054Z",
+  "/pages/industrie/claviers/clavier-retroeclaire": "2026-12-01T10:52:22.024Z",
+  "/pages/industrie/domaines/domaine-aeronautique": "2026-12-01T09:59:35.216Z",
+  "/pages/industrie/domaines/domaine-transports": "2026-12-01T09:59:40.355Z",
+  "/pages/industrie/domaines/domaine-nautique": "2026-12-01T09:59:41.828Z",
+  "/pages/entreprise/references": "2026-12-03T11:03:21.974Z",
+  "_images": "2026-12-03T10:51:07.462Z",
+  "/pages/entreprise/prestations": "2026-12-03T10:30:56.198Z",
+  "/pages/industrie/claviers/clavier-coupelles": "2026-12-02T08:21:57.454Z",
+  "/pages/industrie/claviers/clavier-plat": "2026-12-02T08:52:42.943Z",
+  "/pages/industrie/claviers/clavier-gaufre": "2026-12-02T08:52:42.943Z",
+  "/pages/industrie/electronique-imprimee": "2026-12-02T08:52:42.943Z",
+  "/pages/industrie/lexan": "2026-12-02T08:52:42.943Z",
+  "/pages/industrie/plaque-constructeur": "2026-12-02T09:46:11.007Z",
+  "/pages/industrie/domaines/domaine-machines-outils": "2026-12-02T09:28:53.163Z",
+  "/pages/industrie/facade-metal": "2026-12-02T09:48:10.269Z",
+  "/": "2026-12-03T09:55:33.941Z",
+  "/pages/luxe/luxe": "2026-12-03T10:52:24.088Z"
+ },
+ "pages": {
+  "/pages/industrie/circuit-souple": {
+   "domaines": {
+    "/pages/industrie/domaines/domaine-automatisation": {
+     "texte": "Le circuit souple relie le clavier, les capteurs et l’électronique d’un pupitre, là où une carte rigide ne passe pas."
+    }
+   }
+  },
+  "/pages/luxe/etiquette-vins-spiritueux": {
+   "images": {
+    "i1": {
+     "masquee": true
+    },
+    "i5": {
+     "masquee": true
+    }
+   }
+  },
+  "/pages/entreprise/a-propos": {
+   "textes": {
+    "t48": "Mars 2026",
+    "t50": "Août 2026",
+    "t58": "Quatre valeurs simples, mises en oeuvre chaque jour.",
+    "t73": "Sérigraphes, opérateurs, techniciens, contrôleurs, commerciaux, ingénieurs : à Marckolsheim, toute la chaîne travail dans le même bâtiment. On se parle d’un poste à l’autre, on règle les problèmes ensemble. C’est ce qui nous permet d’être exigeants sans être lents.",
+    "t74": "« Sur une face avant, il y a souvent plusieurs passages d'encre, et chacun doit tomber exactement au bon endroit. Tout se joue dans le réglage de la machine : je règle, je contrôle, et je ne lance la série que quand c'est bon. Ce qui me plaît, c'est de voir la pièce se construire couche après couche, et de savoir qu'elle finira dans un appareil que quelqu'un utilisera tous les jours. »",
+    "t77": "Sérigraphe industriel, chez PIM Industrie\n\n",
+    "t78": "« Mon travail, c’est que la centième pièce soit identique à la première. Ici, on est une équipe à taille humaine : si quelque chose cloche, on s’arrête et on en parle tout de suite avec le sérigraphe ou le bureau d’études. »",
+    "t80": "Opérateur de production, chez PIM Industrie",
+    "t84": "« Je prépare les fichiers des clients pour l’atelier : mise en page, plans de découpe, repères pour la sérigraphie. Je les adapte à nos machines et à nos procédés pour que la pièce sorte comme prévu. Si un point demande un ajustement, j’appelle le client avant de lancer plutôt que de le découvrir en production. J’aime bien faire le lien entre ce que le client imagine et ce que l’atelier sait faire. »",
+    "t87": "Chef de projet, chez PIM Industrie\n\n",
+    "t97": "Fabriquer bien, c’est aussi fabriquer juste en France.",
+    "t104": "L’éco-conception commence à l’étude : bon matériau, bonne épaisseur, pas de surqualité. Chaque pièce est contrôlée avant de partir, et tout est produit à Marckolsheim."
+   },
+   "textesMasques": [
+    "t76",
+    "t82"
+   ],
+   "images": {
+    "i2": {
+     "masquee": true
+    },
+    "i3": {
+     "media": "8565662dafbb650130537107"
+    },
+    "i8": {
+     "masquee": true
+    },
+    "i9": {
+     "masquee": true
+    },
+    "i10": {
+     "masquee": true
+    },
+    "i5": {
+     "media": "6e0f1450f421f750a3327e61"
+    }
+   },
+   "blocs": {
+    "align": {
+     "b4": "centre"
+    }
+   }
+  },
+  "/pages/industrie/domaines/domaine-automatisation": {
+   "images": {
+    "i3": {
+     "media": "5dd36c3e59dc5c3a1fb7a4a0"
+    }
+   }
+  },
+  "/pages/industrie/industrie": {
+   "images": {
+    "i7": {
+     "media": "79e1b0eed49af4b4050105a0"
+    }
+   }
+  },
+  "/pages/industrie/claviers/clavier-retroeclaire": {
+   "images": {
+    "i1": {
+     "media": "5dd36c3e59dc5c3a1fb7a4a0"
+    }
+   }
+  },
+  "/pages/industrie/domaines/domaine-aeronautique": {
+   "images": {
+    "i1": {
+     "media": "e05d298564ba0a8cdf3e7dbf"
+    },
+    "i3": {
+     "media": "5dd36c3e59dc5c3a1fb7a4a0"
+    }
+   }
+  },
+  "/pages/industrie/domaines/domaine-transports": {
+   "images": {
+    "i3": {
+     "media": "5dd36c3e59dc5c3a1fb7a4a0"
+    }
+   }
+  },
+  "/pages/industrie/domaines/domaine-nautique": {
+   "images": {
+    "i4": {
+     "media": "5dd36c3e59dc5c3a1fb7a4a0"
+    }
+   }
+  },
+  "/pages/entreprise/references": {
+   "textesMasques": [
+    "t77"
+   ],
+   "images": {
+    "i3": {
+     "media": "4de2de68f8baf1943194c7cf"
+    },
+    "i27": {
+     "masquee": true
+    }
+   }
+  },
+  "_images": {
+   "images": {
+    "/img/decoupe-laser-dans-latelier-pim.webp": {
+     "media": "a473a13f23a4943b425353df"
+    },
+    "/img/claviers-a-membrane-usage-automobile.webp": {
+     "media": "b01096d6ae7677f88b54e525"
+    },
+    "/img/claviers-a-membrane-usage-nautique.webp": {
+     "media": "78f7e3cf80a35a50108976fc"
+    },
+    "/img/claviers-a-membrane-usage-transports.webp": {
+     "media": "c4d36e16aa2390482cb7a6c2"
+    },
+    "/img/clavier-retroeclaire-usage-aeronautique-et-defense.webp": {
+     "media": "33f9fd4e90236510ac262c33"
+    },
+    "/img/clavier-retroeclaire-usage-automatisation.webp": {
+     "media": "a93051c799c8948fad17b0ce"
+    },
+    "/img/clavier-retroeclaire-usage-nautique.webp": {
+     "media": "0ca3ad08ef7a9636d545c81f"
+    },
+    "/img/clavier-retroeclaire-usage-transports.webp": {
+     "media": "12a0146b23086415db3d42c0"
+    },
+    "/img/faces-avant-plastique-usage-medical.webp": {
+     "media": "c0fa329714f11587e9ffba66"
+    },
+    "/img/faces-avant-plastique-usage-automobile.webp": {
+     "media": "54cabbda888477a35cb975e0"
+    },
+    "/img/faces-avant-plastique-usage-automatisation.webp": {
+     "media": "f0977502fe57e171249aa11d"
+    },
+    "/img/faces-avant-plastique-usage-transports.webp": {
+     "media": "88b98234c5ae366208d8ebc5"
+    },
+    "/img/faces-avant-plastique-fabrication-pim-industrie.webp": {
+     "media": "c2b266ce3130ec663802cef7"
+    },
+    "/img/pieces-metal-pour-le-luxe.webp": {
+     "src": "/img/creations/IMG_1673-flacon-a-la-fleur-ajouree.webp",
+     "alt": "Flacon de parfum à la fleur ajourée, insert métal PIM Industrie"
+    },
+    "/img/serigraphie.webp": {
+     "media": "fbb4252a8b83c5721a1a9dfe"
+    },
+    "/img/etiquette-plastique-serigraphie.webp": {
+     "media": "ed62fb380e542b8659a067e0"
+    },
+    "/img/impression-numerique-visuel-dillustration.webp": {
+     "media": "c9ec3e144238e958cde5d513",
+     "alt": "Imprimante numérique à plat Swissqprint dans l’atelier PIM Industrie"
+    },
+    "/img/laminage-et-pose-des-composants.webp": {
+     "src": "/img/electronique-imprimee-pose-composants.webp",
+     "alt": "Pose de composants sur un circuit souple, PIM Industrie"
+    },
+    "/img/claviers-a-membrane-usage-medical.webp": {
+     "media": "08dae6944a4b60c03d22af88"
+    },
+    "/img/claviers-a-membrane-usage-automatisation.webp": {
+     "media": "67d83c99abeb4cf55bc6bfd7"
+    },
+    "/img/claviers-a-membrane-usage-electronique.webp": {
+     "media": "7649f89fc9fa03967cdb8362"
+    },
+    "/img/claviers-a-membrane-usage-machines-outils.webp": {
+     "src": "/img/pupitre-industriel.webp",
+     "alt": "Pupitre de commande portable d’une machine-outil, arrêt d’urgence et manivelle"
+    },
+    "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp": {
+     "media": "631cbfdbca8d1b44ebee65fc"
+    },
+    "/img/facades-et-plaques-metal-usage-aeronautique-et-defense.webp": {
+     "media": "8ee238bd7fe1c65e28cfa9a5"
+    },
+    "/img/facades-et-plaques-metal-usage-automobile.webp": {
+     "media": "5f1c071289a00444e8525e58"
+    },
+    "/img/facades-et-plaques-metal-usage-machines-outils.webp": {
+     "media": "9b982ea272b0d04719f3df74"
+    },
+    "/img/facades-et-plaques-metal-fabrication-pim-industrie.webp": {
+     "media": "4277c4adbf9b175165036934"
+    },
+    "/img/facades-et-plaques-metal-usage-transports.webp": {
+     "media": "ea5526252d9d8b6908a007ba"
+    },
+    "/img/electronique-imprimee-fabrication-pim-industrie.webp": {
+     "media": "008e5c280f9499b98c9f2229"
+    },
+    "/img/logos/logo-gaggenau.webp": {
+     "media": "c250ba55c5297602bb76a5d1"
+    },
+    "/img/controle-qualite.webp": {
+     "media": "d5f236e82c535ad88efb642a"
+    },
+    "/img/pieces-de-luxe-etiquettes-flacons-coffrets.webp": {
+     "media": "0766bac39154f67048ac4fcc"
+    },
+    "/img/vins-et-spiritueux-realisation-pim-industrie.webp": {
+     "media": "3f1c41dc4334254186e3886d"
+    }
+   }
+  },
+  "/pages/entreprise/prestations": {
+   "textes": {
+    "t104": "4 laminateurs",
+    "t116": "Contrôles réalisés selon la norme NPI002",
+    "t166": "Laminateurs",
+    "t167": "4 laminateurs"
+   },
+   "images": {
+    "i2": {
+     "src": "/img/dsc_0628.jpg",
+     "alt": "Face avant imprimée au décor graphique, PIM Industrie"
+    },
+    "i6": {
+     "src": "/img/clavier-gaufre-touches-en-relief.webp",
+     "alt": "Pièce façonnée : clavier aux touches gaufrées, PIM Industrie"
+    },
+    "i20": {
+     "media": "08c885885544fbdb2bb7c5c9",
+     "alt": "Robot de report de composants Fritsch, atelier PIM Industrie"
+    }
+   }
+  },
+  "/pages/industrie/claviers/clavier-coupelles": {
+   "domaines": {
+    "/pages/industrie/domaines/domaine-machines-outils": {
+     "texte": "Le clic net des coupelles confirme chaque appui, même avec des gants, sur un poste de machine."
+    }
+   }
+  },
+  "/pages/industrie/claviers/clavier-plat": {
+   "domaines": {
+    "/pages/industrie/domaines/domaine-nautique": {
+     "texte": "La face plate et fermée résiste à l’humidité et se nettoie d’un geste, sur un pupitre de bord."
+    },
+    "/pages/industrie/domaines/domaine-medical": {
+     "media": "08dae6944a4b60c03d22af88"
+    },
+    "/pages/industrie/domaines/domaine-automatisation": {
+     "media": "67d83c99abeb4cf55bc6bfd7"
+    },
+    "/pages/industrie/domaines/domaine-electronique": {
+     "media": "7649f89fc9fa03967cdb8362"
+    },
+    "/pages/industrie/domaines/domaine-machines-outils": {
+     "media": "78f7e3cf80a35a50108976fc"
+    },
+    "/pages/industrie/domaines/domaine-transports": {
+     "media": "b01096d6ae7677f88b54e525"
+    }
+   }
+  },
+  "/pages/industrie/claviers/clavier-gaufre": {
+   "domaines": {
+    "/pages/industrie/domaines/domaine-automatisation": {
+     "src": "/img/creations/IMG_1677-detail-des-touches-telemecanique.webp"
+    }
+   }
+  },
+  "/pages/industrie/electronique-imprimee": {
+   "domaines": {
+    "/pages/industrie/domaines/domaine-automobile": {
+     "src": "/img/circuit-imprime-sur-support-rouge.webp"
+    }
+   }
+  },
+  "/pages/industrie/lexan": {
+   "domaines": {
+    "/pages/industrie/domaines/domaine-medical": {
+     "media": "c2b266ce3130ec663802cef7"
+    },
+    "/pages/industrie/domaines/domaine-machines-outils": {
+     "media": "88b98234c5ae366208d8ebc5"
+    },
+    "/pages/industrie/domaines/domaine-nautique": {
+     "src": "/img/etiquette-plastique-decoupe.webp"
+    }
+   }
+  },
+  "/pages/industrie/plaque-constructeur": {
+   "images": {
+    "i2": {
+     "masquee": true
+    }
+   },
+   "domaines": {
+    "/pages/industrie/domaines/domaine-aeronautique": {
+     "src": "/img/serigraphie.webp"
+    },
+    "/pages/industrie/domaines/domaine-automobile": {
+     "src": "/img/presse-de-decoupe-dans-latelier-pim.webp"
+    },
+    "/pages/industrie/domaines/domaine-machines-outils": {
+     "media": "a473a13f23a4943b425353df"
+    },
+    "/pages/industrie/domaines/domaine-transports": {
+     "media": "c4d36e16aa2390482cb7a6c2"
+    }
+   }
+  },
+  "/pages/industrie/domaines/domaine-machines-outils": {
+   "images": {
+    "i1": {
+     "alt": "Pupitre de commande portable d’une machine-outil, arrêt d’urgence et manivelle"
+    }
+   }
+  },
+  "/pages/industrie/facade-metal": {
+   "domaines": {
+    "/pages/industrie/domaines/domaine-aeronautique": {
+     "media": "65e3dde8ee1aa67659a271ca"
+    },
+    "/pages/industrie/domaines/domaine-automobile": {
+     "media": "456bb7ac9041a44cead1b225"
+    },
+    "/pages/industrie/domaines/domaine-machines-outils": {
+     "media": "dab316edc72ae2d2044f78f9"
+    },
+    "/pages/industrie/domaines/domaine-nautique": {
+     "media": "73297fa4df9c261f25b9f362"
+    },
+    "/pages/industrie/domaines/domaine-transports": {
+     "media": "394ee46b537eb14981be387a"
+    }
+   }
+  },
+  "/": {
+   "textes": {
+    "t97": "4 500 m² pour réaliser vos séries.",
+    "t128": "Ensemble, nous étudions votre projet et vous proposons une solution sur-mesure, adaptée à vos besoins. Nos devis sont gratuits."
+   },
+   "blocs": {
+    "ordre": [
+     "b3",
+     "b4",
+     "b6",
+     "b7",
+     "b5",
+     "b8",
+     "b9",
+     "b10",
+     "b11",
+     "b12",
+     "b13"
+    ]
+   }
+  },
+  "/pages/luxe/luxe": {
+   "textes": {
+    "t11": "Nous travaillons ensemble sur échantillon, jusqu’à trouver la finition qui sert la marque.",
+    "t19": "Un insert métal sur un flacon ou un coffret, avec une frappe ou un emboutissage pour lui donner du volume et de la brillance.",
+    "t24": "03 · Publicité sur le lieu de vente"
+   }
+  }
+ }
+}
