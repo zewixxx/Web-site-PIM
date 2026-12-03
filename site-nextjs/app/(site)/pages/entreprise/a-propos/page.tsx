@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FriseChrono from "@/components/FriseChrono";
 import Header from "@/components/Header";
 import JsonLd, { type Json } from "@/components/JsonLd";
 import { champs } from "@/lib/contenu/champs";
@@ -184,7 +185,7 @@ export default function Page() {
               </div>
               <p className="copy"><T k="t27">Née sous le nom de Plaquettes Industrielles de Marckolsheim, PIM a toujours suivi ses clients : du métal à la sérigraphie, des claviers à l’électronique imprimée, de l’industrie au luxe.</T></p>
             </div>
-            <div className="tl" tabIndex={0} role="region" aria-label="Frise chronologique de PIM Industrie, de 1961 à 2026">
+            <FriseChrono label="Frise chronologique de PIM Industrie, de 1961 à 2026">
               <article className="is-start">
                 <b><T k="t28">1961</T></b>
                 <p><T k="t29">Création de Plaquettes Industrielles à Marckolsheim : découpe et formage du métal.</T></p>
@@ -233,8 +234,8 @@ export default function Page() {
                 <b><T k="t50">2026</T></b>
                 <p><T k="t51">Rachat des machines de la société IHM. PIM fête ses 65 ans.</T></p>
               </article>
-            </div>
-            <p className="note"><T k="t52">Faites défiler la frise vers la droite.</T></p>
+            </FriseChrono>
+            <p className="note"><T k="t52">Faites défiler la frise vers la gauche pour remonter le temps.</T></p>
           </div>
         </section>
         </Bloc>
