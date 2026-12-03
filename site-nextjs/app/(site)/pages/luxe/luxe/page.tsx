@@ -239,7 +239,7 @@ export default function Page() {
           <div className="wrap">
             <p className="k"><T k="t31">Notre signature</T></p>
             <p className="big"><T k="t32">Et si vous ajoutiez une touche d’exception ?</T></p>
-            <p className="copy"><T k="t33">Un reflet miroir, un relief de résine, une lumière qui sort du coffret : ce sont souvent ces détails qui font qu’on prend la bouteille en main.</T></p>
+            <p className="copy"><T k="t33">Ensemble, nous étudions votre projet et vous proposons une solution sur-mesure, adaptée à vos besoins. Nos devis sont gratuits.</T></p>
           </div>
         </section>
         </Bloc>
@@ -349,7 +349,7 @@ export default function Page() {
         <div className="wrap">
           <p className="k"><T k="t77">Votre projet</T></p>
           <h2><T k="t78">Et si vous ajoutiez une touche d’exception ?</T></h2>
-          <p><T k="t79">Parlons de votre pièce, même si le procédé n’est pas encore choisi. Le premier échange ne vous engage à rien.</T></p>
+          <p><T k="t79">Ensemble, nous étudions votre projet et vous proposons une solution sur-mesure, adaptée à vos besoins. Nos devis sont gratuits.</T></p>
           <div className="actions">{" "}<Lien k="l19" className="btn white" href="/pages/contact/contact"><T k="t80">Nous contacter</T></Lien>{" "}<a className="btn ghost" href="tel:+33388586200">03 88 58 62 00</a>{" "}</div>
         </div>
       </section>

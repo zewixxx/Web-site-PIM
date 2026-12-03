@@ -281,7 +281,7 @@ export default function Page() {
         <div className="wrap">
           <p className="k"><T k="t60">Votre projet</T></p>
           <h2><T k="t61">Et si vous ajoutiez une touche d’exception ?</T></h2>
-          <p><T k="t62">Parlons de votre pièce, même si le procédé n’est pas encore choisi. Le premier échange ne vous engage à rien.</T></p>
+          <p><T k="t62">Ensemble, nous étudions votre projet et vous proposons une solution sur-mesure, adaptée à vos besoins. Nos devis sont gratuits.</T></p>
           <div className="actions">{" "}<Lien k="l18" className="btn white" href="/pages/contact/contact"><T k="t63">Nous contacter</T></Lien>{" "}<a className="btn ghost" href="tel:+33388586200">03 88 58 62 00</a>{" "}</div>
         </div>
       </section>

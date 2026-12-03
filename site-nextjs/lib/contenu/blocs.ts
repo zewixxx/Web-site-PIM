@@ -691,7 +691,7 @@ export const TYPES_BLOCS: TypeBloc[] = [
       fond: "bordeaux",
       surtitre: "Votre projet",
       titre: "Et si vous ajoutiez une touche d’exception ?",
-      texte: "Parlons de votre pièce, même si le procédé n’est pas encore choisi. Le premier échange ne vous engage à rien.",
+      texte: "Ensemble, nous étudions votre projet et vous proposons une solution sur-mesure, adaptée à vos besoins. Nos devis sont gratuits.",
       boutons: [
         { texte: "Nous contacter", lien: "/pages/contact/contact", style: "blanc" },
         { texte: "03 88 58 62 00", lien: "tel:+33388586200", style: "fantome" },
