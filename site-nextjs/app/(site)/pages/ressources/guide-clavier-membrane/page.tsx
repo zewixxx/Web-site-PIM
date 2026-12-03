@@ -165,7 +165,7 @@ const jsonLd: Json = {
           name: "Dans quel environnement le clavier va-t-il vivre ?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Poussière, projections, nettoyage, extérieur. Tous nos claviers à membrane sont conçus étanches, IP65 en standard : étanches à la poussière et protégés contre les jets d’eau. Voir le clavier étanche ip65.",
+            text: "Poussière, projections, nettoyage, extérieur. Tous nos claviers à membrane sont conçus étanches, IP65 en standard : étanches à la poussière et protégés contre les jets d’eau. Voir le clavier étanche IP65.",
           },
         },
         {
@@ -244,7 +244,7 @@ export default function Page() {
               <article>
                 <div>
                   <h3><T k="t10">Dans quel environnement le clavier va-t-il vivre ?</T></h3>
-                  <p><T k="t11">Poussière, projections, nettoyage, extérieur. Tous nos claviers à membrane sont conçus étanches, IP65 en standard : étanches à la poussière et protégés contre les jets d’eau. Voir le</T>{" "}<Lien k="l3" href="/pages/industrie/claviers/clavier-etanche"><T k="t12">clavier étanche ip65</T></Lien>.</p>
+                  <p><T k="t11">Poussière, projections, nettoyage, extérieur. Tous nos claviers à membrane sont conçus étanches, IP65 en standard : étanches à la poussière et protégés contre les jets d’eau. Voir le</T>{" "}<Lien k="l3" href="/pages/industrie/claviers/clavier-etanche"><T k="t12">clavier étanche IP65</T></Lien>.</p>
                 </div>
               </article>
               <article>

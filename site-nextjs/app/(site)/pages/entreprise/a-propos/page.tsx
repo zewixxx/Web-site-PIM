@@ -296,25 +296,24 @@ export default function Page() {
                 <p><T k="t74">« Ce que j’aime ici, c’est qu’on voit la pièce du début à la fin. On règle une teinte le matin, on la retrouve au contrôle l’après-midi. Et quand un jeune arrive, on prend le temps de lui montrer. »</T></p>
                 <div className="person">
                   <Img k="i8" className="avatar" src="/img/portrait-vide.svg" alt="" width={52} height={52} />
-                  <p><strong><T k="t75">[Prénom]</T></strong><br /><span><T k="t76">Sérigraphe, chez PIM depuis</T>{" "}<T k="t77">[année]</T></span></p>
+                  <p><span><T k="t76">Sérigraphe, chez PIM depuis</T>{" "}<T k="t77">Sérigraphe industriel, chez PIM Industrie</T></span></p>
                 </div>
               </article>
               <article className="card quote-card">
                 <p><T k="t78">« On m’a confié de vraies pièces très vite, avec quelqu’un à côté pour me corriger. J’apprends un métier que peu de gens connaissent, et je vois à quoi il sert. »</T></p>
                 <div className="person">
                   <Img k="i9" className="avatar" src="/img/portrait-vide.svg" alt="" width={52} height={52} />
-                  <p><strong><T k="t79">[Prénom]</T></strong><br /><span><T k="t80">Apprenti(e)</T>{" "}<T k="t81">[formation]</T><T k="t82">, depuis</T>{" "}<T k="t83">[année]</T></span></p>
+                  <p><span><T k="t80">Apprenti(e)</T><T k="t82">, depuis</T></span></p>
                 </div>
               </article>
               <article className="card quote-card">
                 <p><T k="t84">« Dans une entreprise à taille humaine, une idée peut être testée en atelier la semaine suivante. C’est rare, et c’est motivant. »</T></p>
                 <div className="person">
                   <Img k="i10" className="avatar" src="/img/portrait-vide.svg" alt="" width={52} height={52} />
-                  <p><strong><T k="t85">[Prénom]</T></strong><br /><span><T k="t86">[Poste]</T><T k="t87">, depuis</T>{" "}<T k="t88">[année]</T></span></p>
+                  <p><span><T k="t87">, depuis</T></span></p>
                 </div>
               </article>
             </div>
-            <p className="note"><T k="t89">Témoignages proposés, à faire relire et valider par chaque personne avant publication. Portraits P5 à prendre.</T></p>
           </div>
         </section>
         </Bloc>

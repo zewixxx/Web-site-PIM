@@ -200,7 +200,7 @@ export default function Page() {
                 <p className="copy"><T k="t17">Nous couvrons toute la gamme : du clavier plat le plus simple jusqu’aux versions avec composants CMS, blindage ou éclairage. Le choix se fait avec vous, selon l’usage.</T></p>
               </div>
             </div>
-            <div><Img k="i1" className="photo tall" src="/img/claviers-a-membrane-piece.webp" srcSet="/img/claviers-a-membrane-piece-800.webp 800w, /img/claviers-a-membrane-piece.webp 986w" sizes="(max-width: 900px) 100vw, 50vw" alt="Claviers à membrane, réalisation PIM Industrie" width="986" height="605" /><Img k="i2" className="photo" src="/img/claviers-a-membrane-detail.webp" srcSet="/img/claviers-a-membrane-detail-800.webp 800w, /img/claviers-a-membrane-detail.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Claviers à membrane, détail" loading="lazy" style={{ marginTop: "24px" }} width="1600" height="900" /></div>
+            <div><Img k="i1" className="photo tall" src="/img/claviers-a-membrane-piece.webp" srcSet="/img/claviers-a-membrane-piece-800.webp 800w, /img/claviers-a-membrane-piece.webp 986w" sizes="(max-width: 900px) 100vw, 50vw" alt="Claviers à membrane, réalisation PIM Industrie" width="986" height="605" /><Img k="i2" className="photo" src="/img/clavier-a-membrane-nappe-et-connecteur.webp" srcSet="/img/clavier-a-membrane-nappe-et-connecteur-800.webp 800w, /img/clavier-a-membrane-nappe-et-connecteur.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Clavier à membrane avec fenêtres d’affichage, nappe souple et connecteur serti, réalisation PIM Industrie" loading="lazy" style={{ marginTop: "24px" }} width="1600" height="900" /></div>
           </div>
         </section>
         </Bloc>

@@ -177,7 +177,6 @@ export default function Page() {
               <li><T k="t18">Réserve de propriété jusqu’au paiement intégral (loi n° 80-335 du 12 mai 1980).</T></li>
             </ol>
             <p><T k="t19">En cas de divergence avec une traduction, la version française prime.</T></p>
-            <p className="note"><T k="t20">Texte repris de l’ancien site et remis en forme (numérotation continue). Relecture juridique conseillée avant mise en ligne.</T></p>
           </div>
         </section>
         </Bloc>

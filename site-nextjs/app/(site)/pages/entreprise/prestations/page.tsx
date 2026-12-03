@@ -525,7 +525,6 @@ export default function Page() {
                 </article>
               </div>
             </div>
-            <p className="note"><T k="t195">Visuels de procédé en cours de remplacement par des photos de l’atelier.</T></p>
           </div>
         </section>
         </Bloc>

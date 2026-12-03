@@ -249,7 +249,7 @@ export default function Page() {
               <details id="usage-automobile">
                 <summary><T k="t45">Automobile</T></summary>
                 <div className="in">
-                  <Img k="i4" src="/img/faces-avant-plastique-usage-automobile.webp" srcSet="/img/faces-avant-plastique-usage-automobile-800.webp 800w, /img/faces-avant-plastique-usage-automobile.webp 1152w" sizes="(max-width: 900px) 480px, 300px" alt="Faces avant plastique, usage Automobile" loading="lazy" width="1152" height="864" />
+                  <Img k="i4" src="/img/face-avant-plastique-engin-de-chantier.webp" srcSet="/img/face-avant-plastique-engin-de-chantier-800.webp 800w, /img/face-avant-plastique-engin-de-chantier.webp 1600w" sizes="(max-width: 900px) 480px, 300px" alt="Face avant plastique découpée pour la commande d’un engin de chantier, réalisation PIM Industrie" loading="lazy" width="1600" height="1200" />
                   <p><T k="t46">Habillage plastique d’une commande : forme, couleur et marquage sur mesure.</T>{" "}<Lien k="l8" className="link" href="/pages/industrie/domaines/domaine-automobile"><T k="t47">Le domaine automobile</T></Lien></p>
                 </div>
               </details>

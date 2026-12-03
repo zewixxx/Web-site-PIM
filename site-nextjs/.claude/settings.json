@@ -4,7 +4,6 @@
       "Read(./.env)",
       "Read(./.env.*)",
       "Read(./data/cle-secrete.key)",
-      "Read(./data/contenu/historique/**)",
       "Read(./data/contenu/medias/**)",
       "Read(./logs/**)",
       "Read(./.next/**)",

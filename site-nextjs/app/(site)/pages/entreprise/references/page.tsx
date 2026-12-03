@@ -197,7 +197,11 @@ export default function Page() {
           <div className="wrap">
             <h2 className="sr"><T k="t17">Les réalisations</T></h2>
             <DonneesDomaines />
-            <div className="tiles folio"><Lien k="l2" className="tile" href="/pages/industrie/claviers/clavier-plat" data-cat="claviers industrie" data-domaine="medical automatisation machines nautique transports"><Img k="i1" src="/img/creations/IMG_1665-clavier-chronoflo-2.webp" srcSet="/img/creations/IMG_1665-clavier-chronoflo-2-800.webp 800w, /img/creations/IMG_1665-clavier-chronoflo-2.webp 1448w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier plat ChronoFLO, fabriqué par PIM Industrie" loading="lazy" width="1448" height="1086" /><span className="body">
+            <div className="tiles folio"><Lien k="l22" className="tile" href="/pages/industrie/claviers/clavier-membrane" data-cat="claviers industrie" data-domaine="medical aeronautique automobile automatisation machines nautique electronique transports"><Img k="i36" src="/img/clavier-a-membrane-nappe-et-connecteur.webp" srcSet="/img/clavier-a-membrane-nappe-et-connecteur-800.webp 800w, /img/clavier-a-membrane-nappe-et-connecteur.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier à membrane avec nappe souple et connecteur, fabriqué par PIM Industrie" loading="lazy" width="1600" height="900" /><span className="body">
+                  <h3><T k="t82">Clavier à membrane</T></h3>
+                  <p><T k="t83">Une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate ou en polyester.</T></p>
+                  <span className="more"><T k="t84">Voir la fiche</T></span>
+                </span></Lien><Lien k="l2" className="tile" href="/pages/industrie/claviers/clavier-plat" data-cat="claviers industrie" data-domaine="medical automatisation machines nautique transports"><Img k="i1" src="/img/creations/IMG_1665-clavier-chronoflo-2.webp" srcSet="/img/creations/IMG_1665-clavier-chronoflo-2-800.webp 800w, /img/creations/IMG_1665-clavier-chronoflo-2.webp 1448w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier plat ChronoFLO, fabriqué par PIM Industrie" loading="lazy" width="1448" height="1086" /><span className="body">
                   <h3><T k="t18">Clavier plat</T></h3>
                   <p><T k="t19">Membrane plate et étiquette interchangeable, pour un pupitre lisible et facile à mettre à jour.</T></p>
                   <span className="more"><T k="t20">Voir la fiche</T></span>
@@ -213,6 +217,26 @@ export default function Page() {
                   <h3><T k="t27">Clavier gaufré</T></h3>
                   <p><T k="t28">Relief à chaud ou à froid, pour guider le doigt sans perdre l’étanchéité.</T></p>
                   <span className="more"><T k="t29">Voir la fiche</T></span>
+                </span></Lien><Lien k="l23" className="tile" href="/pages/industrie/claviers/clavier-etanche" data-cat="claviers industrie" data-domaine="medical machines nautique transports"><Img k="i37" src="/img/clavier-etanche-ip65-fabrication-pim-industrie.webp" srcSet="/img/clavier-etanche-ip65-fabrication-pim-industrie-800.webp 800w, /img/clavier-etanche-ip65-fabrication-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier étanche IP65, fabriqué par PIM Industrie" loading="lazy" width="1600" height="1600" /><span className="body">
+                  <h3><T k="t85">Clavier étanche</T></h3>
+                  <p><T k="t86">Tous nos claviers à membrane sont conçus étanches : IP65 en standard.</T></p>
+                  <span className="more"><T k="t87">Voir la fiche</T></span>
+                </span></Lien><Lien k="l24" className="tile" href="/pages/industrie/claviers/clavier-capacitif" data-cat="claviers industrie" data-domaine="medical electronique"><Img k="i38" src="/img/clavier-capacitif-fabrication-pim-industrie.webp" alt="Clavier capacitif, fabriqué par PIM Industrie" loading="lazy" width="900" height="900" /><span className="body">
+                  <h3><T k="t88">Clavier capacitif</T></h3>
+                  <p><T k="t89">Des zones tactiles sans touche mécanique, derrière une façade lisse.</T></p>
+                  <span className="more"><T k="t90">Voir la fiche</T></span>
+                </span></Lien><Lien k="l25" className="tile" href="/pages/industrie/claviers/clavier-elastomere" data-cat="claviers industrie" data-domaine="machines nautique"><Img k="i39" src="/img/clavier-elastomere-fabrication-pim-industrie.webp" srcSet="/img/clavier-elastomere-fabrication-pim-industrie-800.webp 800w, /img/clavier-elastomere-fabrication-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier élastomère en silicone, fabriqué par PIM Industrie" loading="lazy" width="1600" height="900" /><span className="body">
+                  <h3><T k="t91">Clavier élastomère</T></h3>
+                  <p><T k="t92">Des touches en silicone, robustes et isolantes, dont on choisit la forme, la couleur et le relief.</T></p>
+                  <span className="more"><T k="t93">Voir la fiche</T></span>
+                </span></Lien><Lien k="l26" className="tile" href="/pages/industrie/claviers/clavier-electroluminescent" data-cat="claviers industrie" data-domaine="aeronautique"><Img k="i40" src="/img/clavier-electroluminescent-realisation-pim-industrie.webp" srcSet="/img/clavier-electroluminescent-realisation-pim-industrie-800.webp 800w, /img/clavier-electroluminescent-realisation-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier électroluminescent, fabriqué par PIM Industrie" loading="lazy" width="1600" height="1192" /><span className="body">
+                  <h3><T k="t94">Clavier électroluminescent</T></h3>
+                  <p><T k="t95">Une lampe imprimée pour une lumière douce et uniforme derrière le décor.</T></p>
+                  <span className="more"><T k="t96">Voir la fiche</T></span>
+                </span></Lien><Lien k="l27" className="tile" href="/pages/industrie/claviers/clavier-afficheur-7-segments" data-cat="claviers industrie" data-domaine="automatisation"><Img k="i41" src="/img/afficheur-7-segments-realisation-pim-industrie.webp" alt="Clavier à afficheur 7 segments, fabriqué par PIM Industrie" loading="lazy" width="900" height="900" /><span className="body">
+                  <h3><T k="t97">Clavier à afficheur 7 segments</T></h3>
+                  <p><T k="t98">Des chiffres et des lettres affichés directement dans le clavier, en moins de 2 mm d’épaisseur.</T></p>
+                  <span className="more"><T k="t99">Voir la fiche</T></span>
                 </span></Lien><Lien k="l6" className="tile" href="/pages/industrie/circuit-souple" data-cat="circuits industrie" data-domaine="automobile electronique"><Img k="i5" src="/img/circuit-souple-film-en-main.webp" srcSet="/img/circuit-souple-film-en-main-800.webp 800w, /img/circuit-souple-film-en-main.webp 1386w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Circuit souple, fabriqué par PIM Industrie" loading="lazy" width="1386" height="1135" /><span className="body">
                   <h3><T k="t30">Circuit souple</T></h3>
                   <p><T k="t31">Encre argent sur film polyester ou polycarbonate, raccordé par limande.</T></p>
@@ -225,10 +249,18 @@ export default function Page() {
                   <h3><T k="t36">Face avant plastique</T></h3>
                   <p><T k="t37">Sérigraphie, reliefs et fenêtres sur un support découpé au format de la machine.</T></p>
                   <span className="more"><T k="t38">Voir la fiche</T></span>
+                </span></Lien><Lien k="l28" className="tile" href="/pages/industrie/lexan" data-cat="faces claviers industrie" data-domaine="medical automatisation machines nautique"><Img k="i42" src="/img/clavier-plat-realisation-pim-industrie.webp" srcSet="/img/clavier-plat-realisation-pim-industrie-800.webp 800w, /img/clavier-plat-realisation-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier Lexan sérigraphié, fabriqué par PIM Industrie" loading="lazy" width="1600" height="898" /><span className="body">
+                  <h3><T k="t100">Lexan®</T></h3>
+                  <p><T k="t101">Film polycarbonate sérigraphié et découpé sur mesure : face décor de clavier, face avant ou étiquette.</T></p>
+                  <span className="more"><T k="t102">Voir la fiche</T></span>
                 </span></Lien><Lien k="l9" className="tile" href="/pages/industrie/facade-metal" data-cat="facades industrie" data-domaine="automobile aeronautique machines transports"><Img k="i8" src="/img/facades-et-plaques-metal-fabrication-pim-industrie.webp" srcSet="/img/facades-et-plaques-metal-fabrication-pim-industrie-800.webp 800w, /img/facades-et-plaques-metal-fabrication-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Plaque métal gravée, fabriquée par PIM Industrie" loading="lazy" width="1600" height="1600" /><span className="body">
                   <h3><T k="t39">Plaque métal gravée</T></h3>
                   <p><T k="t40">Plaque constructeur, d’identification ou de conformité, gravée au laser et découpée.</T></p>
                   <span className="more"><T k="t41">Voir la fiche</T></span>
+                </span></Lien><Lien k="l29" className="tile" href="/pages/industrie/plaque-constructeur" data-cat="facades industrie" data-domaine="machines transports automobile aeronautique"><Img k="i43" src="/img/gravure-sur-metal-atelier-pim.webp" srcSet="/img/gravure-sur-metal-atelier-pim-800.webp 800w, /img/gravure-sur-metal-atelier-pim.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Gravure d’une plaque en métal" loading="lazy" width="1600" height="900" /><span className="body">
+                  <h3><T k="t103">Plaque constructeur</T></h3>
+                  <p><T k="t104">Aluminium, inox ou laiton : l’identité de votre machine et ses mentions obligatoires, gravée et découpée.</T></p>
+                  <span className="more"><T k="t105">Voir la fiche</T></span>
                 </span></Lien><Lien k="l10" className="tile" href="/pages/luxe/etiquette-vins-spiritueux" data-cat="etiquettes luxe" data-domaine=""><Img k="i9" src="/img/creations/IMG_1659-nicolas-feuillatte-detail.webp" srcSet="/img/creations/IMG_1659-nicolas-feuillatte-detail-800.webp 800w, /img/creations/IMG_1659-nicolas-feuillatte-detail.webp 1086w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Étiquette métal Nicolas Feuillatte, PIM Industrie" loading="lazy" style={{ objectPosition: "center 68%" }} width="1086" height="1448" /><span className="body">
                   <h3><T k="t42">Étiquette métal</T></h3>
                   <p><T k="t43">Insert métal pour spiritueux, en encres couleur et miroir.</T></p>
@@ -258,7 +290,7 @@ export default function Page() {
                   <p><T k="t64">Pièces métal imprimées et découpées pour parfums et cosmétiques.</T></p>
                   <span className="more"><T k="t65">Voir la fiche</T></span>
                 </span></Lien><Lien k="l18" className="tile" href="/pages/luxe/domage-resine" data-cat="etiquettes luxe" data-domaine=""><Img k="i17" src="/img/dome-resine-tigre.webp" srcSet="/img/dome-resine-tigre-800.webp 800w, /img/dome-resine-tigre.webp 900w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Pièce dômée, fabriquée par PIM Industrie" loading="lazy" width="900" height="900" /><span className="body">
-                  <h3><T k="t66">Dômage résine</T></h3>
+                  <h3><T k="t66">Étiquette 3D (doming)</T></h3>
                   <p><T k="t67">Résine transparente qui donne volume et brillance.</T></p>
                   <span className="more"><T k="t68">Voir la fiche</T></span>
                 </span></Lien><Lien k="l19" className="tile" href="/pages/luxe/etiquette-plastique" data-cat="etiquettes luxe" data-domaine=""><Img k="i18" src="/img/etiquette-plastique-decoupe.webp" srcSet="/img/etiquette-plastique-decoupe-800.webp 800w, /img/etiquette-plastique-decoupe.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Étiquette plastique imprimée et découpée, PIM Industrie" loading="lazy" width="1600" height="1456" /><span className="body">

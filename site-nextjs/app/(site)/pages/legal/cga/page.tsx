@@ -173,7 +173,6 @@ export default function Page() {
             <p><T k="t15">Tribunal de commerce de Colmar (68000).</T></p>
             <h2><T k="t16">Important</T></h2>
             <p><T k="t17">Toute marchandise enregistrée en magasin entre le 25 et la fin du mois est réputée reçue le mois suivant, et la facture prend la valeur de ce mois, sauf délai expressément demandé dans cette période.</T></p>
-            <p className="note"><T k="t18">Texte repris de l’ancien site et remis en forme. Relecture juridique conseillée avant mise en ligne.</T></p>
           </div>
         </section>
         </Bloc>

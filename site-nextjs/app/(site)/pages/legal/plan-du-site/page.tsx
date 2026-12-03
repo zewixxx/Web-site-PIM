@@ -185,45 +185,45 @@ export default function Page() {
               <ul>
                 <li><Lien k="l11" href="/pages/industrie/claviers/clavier-afficheur-7-segments"><T k="t17">Afficheur 7 segments</T></Lien></li>
                 <li><Lien k="l12" href="/pages/industrie/circuit-souple"><T k="t18">Circuits souples</T></Lien></li>
-                <li><Lien k="l13" href="/pages/industrie/claviers/clavier-capacitif"><T k="t19">Clavier capacitif</T></Lien></li>
-                <li><Lien k="l14" href="/pages/industrie/claviers/clavier-gaufre"><T k="t20">Clavier gaufré</T></Lien></li>
-                <li><Lien k="l15" href="/pages/industrie/claviers/clavier-plat"><T k="t21">Clavier plat</T></Lien></li>
-                <li><Lien k="l16" href="/pages/industrie/claviers/clavier-retroeclaire"><T k="t22">Clavier rétroéclairé</T></Lien></li>
                 <li><Lien k="l17" href="/pages/industrie/claviers/clavier-coupelles"><T k="t23">Clavier à coupelles</T></Lien></li>
+                <li><Lien k="l13" href="/pages/industrie/claviers/clavier-capacitif"><T k="t19">Clavier capacitif</T></Lien></li>
                 <li><Lien k="l18" href="/pages/industrie/claviers/clavier-elastomere"><T k="t24">Clavier élastomère</T></Lien></li>
                 <li><Lien k="l19" href="/pages/industrie/claviers/clavier-electroluminescent"><T k="t25">Clavier électroluminescent</T></Lien></li>
                 <li><Lien k="l20" href="/pages/industrie/claviers/clavier-etanche"><T k="t26">Clavier étanche IP65</T></Lien></li>
+                <li><Lien k="l14" href="/pages/industrie/claviers/clavier-gaufre"><T k="t20">Clavier gaufré</T></Lien></li>
+                <li><Lien k="l15" href="/pages/industrie/claviers/clavier-plat"><T k="t21">Clavier plat</T></Lien></li>
+                <li><Lien k="l16" href="/pages/industrie/claviers/clavier-retroeclaire"><T k="t22">Clavier rétroéclairé</T></Lien></li>
                 <li><Lien k="l21" href="/pages/industrie/claviers/clavier-membrane"><T k="t27">Claviers à membrane</T></Lien></li>
-                <li><Lien k="l22" href="/pages/industrie/face-avant-plastique"><T k="t28">Faces avant plastique</T></Lien></li>
-                <li><Lien k="l23" href="/pages/industrie/facade-metal"><T k="t29">Façades et plaques métal</T></Lien></li>
-                <li><Lien k="l24" href="/pages/industrie/plaque-constructeur"><T k="t30">Plaque constructeur</T></Lien></li>
-                <li><Lien k="l25" href="/pages/industrie/lexan"><T k="t31">Le Lexan® (polycarbonate)</T></Lien></li>
                 <li><Lien k="l26" href="/pages/industrie/electronique-imprimee"><T k="t32">Électronique imprimée</T></Lien></li>
+                <li><Lien k="l23" href="/pages/industrie/facade-metal"><T k="t29">Façades et plaques métal</T></Lien></li>
+                <li><Lien k="l22" href="/pages/industrie/face-avant-plastique"><T k="t28">Faces avant plastique</T></Lien></li>
+                <li><Lien k="l25" href="/pages/industrie/lexan"><T k="t31">Le Lexan® (polycarbonate)</T></Lien></li>
+                <li><Lien k="l24" href="/pages/industrie/plaque-constructeur"><T k="t30">Plaque constructeur</T></Lien></li>
               </ul>
             </div>
             <div>
               <h2><T k="t33">Domaines</T></h2>
               <ul>
+                <li><Lien k="l29" href="/pages/industrie/domaines/domaine-aeronautique"><T k="t36">Aéronautique et défense</T></Lien></li>
                 <li><Lien k="l27" href="/pages/industrie/domaines/domaine-automatisation"><T k="t34">Automatisation</T></Lien></li>
                 <li><Lien k="l28" href="/pages/industrie/domaines/domaine-automobile"><T k="t35">Automobile</T></Lien></li>
-                <li><Lien k="l29" href="/pages/industrie/domaines/domaine-aeronautique"><T k="t36">Aéronautique et défense</T></Lien></li>
+                <li><Lien k="l34" href="/pages/industrie/domaines/domaine-electronique"><T k="t41">Électronique</T></Lien></li>
                 <li><Lien k="l30" href="/pages/industrie/domaines/domaine-machines-outils"><T k="t37">Machines-outils</T></Lien></li>
                 <li><Lien k="l31" href="/pages/industrie/domaines/domaine-medical"><T k="t38">Médical</T></Lien></li>
                 <li><Lien k="l32" href="/pages/industrie/domaines/domaine-nautique"><T k="t39">Nautique</T></Lien></li>
                 <li><Lien k="l33" href="/pages/industrie/domaines/domaine-transports"><T k="t40">Transports</T></Lien></li>
-                <li><Lien k="l34" href="/pages/industrie/domaines/domaine-electronique"><T k="t41">Électronique</T></Lien></li>
               </ul>
             </div>
             <div>
               <h2><T k="t42">{"Luxe & PLV"}</T></h2>
               <ul>
                 <li><Lien k="l35" href="/pages/luxe/domage-resine"><T k="t43">Dômage résine</T></Lien></li>
+                <li><Lien k="l41" href="/pages/luxe/etiquette-plastique"><T k="t49">Étiquette plastique</T></Lien></li>
+                <li><Lien k="l38" href="/pages/luxe/insert-parfum-cosmetique"><T k="t46">Parfums et cosmétiques</T></Lien></li>
                 <li><Lien k="l36" href="/pages/luxe/plv"><T k="t44">PLV</T></Lien></li>
                 <li><Lien k="l37" href="/pages/luxe/plv-lumineuse"><T k="t45">PLV lumineuse</T></Lien></li>
-                <li><Lien k="l38" href="/pages/luxe/insert-parfum-cosmetique"><T k="t46">Parfums et cosmétiques</T></Lien></li>
                 <li><Lien k="l39" href="/pages/luxe/presentoir-plexiglas"><T k="t47">Présentoir plexiglas</T></Lien></li>
                 <li><Lien k="l40" href="/pages/luxe/etiquette-vins-spiritueux"><T k="t48">Vins et spiritueux</T></Lien></li>
-                <li><Lien k="l41" href="/pages/luxe/etiquette-plastique"><T k="t49">Étiquette plastique</T></Lien></li>
               </ul>
             </div>
             <div>

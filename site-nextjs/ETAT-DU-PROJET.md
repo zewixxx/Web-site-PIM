@@ -1,6 +1,6 @@
 # État du projet (à mettre à jour en fin de tâche)
 
-Dernière mise à jour : 2026-12-02. Dernier commit sur `main` : `f5bee65`.
+Dernière mise à jour : 2026-12-03. Dernier commit sur `main` : `f5bee65`.
 
 ## Fait
 - Site public complet (42 pages), administration refaite (navigation, éditeur visuel, médiathèque, images partagées, « Produits par domaine », outil « Ajuster l'image »).
@@ -25,10 +25,18 @@ Dernière mise à jour : 2026-12-02. Dernier commit sur `main` : `f5bee65`.
 
 - 2026-12-02 : contenu publié par l'utilisateur (À propos + images partagées). Bug corrigé : publier une seule page publiait toutes les images partagées ; désormais seules celles affichées sur la page partent (`publier()` dans `lib/server/contenu.ts`), testé sur une copie isolée des données.
 
+- 2026-12-03 : relecture complète des 50 pages (textes + visuels) → `Reste-a-faire-avant-publication.docx` (racine, ne pas commiter) : 4 bloquants (notes internes visibles Prestations/CGA/CGV, test réel du formulaire), 16 importants (photos), 33 mineurs ; 12 pages OK. Notes internes de Prestations, CGA et CGV retirées du code (non commité).
+
+- 2026-12-03 (suite) : témoignages et logos de marques confirmés par l'utilisateur ; À propos sans `[Prénom]`/`[année]` ni note ; cartes en double renommées (Références : « Étiquette 3D (doming) ») ; fautes corrigées (guide clavier, mentions, plan du site trié). Captcha vérifié sur le build autonome (sharp + photos embarquées via `next.config.ts`). Photos fournies par l'utilisateur (14) essayées puis **abandonnées à sa demande** : brouillon, code et `public/img` remis comme avant, rien à publier pour les images.
+
+- 2026-12-03 : 4 nouvelles photos de l'utilisateur, fond blanc (détourage classique, traits de stylo effacés), placées **dans le code** (pas de publication admin nécessaire) : Clavier à membrane i2 (nappe + connecteur), Clavier à coupelles i1 (arrêt d'urgence), Face avant plastique i4 (engin de chantier, remplace l'image médicale en double), Plaque constructeur i1 (gravure sur métal). Panneau d'engin remis à l'endroit (180°), traitement renforcé (balance des blancs, contraste local). Script : `photos2.cjs` (dossier temporaire de session).
+
+- 2026-12-03 : page Réalisations (`entreprise/references`) : 8 fiches produits manquaient dans les cartes/filtres → ajoutées (clavier à membrane, étanche, capacitif, élastomère, électroluminescent, afficheur 7 segments, Lexan (claviers + faces), plaque constructeur). Clavier à coupelles : nouvelle photo + ancienne (i3) affichées. Non ajoutées (pas des produits) : gravure aluminium, impression numérique.
+
 ## Reste à faire
 - **Photos à obtenir de l'utilisateur** : vernisseuse Robert Bürkle, testeur électrique, poste de création graphique, **vraie plaque constructeur** (l'ovale chromé actuel ressemble à une pièce de luxe), photos propres à chaque domaine pour les volets « Ce produit chez vous » (~35 volets répètent les mêmes images). Version pleine taille de la photo Swissqprint (800 px actuellement).
-- **Textes à décider** : reformuler la phrase « le clavier qui la pilote, protégé de l'huile et de la poussière » (page Machines-outils) ; libellés « Domaine » → « Secteur d'activité » proposés, **non appliqués** ; témoignages de À propos non validés par les personnes.
-- **Avant la production** : FAIT le 2026-12-02 : `Disallow: /admin` retiré de `robots.txt`, zip sorti de `public/` (déplacé dans le dossier parent), build/tsc/eslint OK, SEO des 43 pages OK. RESTE : limiter `/admin` (IP/double authentification) ; tester le formulaire de contact en SMTP réel ; configurer `.env` serveur ; copier `data/` ; **page À propos : retirer `[Prénom]`/`[année]` et la note interne**.
+- **Textes à décider** : reformuler la phrase « le clavier qui la pilote, protégé de l'huile et de la poussière » (page Machines-outils) ; libellés « Domaine » → « Secteur d'activité » proposés, **non appliqués**.
+- **Avant la production** : FAIT le 2026-12-02 : `Disallow: /admin` retiré de `robots.txt`, zip sorti de `public/` (déplacé dans le dossier parent), build/tsc/eslint OK, SEO des 43 pages OK. RESTE : limiter `/admin` (IP/double authentification) ; tester le formulaire de contact en SMTP réel ; configurer `.env` serveur ; copier `data/` ; tester formulaire et captcha en ligne.
 - Vidéo YouTube « Les moyens d'impression » : extraction bloquée (yt-dlp refusé) ; passer par le fichier d'origine fourni par l'utilisateur.
 
 ## Décisions et préférences de l'utilisateur

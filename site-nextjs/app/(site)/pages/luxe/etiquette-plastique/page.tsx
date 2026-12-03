@@ -231,7 +231,6 @@ export default function Page() {
                 <tr><th scope="row"><T k="t27">Teintes</T></th><td><T k="t28">Pantone ou RAL, encres miroir</T></td></tr>
                 <tr><th scope="row"><T k="t29">Séries</T></th><td><T k="t30">De l’unité à la grande série</T></td></tr>
                 <tr><th scope="row"><T k="t31">Support</T></th><td><T k="t32">Adhésif ou non</T></td></tr>
-                <tr><th scope="row"><T k="t33">Séries</T></th><td><T k="t34">De la petite à la grande série</T></td></tr>
                 <tr><th scope="row"><T k="t35">Quantité minimale</T></th><td><T k="t36">Sur devis</T></td></tr>
                 <tr><th scope="row"><T k="t37">Délai</T></th><td><T k="t38">Sur devis</T></td></tr>
               </tbody>

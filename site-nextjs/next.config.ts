@@ -23,7 +23,8 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   /* Les photos du captcha sont lues sur le disque par la route du formulaire : on les embarque dans le build autonome. */
   outputFileTracingIncludes: {
-    "/contact-envoi.php": ["./private/captcha-images/**/*"],
+    /* + sharp (découpe de la pièce du puzzle) : même précaution que pour l'administration ci-dessous. */
+    "/contact-envoi.php": ["./private/captcha-images/**/*", "./node_modules/@img/**/*"],
     /* sharp (images de l'administration) : le build autonome ne copie pas toujours les bibliothèques natives libvips. */
     "/admin/api/image": ["./node_modules/@img/**/*"],
     "/admin/api/media": ["./node_modules/@img/**/*"],

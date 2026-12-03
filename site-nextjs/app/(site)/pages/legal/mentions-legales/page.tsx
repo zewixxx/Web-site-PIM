@@ -201,7 +201,7 @@ export default function Page() {
               <li><T k="t54">Photographies : PIM Industrie</T></li>
               <li><T k="t55">Polices de caractères : Roboto et Roboto Mono (licence libre), hébergées sur le site</T></li>
             </ul>
-            <p className="muted" style={{ marginTop: "32px", fontSize: "14px" }}><T k="t56">Dernière mise à jour : 23 novembre 2026.</T></p>
+            <p className="muted" style={{ marginTop: "32px", fontSize: "14px" }}><T k="t56">Dernière mise à jour : 2 décembre 2026.</T></p>
           </div>
         </section>
         </Bloc>

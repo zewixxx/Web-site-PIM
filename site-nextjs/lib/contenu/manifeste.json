@@ -2341,12 +2341,6 @@
     "defaut": "« Ce que j’aime ici, c’est qu’on voit la pièce du début à la fin. On règle une teinte le matin, on la retrouve au contrôle l’après-midi. Et quand un jeune arrive, on prend le temps de lui montrer. »"
    },
    {
-    "k": "t75",
-    "bloc": "b6",
-    "libelle": "Texte en gras",
-    "defaut": "[Prénom]"
-   },
-   {
     "k": "t76",
     "bloc": "b6",
     "libelle": "Texte",
@@ -2356,7 +2350,7 @@
     "k": "t77",
     "bloc": "b6",
     "libelle": "Texte",
-    "defaut": "[année]"
+    "defaut": "Sérigraphe industriel, chez PIM Industrie"
    },
    {
     "k": "t78",
@@ -2365,22 +2359,10 @@
     "defaut": "« On m’a confié de vraies pièces très vite, avec quelqu’un à côté pour me corriger. J’apprends un métier que peu de gens connaissent, et je vois à quoi il sert. »"
    },
    {
-    "k": "t79",
-    "bloc": "b6",
-    "libelle": "Texte en gras",
-    "defaut": "[Prénom]"
-   },
-   {
     "k": "t80",
     "bloc": "b6",
     "libelle": "Texte",
     "defaut": "Apprenti(e)"
-   },
-   {
-    "k": "t81",
-    "bloc": "b6",
-    "libelle": "Texte",
-    "defaut": "[formation]"
    },
    {
     "k": "t82",
@@ -2389,46 +2371,16 @@
     "defaut": ", depuis"
    },
    {
-    "k": "t83",
-    "bloc": "b6",
-    "libelle": "Texte",
-    "defaut": "[année]"
-   },
-   {
     "k": "t84",
     "bloc": "b6",
     "libelle": "Paragraphe",
     "defaut": "« Dans une entreprise à taille humaine, une idée peut être testée en atelier la semaine suivante. C’est rare, et c’est motivant. »"
    },
    {
-    "k": "t85",
-    "bloc": "b6",
-    "libelle": "Texte en gras",
-    "defaut": "[Prénom]"
-   },
-   {
-    "k": "t86",
-    "bloc": "b6",
-    "libelle": "Texte",
-    "defaut": "[Poste]"
-   },
-   {
     "k": "t87",
     "bloc": "b6",
     "libelle": "Texte",
     "defaut": ", depuis"
-   },
-   {
-    "k": "t88",
-    "bloc": "b6",
-    "libelle": "Texte",
-    "defaut": "[année]"
-   },
-   {
-    "k": "t89",
-    "bloc": "b6",
-    "libelle": "Note",
-    "defaut": "Témoignages proposés, à faire relire et valider par chaque personne avant publication. Portraits P5 à prendre."
    },
    {
     "k": "t90",
@@ -3923,12 +3875,6 @@
     "defaut": "Système certifié ISO 9001"
    },
    {
-    "k": "t195",
-    "bloc": "b4",
-    "libelle": "Note",
-    "defaut": "Visuels de procédé en cours de remplacement par des photos de l’atelier."
-   },
-   {
     "k": "t196",
     "bloc": "b1",
     "libelle": "Surtitre",
@@ -4339,6 +4285,24 @@
     "defaut": "Les réalisations"
    },
    {
+    "k": "t82",
+    "bloc": "b3",
+    "libelle": "Sous-titre",
+    "defaut": "Clavier à membrane"
+   },
+   {
+    "k": "t83",
+    "bloc": "b3",
+    "libelle": "Paragraphe",
+    "defaut": "Une interface homme-machine fine, étanche et adaptée à votre équipement, en polycarbonate ou en polyester."
+   },
+   {
+    "k": "t84",
+    "bloc": "b3",
+    "libelle": "Bouton",
+    "defaut": "Voir la fiche"
+   },
+   {
     "k": "t18",
     "bloc": "b3",
     "libelle": "Sous-titre",
@@ -4411,6 +4375,96 @@
     "defaut": "Voir la fiche"
    },
    {
+    "k": "t85",
+    "bloc": "b3",
+    "libelle": "Sous-titre",
+    "defaut": "Clavier étanche"
+   },
+   {
+    "k": "t86",
+    "bloc": "b3",
+    "libelle": "Paragraphe",
+    "defaut": "Tous nos claviers à membrane sont conçus étanches : IP65 en standard."
+   },
+   {
+    "k": "t87",
+    "bloc": "b3",
+    "libelle": "Bouton",
+    "defaut": "Voir la fiche"
+   },
+   {
+    "k": "t88",
+    "bloc": "b3",
+    "libelle": "Sous-titre",
+    "defaut": "Clavier capacitif"
+   },
+   {
+    "k": "t89",
+    "bloc": "b3",
+    "libelle": "Paragraphe",
+    "defaut": "Des zones tactiles sans touche mécanique, derrière une façade lisse."
+   },
+   {
+    "k": "t90",
+    "bloc": "b3",
+    "libelle": "Bouton",
+    "defaut": "Voir la fiche"
+   },
+   {
+    "k": "t91",
+    "bloc": "b3",
+    "libelle": "Sous-titre",
+    "defaut": "Clavier élastomère"
+   },
+   {
+    "k": "t92",
+    "bloc": "b3",
+    "libelle": "Paragraphe",
+    "defaut": "Des touches en silicone, robustes et isolantes, dont on choisit la forme, la couleur et le relief."
+   },
+   {
+    "k": "t93",
+    "bloc": "b3",
+    "libelle": "Bouton",
+    "defaut": "Voir la fiche"
+   },
+   {
+    "k": "t94",
+    "bloc": "b3",
+    "libelle": "Sous-titre",
+    "defaut": "Clavier électroluminescent"
+   },
+   {
+    "k": "t95",
+    "bloc": "b3",
+    "libelle": "Paragraphe",
+    "defaut": "Une lampe imprimée pour une lumière douce et uniforme derrière le décor."
+   },
+   {
+    "k": "t96",
+    "bloc": "b3",
+    "libelle": "Bouton",
+    "defaut": "Voir la fiche"
+   },
+   {
+    "k": "t97",
+    "bloc": "b3",
+    "libelle": "Sous-titre",
+    "defaut": "Clavier à afficheur 7 segments"
+   },
+   {
+    "k": "t98",
+    "bloc": "b3",
+    "libelle": "Paragraphe",
+    "defaut": "Des chiffres et des lettres affichés directement dans le clavier, en moins de 2 mm d’épaisseur."
+   },
+   {
+    "k": "t99",
+    "bloc": "b3",
+    "libelle": "Bouton",
+    "defaut": "Voir la fiche"
+   },
+   {
     "k": "t30",
     "bloc": "b3",
     "libelle": "Sous-titre",
@@ -4465,6 +4519,24 @@
     "defaut": "Voir la fiche"
    },
    {
+    "k": "t100",
+    "bloc": "b3",
+    "libelle": "Sous-titre",
+    "defaut": "Lexan®"
+   },
+   {
+    "k": "t101",
+    "bloc": "b3",
+    "libelle": "Paragraphe",
+    "defaut": "Film polycarbonate sérigraphié et découpé sur mesure : face décor de clavier, face avant ou étiquette."
+   },
+   {
+    "k": "t102",
+    "bloc": "b3",
+    "libelle": "Bouton",
+    "defaut": "Voir la fiche"
+   },
+   {
     "k": "t39",
     "bloc": "b3",
     "libelle": "Sous-titre",
@@ -4478,6 +4550,24 @@
    },
    {
     "k": "t41",
+    "bloc": "b3",
+    "libelle": "Bouton",
+    "defaut": "Voir la fiche"
+   },
+   {
+    "k": "t103",
+    "bloc": "b3",
+    "libelle": "Sous-titre",
+    "defaut": "Plaque constructeur"
+   },
+   {
+    "k": "t104",
+    "bloc": "b3",
+    "libelle": "Paragraphe",
+    "defaut": "Aluminium, inox ou laiton : l’identité de votre machine et ses mentions obligatoires, gravée et découpée."
+   },
+   {
+    "k": "t105",
     "bloc": "b3",
     "libelle": "Bouton",
     "defaut": "Voir la fiche"
@@ -4612,7 +4702,7 @@
     "k": "t66",
     "bloc": "b3",
     "libelle": "Sous-titre",
-    "defaut": "Dômage résine"
+    "defaut": "Étiquette 3D (doming)"
    },
    {
     "k": "t67",
@@ -4701,6 +4791,14 @@
   ],
   "images": [
    {
+    "k": "i36",
+    "bloc": "b3",
+    "src": "/img/clavier-a-membrane-nappe-et-connecteur.webp",
+    "alt": "Clavier à membrane avec nappe souple et connecteur, fabriqué par PIM Industrie",
+    "width": 1600,
+    "height": 900
+   },
+   {
     "k": "i1",
     "bloc": "b3",
     "src": "/img/creations/IMG_1665-clavier-chronoflo-2.webp",
@@ -4733,6 +4831,46 @@
     "height": 1448
    },
    {
+    "k": "i37",
+    "bloc": "b3",
+    "src": "/img/clavier-etanche-ip65-fabrication-pim-industrie.webp",
+    "alt": "Clavier étanche IP65, fabriqué par PIM Industrie",
+    "width": 1600,
+    "height": 1600
+   },
+   {
+    "k": "i38",
+    "bloc": "b3",
+    "src": "/img/clavier-capacitif-fabrication-pim-industrie.webp",
+    "alt": "Clavier capacitif, fabriqué par PIM Industrie",
+    "width": 900,
+    "height": 900
+   },
+   {
+    "k": "i39",
+    "bloc": "b3",
+    "src": "/img/clavier-elastomere-fabrication-pim-industrie.webp",
+    "alt": "Clavier élastomère en silicone, fabriqué par PIM Industrie",
+    "width": 1600,
+    "height": 900
+   },
+   {
+    "k": "i40",
+    "bloc": "b3",
+    "src": "/img/clavier-electroluminescent-realisation-pim-industrie.webp",
+    "alt": "Clavier électroluminescent, fabriqué par PIM Industrie",
+    "width": 1600,
+    "height": 1192
+   },
+   {
+    "k": "i41",
+    "bloc": "b3",
+    "src": "/img/afficheur-7-segments-realisation-pim-industrie.webp",
+    "alt": "Clavier à afficheur 7 segments, fabriqué par PIM Industrie",
+    "width": 900,
+    "height": 900
+   },
+   {
     "k": "i5",
     "bloc": "b3",
     "src": "/img/circuit-souple-film-en-main.webp",
@@ -4757,12 +4895,28 @@
     "height": 1086
    },
    {
+    "k": "i42",
+    "bloc": "b3",
+    "src": "/img/clavier-plat-realisation-pim-industrie.webp",
+    "alt": "Clavier Lexan sérigraphié, fabriqué par PIM Industrie",
+    "width": 1600,
+    "height": 898
+   },
+   {
     "k": "i8",
     "bloc": "b3",
     "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie.webp",
     "alt": "Plaque métal gravée, fabriquée par PIM Industrie",
     "width": 1600,
     "height": 1600
+   },
+   {
+    "k": "i43",
+    "bloc": "b3",
+    "src": "/img/gravure-sur-metal-atelier-pim.webp",
+    "alt": "Gravure d’une plaque en métal",
+    "width": 1600,
+    "height": 900
    },
    {
     "k": "i9",
@@ -4981,6 +5135,12 @@
     "defaut": "/"
    },
    {
+    "k": "l22",
+    "bloc": "b3",
+    "libelle": "Clavier à membraneUne interface homme-machine fine, étanche et adaptée à votre é",
+    "defaut": "/pages/industrie/claviers/clavier-membrane"
+   },
+   {
     "k": "l2",
     "bloc": "b3",
     "libelle": "Clavier platMembrane plate et étiquette interchangeable, pour un pupitre lisible",
@@ -5005,6 +5165,36 @@
     "defaut": "/pages/industrie/claviers/clavier-gaufre"
    },
    {
+    "k": "l23",
+    "bloc": "b3",
+    "libelle": "Clavier étancheTous nos claviers à membrane sont conçus étanches : IP65 en stand",
+    "defaut": "/pages/industrie/claviers/clavier-etanche"
+   },
+   {
+    "k": "l24",
+    "bloc": "b3",
+    "libelle": "Clavier capacitifDes zones tactiles sans touche mécanique, derrière une façade l",
+    "defaut": "/pages/industrie/claviers/clavier-capacitif"
+   },
+   {
+    "k": "l25",
+    "bloc": "b3",
+    "libelle": "Clavier élastomèreDes touches en silicone, robustes et isolantes, dont on choisi",
+    "defaut": "/pages/industrie/claviers/clavier-elastomere"
+   },
+   {
+    "k": "l26",
+    "bloc": "b3",
+    "libelle": "Clavier électroluminescentUne lampe imprimée pour une lumière douce et uniforme ",
+    "defaut": "/pages/industrie/claviers/clavier-electroluminescent"
+   },
+   {
+    "k": "l27",
+    "bloc": "b3",
+    "libelle": "Clavier à afficheur 7 segmentsDes chiffres et des lettres affichés directement d",
+    "defaut": "/pages/industrie/claviers/clavier-afficheur-7-segments"
+   },
+   {
     "k": "l6",
     "bloc": "b3",
     "libelle": "Circuit soupleEncre argent sur film polyester ou polycarbonate, raccordé par lim",
@@ -5023,10 +5213,22 @@
     "defaut": "/pages/industrie/face-avant-plastique"
    },
    {
+    "k": "l28",
+    "bloc": "b3",
+    "libelle": "Lexan®Film polycarbonate sérigraphié et découpé sur mesure : face décor de clavi",
+    "defaut": "/pages/industrie/lexan"
+   },
+   {
     "k": "l9",
     "bloc": "b3",
     "libelle": "Plaque métal gravéePlaque constructeur, d’identification ou de conformité, gravé",
     "defaut": "/pages/industrie/facade-metal"
+   },
+   {
+    "k": "l29",
+    "bloc": "b3",
+    "libelle": "Plaque constructeurAluminium, inox ou laiton : l’identité de votre machine et se",
+    "defaut": "/pages/industrie/plaque-constructeur"
    },
    {
     "k": "l10",
@@ -5073,7 +5275,7 @@
    {
     "k": "l18",
     "bloc": "b3",
-    "libelle": "Dômage résineRésine transparente qui donne volume et brillance.Voir la fiche",
+    "libelle": "Étiquette 3D (doming)Résine transparente qui donne volume et brillance.Voir la f",
     "defaut": "/pages/luxe/domage-resine"
    },
    {
@@ -7016,6 +7218,14 @@
   "images": [
    {
     "k": "i1",
+    "bloc": "b3",
+    "src": "/img/clavier-a-coupelles-arret-d-urgence.webp",
+    "alt": "Clavier à coupelles métalliques avec arrêt d’urgence, réalisation PIM Industrie",
+    "width": 1600,
+    "height": 900
+   },
+   {
+    "k": "i3",
     "bloc": "b3",
     "src": "/img/clavier-a-coupelles-realisation-pim-industrie.webp",
     "alt": "Clavier à coupelles, réalisation PIM Industrie",
@@ -10297,8 +10507,8 @@
    {
     "k": "i2",
     "bloc": "b3",
-    "src": "/img/claviers-a-membrane-detail.webp",
-    "alt": "Claviers à membrane, détail",
+    "src": "/img/clavier-a-membrane-nappe-et-connecteur.webp",
+    "alt": "Clavier à membrane avec fenêtres d’affichage, nappe souple et connecteur serti, réalisation PIM Industrie",
     "width": 1600,
     "height": 900
    },
@@ -15015,10 +15225,10 @@
    {
     "k": "i4",
     "bloc": "b5",
-    "src": "/img/faces-avant-plastique-usage-automobile.webp",
-    "alt": "Faces avant plastique, usage Automobile",
-    "width": 1152,
-    "height": 864
+    "src": "/img/face-avant-plastique-engin-de-chantier.webp",
+    "alt": "Face avant plastique découpée pour la commande d’un engin de chantier, réalisation PIM Industrie",
+    "width": 1600,
+    "height": 1200
    },
    {
     "k": "i5",
@@ -17787,8 +17997,8 @@
    {
     "k": "i1",
     "bloc": "b3",
-    "src": "/img/decoupe-laser-dans-latelier-pim.webp",
-    "alt": "Découpe laser d’une face avant dans l’atelier PIM Industrie",
+    "src": "/img/gravure-sur-metal-atelier-pim.webp",
+    "alt": "Gravure d’une plaque en métal",
     "width": 1600,
     "height": 900
    },
@@ -18025,12 +18235,6 @@
     "bloc": "b2",
     "libelle": "Paragraphe",
     "defaut": "Toute marchandise enregistrée en magasin entre le 25 et la fin du mois est réputée reçue le mois suivant, et la facture prend la valeur de ce mois, sauf délai expressément demandé dans cette période."
-   },
-   {
-    "k": "t18",
-    "bloc": "b2",
-    "libelle": "Note",
-    "defaut": "Texte repris de l’ancien site et remis en forme. Relecture juridique conseillée avant mise en ligne."
    }
   ],
   "images": [],
@@ -18174,12 +18378,6 @@
     "bloc": "b2",
     "libelle": "Paragraphe",
     "defaut": "En cas de divergence avec une traduction, la version française prime."
-   },
-   {
-    "k": "t20",
-    "bloc": "b2",
-    "libelle": "Note",
-    "defaut": "Texte repris de l’ancien site et remis en forme (numérotation continue). Relecture juridique conseillée avant mise en ligne."
    }
   ],
   "images": [],
@@ -18699,7 +18897,7 @@
     "k": "t56",
     "bloc": "b2",
     "libelle": "Paragraphe",
-    "defaut": "Dernière mise à jour : 23 novembre 2026."
+    "defaut": "Dernière mise à jour : 2 décembre 2026."
    }
   ],
   "images": [],
@@ -18863,34 +19061,16 @@
     "defaut": "Circuits souples"
    },
    {
-    "k": "t19",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Clavier capacitif"
-   },
-   {
-    "k": "t20",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Clavier gaufré"
-   },
-   {
-    "k": "t21",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Clavier plat"
-   },
-   {
-    "k": "t22",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Clavier rétroéclairé"
-   },
-   {
     "k": "t23",
     "bloc": "b2",
     "libelle": "Lien",
     "defaut": "Clavier à coupelles"
+   },
+   {
+    "k": "t19",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Clavier capacitif"
    },
    {
     "k": "t24",
@@ -18911,34 +19091,28 @@
     "defaut": "Clavier étanche IP65"
    },
    {
+    "k": "t20",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Clavier gaufré"
+   },
+   {
+    "k": "t21",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Clavier plat"
+   },
+   {
+    "k": "t22",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Clavier rétroéclairé"
+   },
+   {
     "k": "t27",
     "bloc": "b2",
     "libelle": "Lien",
     "defaut": "Claviers à membrane"
-   },
-   {
-    "k": "t28",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Faces avant plastique"
-   },
-   {
-    "k": "t29",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Façades et plaques métal"
-   },
-   {
-    "k": "t30",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Plaque constructeur"
-   },
-   {
-    "k": "t31",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Le Lexan® (polycarbonate)"
    },
    {
     "k": "t32",
@@ -18947,10 +19121,40 @@
     "defaut": "Électronique imprimée"
    },
    {
+    "k": "t29",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Façades et plaques métal"
+   },
+   {
+    "k": "t28",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Faces avant plastique"
+   },
+   {
+    "k": "t31",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Le Lexan® (polycarbonate)"
+   },
+   {
+    "k": "t30",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Plaque constructeur"
+   },
+   {
     "k": "t33",
     "bloc": "b2",
     "libelle": "Titre de section",
     "defaut": "Domaines"
+   },
+   {
+    "k": "t36",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Aéronautique et défense"
    },
    {
     "k": "t34",
@@ -18965,10 +19169,10 @@
     "defaut": "Automobile"
    },
    {
-    "k": "t36",
+    "k": "t41",
     "bloc": "b2",
     "libelle": "Lien",
-    "defaut": "Aéronautique et défense"
+    "defaut": "Électronique"
    },
    {
     "k": "t37",
@@ -18995,12 +19199,6 @@
     "defaut": "Transports"
    },
    {
-    "k": "t41",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Électronique"
-   },
-   {
     "k": "t42",
     "bloc": "b2",
     "libelle": "Titre de section",
@@ -19011,6 +19209,18 @@
     "bloc": "b2",
     "libelle": "Lien",
     "defaut": "Dômage résine"
+   },
+   {
+    "k": "t49",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Étiquette plastique"
+   },
+   {
+    "k": "t46",
+    "bloc": "b2",
+    "libelle": "Lien",
+    "defaut": "Parfums et cosmétiques"
    },
    {
     "k": "t44",
@@ -19025,12 +19235,6 @@
     "defaut": "PLV lumineuse"
    },
    {
-    "k": "t46",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Parfums et cosmétiques"
-   },
-   {
     "k": "t47",
     "bloc": "b2",
     "libelle": "Lien",
@@ -19041,12 +19245,6 @@
     "bloc": "b2",
     "libelle": "Lien",
     "defaut": "Vins et spiritueux"
-   },
-   {
-    "k": "t49",
-    "bloc": "b2",
-    "libelle": "Lien",
-    "defaut": "Étiquette plastique"
    },
    {
     "k": "t50",
@@ -19172,34 +19370,16 @@
     "defaut": "/pages/industrie/circuit-souple"
    },
    {
-    "k": "l13",
-    "bloc": "b2",
-    "libelle": "Clavier capacitif",
-    "defaut": "/pages/industrie/claviers/clavier-capacitif"
-   },
-   {
-    "k": "l14",
-    "bloc": "b2",
-    "libelle": "Clavier gaufré",
-    "defaut": "/pages/industrie/claviers/clavier-gaufre"
-   },
-   {
-    "k": "l15",
-    "bloc": "b2",
-    "libelle": "Clavier plat",
-    "defaut": "/pages/industrie/claviers/clavier-plat"
-   },
-   {
-    "k": "l16",
-    "bloc": "b2",
-    "libelle": "Clavier rétroéclairé",
-    "defaut": "/pages/industrie/claviers/clavier-retroeclaire"
-   },
-   {
     "k": "l17",
     "bloc": "b2",
     "libelle": "Clavier à coupelles",
     "defaut": "/pages/industrie/claviers/clavier-coupelles"
+   },
+   {
+    "k": "l13",
+    "bloc": "b2",
+    "libelle": "Clavier capacitif",
+    "defaut": "/pages/industrie/claviers/clavier-capacitif"
    },
    {
     "k": "l18",
@@ -19220,16 +19400,34 @@
     "defaut": "/pages/industrie/claviers/clavier-etanche"
    },
    {
+    "k": "l14",
+    "bloc": "b2",
+    "libelle": "Clavier gaufré",
+    "defaut": "/pages/industrie/claviers/clavier-gaufre"
+   },
+   {
+    "k": "l15",
+    "bloc": "b2",
+    "libelle": "Clavier plat",
+    "defaut": "/pages/industrie/claviers/clavier-plat"
+   },
+   {
+    "k": "l16",
+    "bloc": "b2",
+    "libelle": "Clavier rétroéclairé",
+    "defaut": "/pages/industrie/claviers/clavier-retroeclaire"
+   },
+   {
     "k": "l21",
     "bloc": "b2",
     "libelle": "Claviers à membrane",
     "defaut": "/pages/industrie/claviers/clavier-membrane"
    },
    {
-    "k": "l22",
+    "k": "l26",
     "bloc": "b2",
-    "libelle": "Faces avant plastique",
-    "defaut": "/pages/industrie/face-avant-plastique"
+    "libelle": "Électronique imprimée",
+    "defaut": "/pages/industrie/electronique-imprimee"
    },
    {
     "k": "l23",
@@ -19238,10 +19436,10 @@
     "defaut": "/pages/industrie/facade-metal"
    },
    {
-    "k": "l24",
+    "k": "l22",
     "bloc": "b2",
-    "libelle": "Plaque constructeur",
-    "defaut": "/pages/industrie/plaque-constructeur"
+    "libelle": "Faces avant plastique",
+    "defaut": "/pages/industrie/face-avant-plastique"
    },
    {
     "k": "l25",
@@ -19250,10 +19448,16 @@
     "defaut": "/pages/industrie/lexan"
    },
    {
-    "k": "l26",
+    "k": "l24",
     "bloc": "b2",
-    "libelle": "Électronique imprimée",
-    "defaut": "/pages/industrie/electronique-imprimee"
+    "libelle": "Plaque constructeur",
+    "defaut": "/pages/industrie/plaque-constructeur"
+   },
+   {
+    "k": "l29",
+    "bloc": "b2",
+    "libelle": "Aéronautique et défense",
+    "defaut": "/pages/industrie/domaines/domaine-aeronautique"
    },
    {
     "k": "l27",
@@ -19268,10 +19472,10 @@
     "defaut": "/pages/industrie/domaines/domaine-automobile"
    },
    {
-    "k": "l29",
+    "k": "l34",
     "bloc": "b2",
-    "libelle": "Aéronautique et défense",
-    "defaut": "/pages/industrie/domaines/domaine-aeronautique"
+    "libelle": "Électronique",
+    "defaut": "/pages/industrie/domaines/domaine-electronique"
    },
    {
     "k": "l30",
@@ -19298,16 +19502,22 @@
     "defaut": "/pages/industrie/domaines/domaine-transports"
    },
    {
-    "k": "l34",
-    "bloc": "b2",
-    "libelle": "Électronique",
-    "defaut": "/pages/industrie/domaines/domaine-electronique"
-   },
-   {
     "k": "l35",
     "bloc": "b2",
     "libelle": "Dômage résine",
     "defaut": "/pages/luxe/domage-resine"
+   },
+   {
+    "k": "l41",
+    "bloc": "b2",
+    "libelle": "Étiquette plastique",
+    "defaut": "/pages/luxe/etiquette-plastique"
+   },
+   {
+    "k": "l38",
+    "bloc": "b2",
+    "libelle": "Parfums et cosmétiques",
+    "defaut": "/pages/luxe/insert-parfum-cosmetique"
    },
    {
     "k": "l36",
@@ -19322,12 +19532,6 @@
     "defaut": "/pages/luxe/plv-lumineuse"
    },
    {
-    "k": "l38",
-    "bloc": "b2",
-    "libelle": "Parfums et cosmétiques",
-    "defaut": "/pages/luxe/insert-parfum-cosmetique"
-   },
-   {
     "k": "l39",
     "bloc": "b2",
     "libelle": "Présentoir plexiglas",
@@ -19338,12 +19542,6 @@
     "bloc": "b2",
     "libelle": "Vins et spiritueux",
     "defaut": "/pages/luxe/etiquette-vins-spiritueux"
-   },
-   {
-    "k": "l41",
-    "bloc": "b2",
-    "libelle": "Étiquette plastique",
-    "defaut": "/pages/luxe/etiquette-plastique"
    },
    {
     "k": "l42",
@@ -19992,18 +20190,6 @@
     "bloc": "b5",
     "libelle": "Tableau : valeur",
     "defaut": "Adhésif ou non"
-   },
-   {
-    "k": "t33",
-    "bloc": "b5",
-    "libelle": "Tableau : intitulé",
-    "defaut": "Séries"
-   },
-   {
-    "k": "t34",
-    "bloc": "b5",
-    "libelle": "Tableau : valeur",
-    "defaut": "De la petite à la grande série"
    },
    {
     "k": "t35",
@@ -23358,7 +23544,7 @@
     "k": "t12",
     "bloc": "b3",
     "libelle": "Lien",
-    "defaut": "clavier étanche ip65"
+    "defaut": "clavier étanche IP65"
    },
    {
     "k": "t14",
@@ -23558,7 +23744,7 @@
    {
     "k": "l3",
     "bloc": "b3",
-    "libelle": "clavier étanche ip65",
+    "libelle": "clavier étanche IP65",
     "defaut": "/pages/industrie/claviers/clavier-etanche"
    },
    {
