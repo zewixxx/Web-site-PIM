@@ -1,6 +1,6 @@
 # État du projet (à mettre à jour en fin de tâche)
 
-Dernière mise à jour : 2026-12-03. Dernier commit sur `main` : `f5bee65`.
+Dernière mise à jour : 2026-12-03. Dernier commit sur `main` : `5c9989a` (poussé sur GitHub le 2026-12-03).
 
 ## Fait
 - Site public complet (42 pages), administration refaite (navigation, éditeur visuel, médiathèque, images partagées, « Produits par domaine », outil « Ajuster l'image »).
@@ -32,6 +32,9 @@ Dernière mise à jour : 2026-12-03. Dernier commit sur `main` : `f5bee65`.
 - 2026-12-03 : 4 nouvelles photos de l'utilisateur, fond blanc (détourage classique, traits de stylo effacés), placées **dans le code** (pas de publication admin nécessaire) : Clavier à membrane i2 (nappe + connecteur), Clavier à coupelles i1 (arrêt d'urgence), Face avant plastique i4 (engin de chantier, remplace l'image médicale en double), Plaque constructeur i1 (gravure sur métal). Panneau d'engin remis à l'endroit (180°), traitement renforcé (balance des blancs, contraste local). Script : `photos2.cjs` (dossier temporaire de session).
 
 - 2026-12-03 : page Réalisations (`entreprise/references`) : 8 fiches produits manquaient dans les cartes/filtres → ajoutées (clavier à membrane, étanche, capacitif, élastomère, électroluminescent, afficheur 7 segments, Lexan (claviers + faces), plaque constructeur). Clavier à coupelles : nouvelle photo + ancienne (i3) affichées. Non ajoutées (pas des produits) : gravure aluminium, impression numérique.
+
+- 2026-12-03 : commit `8ea8317` venu de l'autre PC de l'utilisateur : **`data/contenu/` est désormais suivi dans git** (publie, brouillon, historique, médiathèque ; pas de clé ni de .env). `data/` reste dans `.gitignore` : un nouveau média ou une nouvelle archive demande `git add -f`.
+- 2026-12-03 : pictogrammes des 8 onglets de Prestations remplacés par ceux de l'accueil (même dessin ; changement visible surtout sur Création et Sérigraphie). Non commité.
 
 ## Reste à faire
 - **Photos à obtenir de l'utilisateur** : vernisseuse Robert Bürkle, testeur électrique, poste de création graphique, **vraie plaque constructeur** (l'ovale chromé actuel ressemble à une pièce de luxe), photos propres à chaque domaine pour les volets « Ce produit chez vous » (~35 volets répètent les mêmes images). Version pleine taille de la photo Swissqprint (800 px actuellement).
