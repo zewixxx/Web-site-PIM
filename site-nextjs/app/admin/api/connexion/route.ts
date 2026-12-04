@@ -19,7 +19,8 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     await journalAdmin(request.headers, "refus", "connexion : " + refus);
     return new NextResponse("Requête refusée.", { status: 403 });
   }
-  if (Number(request.headers.get("content-length") ?? "0") > 4096) return new NextResponse("Requête trop volumineuse.", { status: 413 });
+  const lg = Number(request.headers.get("content-length") ?? "");
+  if (!Number.isFinite(lg) || lg <= 0 || lg > 4096) return new NextResponse("Requête trop volumineuse.", { status: 413 });
 
   const ip = await ipHash(request.headers);
   if (await connexionBloquee(ip)) {

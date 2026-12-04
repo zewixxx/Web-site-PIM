@@ -14,7 +14,7 @@
     "domaines": "node scripts/produits-domaines.mjs"
   },
   "dependencies": {
-    "next": "16.4.6",
+    "next": "16.5.0",
     "nodemailer": "^10.6.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -28,7 +28,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.0",
     "jiti": "^2.7.0",
     "typescript": "^5"
   },

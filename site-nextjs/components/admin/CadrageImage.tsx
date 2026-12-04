@@ -201,7 +201,7 @@ export default function CadrageImage({ src, ratio, legende, occupe = false, erre
                 changerTaille(e.deltaY < 0 ? 1.05 : 0.95);
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+              { }
               <img
                 src={src}
                 alt=""

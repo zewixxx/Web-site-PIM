@@ -14,13 +14,26 @@ export type Etat = { [cle: string]: Valeur };
 
 const files = new Map<string, Promise<unknown>>();
 
+const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** État lu, {} s'il n'existe pas encore. Un fichier verrouillé (antivirus, synchronisation) est relu quelques fois ;
+ *  un fichier illisible ou abîmé lève une erreur : il n'est jamais réécrit vide (sessions et compteurs d'échecs gardés). */
 async function lire(fichier: string): Promise<Etat> {
-  try {
-    const brut = await readFile(fichier, "utf8");
-    const d: unknown = JSON.parse(brut || "{}");
-    return typeof d === "object" && d !== null && !Array.isArray(d) ? (d as Etat) : {};
-  } catch {
-    return {};
+  for (let essai = 0; ; essai++) {
+    try {
+      const brut = await readFile(fichier, "utf8");
+      const d: unknown = JSON.parse(brut || "{}");
+      if (typeof d !== "object" || d === null || Array.isArray(d)) throw new Error("État illisible : " + path.basename(fichier));
+      return d as Etat;
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code === "ENOENT") return {};
+      if ((code === "EBUSY" || code === "EPERM" || code === "EACCES" || e instanceof SyntaxError) && essai < 5) {
+        await pause(40 * (essai + 1));
+        continue;
+      }
+      throw e;
+    }
   }
 }
 

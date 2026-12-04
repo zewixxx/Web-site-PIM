@@ -1007,8 +1007,12 @@ export async function historique(): Promise<{ nom: string; date: string }[]> {
 
 /** Garde une copie du contenu publié avant de le modifier (les plus anciennes copies sont supprimées au-delà de la limite). */
 async function archiver(ancien: Contenu): Promise<void> {
-  let horodatage = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
-  if ((await listeHistorique()).includes(horodatage + ".json")) horodatage = new Date(Date.now() + 1000).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  /* un nom libre : plusieurs publications dans la même seconde n'écrasent aucune archive */
+  const existantes = new Set(await listeHistorique());
+  const nom = (decalage: number) => new Date(Date.now() + decalage * 1000).toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  let decalage = 0;
+  while (existantes.has(nom(decalage) + ".json")) decalage++;
+  const horodatage = nom(decalage);
   await ecrireFichier(path.join(dossierHistorique(), horodatage + ".json"), JSON.stringify(ancien, null, 1));
   const garder = config().admin.historique;
   for (const vieux of (await listeHistorique()).slice(garder)) await rm(path.join(dossierHistorique(), vieux), { force: true });

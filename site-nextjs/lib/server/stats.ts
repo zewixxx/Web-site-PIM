@@ -44,7 +44,7 @@ export async function enregistrerVue(headers: Headers, chemin: string, origine: 
     }
     j.p[chemin] = (j.p[chemin] ?? 0) + 1;
     const cle = origine === "" ? "(accès direct)" : origine;
-    if (cle in j.r || Object.keys(j.r).length < 60) j.r[cle] = (j.r[cle] ?? 0) + 1;
+    if (Object.hasOwn(j.r, cle) || Object.keys(j.r).length < 60) j.r[cle] = (j.r[cle] ?? 0) + 1;
     for (const k of Object.keys(jours)) if (k < limite) delete jours[k];
     for (const k of Object.keys(vus)) if (k !== jour) delete vus[k];
   });

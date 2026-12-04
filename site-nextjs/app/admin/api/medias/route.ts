@@ -69,7 +69,9 @@ export async function POST(request: Request): Promise<Response> {
     return reponseJson({ ok: true, retirees, supprimee });
   }
   if (corps.action === "purger") {
-    const inutiles = (await listerMedias()).filter((m) => !u.protegees.has(m.id));
+    /* une image envoyée depuis moins d'une heure peut être en cours de pose (pas encore enregistrée) : on la garde */
+    const recente = Date.now() - 3_600_000;
+    const inutiles = (await listerMedias()).filter((m) => !u.protegees.has(m.id) && Date.parse(m.ajoute) < recente);
     for (const m of inutiles) await supprimerMedia(m.id);
     await journalAdmin(request.headers, "image", `${inutiles.length} image(s) inutilisée(s) supprimée(s)`);
     return reponseJson({ ok: true, supprimees: inutiles.length });

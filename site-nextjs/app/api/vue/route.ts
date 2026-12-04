@@ -9,7 +9,8 @@ const ROBOTS = /bot|crawl|spider|slurp|headless|lighthouse|preview|monitor|curl|
 
 export async function POST(request: Request): Promise<Response> {
   const fin = new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
-  if (Number(request.headers.get("content-length") ?? "0") > 1000) return fin;
+  const lg = Number(request.headers.get("content-length") ?? "");
+  if (!Number.isFinite(lg) || lg <= 0 || lg > 1000) return fin;
   if (request.headers.get("dnt") === "1" || ROBOTS.test(request.headers.get("user-agent") ?? "")) return fin;
   let corps: unknown;
   try {

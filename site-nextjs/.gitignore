@@ -16,3 +16,5 @@ next-env.d.ts
 # divers
 .DS_Store
 npm-debug.log*
+# archives d'images de travail (seraient téléchargeables)
+public/*.zip

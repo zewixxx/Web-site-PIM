@@ -4,6 +4,9 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
 import { FICHIERS_SENSIBLES, REGLES, ROUTES } from "@/lib/redirections";
+import { createHash } from "node:crypto";
+import { config as configServeur } from "@/lib/server/config";
+import { egal, signer } from "@/lib/server/securite";
 
 /* En-têtes de sécurité, posés aussi sur les réponses 301/403/410 produites ici */
 const EN_TETES: ReadonlyArray<[string, string]> = [
@@ -62,6 +65,26 @@ async function pagesMasquees(): Promise<Set<string>> {
   }
 }
 
+/* Aperçu d'une fiche retirée : le cookie de Next.js ne suffit pas (n'importe qui peut poser un cookie de ce nom) ;
+   il faut aussi le cookie d'administration : signature HMAC vérifiée, et session encore ouverte (lecture seule de
+   admin-sessions.json, mêmes durées que lib/server/admin.ts). */
+async function apercuAdmin(request: NextRequest): Promise<boolean> {
+  if (!request.cookies.has("__prerender_bypass")) return false;
+  const valeur = request.cookies.get("__Host-pim_admin")?.value || request.cookies.get("pim_admin")?.value || "";
+  const [id = "", signature = ""] = valeur.split(".");
+  if (id.length !== 43 || signature === "") return false;
+  try {
+    if (!egal(signature, await signer("admin|" + id))) return false;
+    const cfg = configServeur();
+    const sessions = JSON.parse(await readFile(path.join(cfg.dossierDonnees, "admin-sessions.json"), "utf8")) as Record<string, { c?: number; v?: number }>;
+    const s = sessions[createHash("sha256").update(id).digest("hex")];
+    const maintenant = Math.floor(Date.now() / 1000);
+    return s !== undefined && maintenant - Number(s.c) <= cfg.admin.dureeSession && maintenant - Number(s.v) <= cfg.admin.inactivite;
+  } catch {
+    return false;
+  }
+}
+
 export async function proxy(request: NextRequest): Promise<NextResponse> {
   /* Le site n'utilise que GET, HEAD, POST et OPTIONS : TRACE, PUT, DELETE, PATCH… sont refusés d'emblée */
   if (!["GET", "HEAD", "POST", "OPTIONS"].includes(request.method)) {
@@ -97,7 +120,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
   /* Une seule adresse par page : « /page/ » -> « /page » (301, paramètres conservés) */
   if (uri.length > 1 && uri.endsWith("/")) return rediriger(uri.replace(/\/+$/, "") || "/", requete);
   /* Fiche retirée du site : 404 pour les visiteurs (l'aperçu de l'administration, en mode brouillon, reste possible) */
-  if (uri.startsWith("/pages/") && !request.cookies.has("__prerender_bypass") && (await pagesMasquees()).has(uri)) {
+  if (uri.startsWith("/pages/") && (await pagesMasquees()).has(uri) && !(await apercuAdmin(request))) {
     return avecEnTetes(NextResponse.rewrite(new URL("/page-retiree", request.url), { status: 404 }));
   }
   return NextResponse.next();

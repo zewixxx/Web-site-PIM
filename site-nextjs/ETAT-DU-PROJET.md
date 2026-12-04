@@ -55,6 +55,8 @@ Dernière mise à jour : 2026-12-03. Dernier commit sur `main` : `5c9989a` (pous
 
 - 2026-12-04 : fiche réalisation : emplacement « Liste des réalisations » = photo de sa tuile sur la page Réalisations (`lib/contenu/tuiles-realisations.json`, généré par `npm run domaines` ; publiée avec la réalisation). Clavier à membrane : tuile = photo améliorée (brouillon). « Appliquer » sans effet = serveur de dev périmé (`elaguer is not a function`) → redémarrer `npm run dev`. Non commité.
 
+- 2026-12-04 : **version de production `../site-pim-js`** (code + public sans .zip + private + `data/contenu` publié/brouillon/médias ; sans sessions, clé, historique ni notes) avec `.env.example` de prod, `deploiement/` (nginx, systemd) et README de mise en ligne OVH (build sur le serveur : sharp Linux). Next 16.5.0, failles « Faible » de `REVUE-SECURITE.md` corrigées, CSP `frame-src` vidéos. Testé sur copie neuve (npm ci + build + serveur) : 49 pages, 277 liens/images, redirections et fichiers sensibles OK. Corrections de code non commitées dans `site-nextjs`.
+
 ## Reste à faire
 - **Photos à obtenir de l'utilisateur** : vernisseuse Robert Bürkle, testeur électrique, poste de création graphique, **vraie plaque constructeur** (l'ovale chromé actuel ressemble à une pièce de luxe), photos propres à chaque domaine pour les volets « Ce produit chez vous » (~35 volets répètent les mêmes images). Version pleine taille de la photo Swissqprint (800 px actuellement).
 - **Textes à décider** : reformuler la phrase « le clavier qui la pilote, protégé de l'huile et de la poussière » (page Machines-outils) ; libellés « Domaine » → « Secteur d'activité » proposés, **non appliqués**.

@@ -204,7 +204,9 @@ export async function gardeEcriture(request: Request): Promise<{ session: Sessio
 
 /** Corps JSON d'une requête, ou undefined s'il est absent, trop volumineux ou invalide. */
 export async function lireJson(request: Request, max = 2_000_000): Promise<unknown> {
-  if (Number(request.headers.get("content-length") ?? "0") > max) return undefined;
+  /* longueur annoncée obligatoire : un envoi « chunked » sans Content-Length serait lu sans limite */
+  const lg = Number(request.headers.get("content-length") ?? "");
+  if (!Number.isFinite(lg) || lg <= 0 || lg > max) return undefined;
   try {
     const texte = await request.text();
     return texte.length > max ? undefined : (JSON.parse(texte) as unknown);
