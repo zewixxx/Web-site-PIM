@@ -15,6 +15,7 @@ const chaine = (v: unknown): v is string => typeof v === "string" && v.length <=
 function lireLieu(v: unknown): LieuPhoto | null {
   if (!estObjet(v)) return null;
   if (v.type === "image" && chaine(v.k)) return { type: "image", k: v.k };
+  if (v.type === "liste") return { type: "liste" };
   if ((v.type === "volet" || v.type === "vignette") && chaine(v.domaine)) return { type: v.type, domaine: v.domaine };
   return null;
 }

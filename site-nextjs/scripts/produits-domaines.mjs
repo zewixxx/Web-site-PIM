@@ -101,6 +101,11 @@ for (const [, href, doms] of refs.matchAll(/className="tile" href="(\/pages\/[^"
   for (const cle of doms.split(" ").filter((c) => CLES.includes(c))) if (!p.realisations.includes(cle)) p.realisations.push(cle);
 }
 
+/* image de chaque tuile de la page Réalisations (réglable depuis la fiche de la réalisation) */
+const liste = {};
+for (const [, href, k] of refs.matchAll(/<Lien k="l\d+" className="tile" href="(\/pages\/[^"#]+)"[^>]*><Img k="(i\d+)"/g)) liste[href] = k;
+writeFileSync(path.join(RACINE, "lib/contenu/tuiles-realisations.json"), JSON.stringify(Object.fromEntries(Object.entries(liste).sort(([a], [b]) => a.localeCompare(b))), null, 1) + "\n");
+
 /* tuiles des pages domaine */
 for (const [domaine, liste] of Object.entries(tuiles)) {
   const cle = ROUTES_DOMAINES[domaine];

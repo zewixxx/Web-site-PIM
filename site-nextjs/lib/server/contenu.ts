@@ -12,6 +12,7 @@ import { cleImage, imageEffective, ROUTE_IMAGES, type PorteeImage } from "@/lib/
 import { aEnregistrer, elaguer, figerPhotos,imageDuVolet, imagesDesFiches, photosOrigine, produitDansDomaine, routesProduits } from "@/lib/contenu/produits-domaines";
 import { compterLiens, idMedia, imageValide, lienValide, renommerRoute, routeCreeeValide } from "@/lib/contenu/liens";
 import { tuileProduit, tuilesDomaines } from "@/lib/contenu/tuiles-domaines";
+import { imageDansLaListe, ROUTE_LISTE_REALISATIONS } from "@/lib/contenu/tuiles-realisations";
 import manifesteBrut from "@/lib/contenu/manifeste.json";
 import type { Reglages } from "@/lib/contenu/reglages";
 import {
@@ -316,10 +317,15 @@ function recopierEmplacements(source: Contenu["pages"], cible: Contenu["pages"],
 
 /** Tuiles d'une réalisation sur les pages des domaines (leur photo se règle aussi depuis la fiche de la réalisation). */
 function tuilesDe(route: string): { domaine: string; k: string }[] {
-  return Object.keys(tuilesDomaines).flatMap((domaine) => {
-    const t = tuileProduit(route, domaine);
-    return t === undefined ? [] : [{ domaine, k: t.image.k }];
-  });
+  const liste = imageDansLaListe(route);
+  return [
+    ...Object.keys(tuilesDomaines).flatMap((domaine) => {
+      const t = tuileProduit(route, domaine);
+      return t === undefined ? [] : [{ domaine, k: t.image.k }];
+    }),
+    /* tuile de la page Réalisations : publiée avec la réalisation */
+    ...(liste === undefined ? [] : [{ domaine: ROUTE_LISTE_REALISATIONS, k: liste }]),
+  ];
 }
 
 /** Recopie de `source` vers `cible` les photos de ces tuiles ; renvoie les pages des domaines touchées. */
@@ -1085,7 +1091,7 @@ export function restaurer(nom: string): Promise<boolean> {
    qui en reprenaient une par défaut de bouger. */
 
 /** Emplacement de photo d'une réalisation : image de la fiche, photo d'un volet sans image dans le code, ou vignette. */
-export type LieuPhoto = { type: "image"; k: string } | { type: "volet"; domaine: string } | { type: "vignette"; domaine: string };
+export type LieuPhoto = { type: "image"; k: string } | { type: "volet"; domaine: string } | { type: "vignette"; domaine: string } | { type: "liste" };
 
 export type ActionRealisation =
   /** `photo` null : revenir à la photo d'origine (ou par défaut) de cet emplacement */
@@ -1142,6 +1148,17 @@ export function modifierRealisation(route: string, action: ActionRealisation): P
         /* retour à l'origine alors qu'une photo commune existe : on la fixe sur cet emplacement seulement */
         const origine = commune?.media !== undefined || commune?.src !== undefined || commune?.masquee === true ? { src: champ.src } : undefined;
         poserImage(champ.k, { ...reste, ...(photo ?? origine) });
+      } else if (action.lieu.type === "liste") {
+        /* tuile de la réalisation sur la page Réalisations : cet emplacement seulement */
+        const k = imageDansLaListe(route);
+        const champ = k === undefined ? undefined : manifesteEditeur(ROUTE_LISTE_REALISATIONS)?.images.find((i) => i.k === k);
+        if (champ === undefined) return "Cette réalisation n’a pas de tuile sur la page Réalisations.";
+        const locale = brouillon.pages[ROUTE_LISTE_REALISATIONS]?.images?.[champ.k];
+        const reste = locale === undefined ? undefined : sansPhoto(locale);
+        const commune = brouillon.pages[ROUTE_IMAGES]?.images?.[cleImage(champ)];
+        const origine = commune?.media !== undefined || commune?.src !== undefined || commune?.masquee === true ? { src: champ.src } : undefined;
+        const voulu = { ...reste, ...(photo ?? origine) };
+        poserEmplacement(brouillon.pages, ROUTE_LISTE_REALISATIONS, champ.k, Object.keys(voulu).length > 0 ? voulu : undefined);
       } else {
         const domaine = DOMAINE_PAR_CLE.get(action.lieu.domaine);
         if (domaine === undefined) return "Domaine inconnu.";
@@ -1227,7 +1244,7 @@ export function modifierRealisation(route: string, action: ActionRealisation): P
     if (pageVide(page)) delete brouillon.pages[route];
     else brouillon.pages[route] = page;
     /* « photo d'origine » d'un volet ou d'une vignette : si le défaut montre autre chose, on la fixe */
-    if (action.type === "photo" && action.photo === null && action.lieu.type !== "image") {
+    if (action.type === "photo" && action.photo === null && action.lieu.type !== "image" && action.lieu.type !== "liste") {
       const domaine = DOMAINE_PAR_CLE.get(action.lieu.domaine)!;
       const champ = action.lieu.type === "volet" ? "photo" : "vignette";
       const voulue = photosOrigine(brouillon.pages, route, domaine)[champ];

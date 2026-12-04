@@ -5,6 +5,7 @@ import { DOMAINES, type Domaine } from "@/lib/contenu/domaines";
 import { cleImage, imageEffective, ROUTE_IMAGES, srcAffichee } from "@/lib/contenu/images";
 import { imageDuVolet, libelleProduit, photosOrigine, produitDansDomaine, PRODUITS_CODES } from "@/lib/contenu/produits-domaines";
 import { tuileProduit } from "@/lib/contenu/tuiles-domaines";
+import { imageDansLaListe, ROUTE_LISTE_REALISATIONS } from "@/lib/contenu/tuiles-realisations";
 import type { ChampImage, Contenu } from "@/lib/contenu/types";
 import { manifesteEditeur, type LieuPhoto } from "./contenu";
 
@@ -145,6 +146,13 @@ export function ficheRealisation(brouillon: Contenu, publie: Contenu, route: str
     const rang = memeSection.length > 1 ? ` · photo ${memeSection.indexOf(champ) + 1}` : "";
     return { ...photoImage(brouillon, publie, route, champ), titre: section(champ.bloc) + rang, description: champ.alt };
   });
+  /* photo de la tuile de cette réalisation sur la page Réalisations (liste des produits) */
+  const kListe = imageDansLaListe(route);
+  const champListe = kListe === undefined ? undefined : manifesteEditeur(ROUTE_LISTE_REALISATIONS)?.images.find((i) => i.k === kListe);
+  if (champListe !== undefined) {
+    const a = emplacement(brouillon.pages, ROUTE_LISTE_REALISATIONS, champListe);
+    photos.push({ ...a, lieu: { type: "liste" }, suite: [], aPublier: differe(a, emplacement(publie.pages, ROUTE_LISTE_REALISATIONS, champListe)), titre: "Liste des réalisations", description: "Tuile de cette réalisation sur la page Réalisations (liste des produits)" });
+  }
   const domaines = DOMAINES.map((d) => domaineFiche(brouillon, publie, route, d));
   const textes = (champs?.textes ?? [])
     .filter((t) => !textesDeVolets.has(t.k))
