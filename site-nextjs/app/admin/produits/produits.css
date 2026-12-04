@@ -22,32 +22,57 @@
 .prd-boutons .adm-btn { flex: 1 1 calc(50% - 8px); min-width: 0; padding: 6px 10px; white-space: normal; text-align: center; line-height: 1.3; }
 .prd-boutons .adm-btn.primaire { flex-basis: 100%; }
 
-/* Édition d'un produit : onglets, images, textes */
-.prd-onglets { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
-.prd-onglets button { padding: 7px 18px; border: 0; border-radius: 999px; background: none; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; }
-.prd-onglets button.actif { background: var(--pim); color: #fff; }
-.prd-images { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-.prd-images .prd-image { aspect-ratio: 16 / 10; }
-.prd-images .prd-image img { object-fit: contain; background: #fff; }
-.prd-images .adm-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
-.prd-boutons label.adm-btn { position: relative; overflow: hidden; cursor: pointer; }
-.prd-boutons label.adm-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-.prd-barre-textes { margin-top: 0; }
-.prd-texte-groupe { margin-top: 24px; padding: 18px 22px 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 6px 24px rgba(28, 28, 28, .05); }
-.adm .prd-texte-groupe h2 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.prd-image .prd-ouvrir { position: absolute; inset: 0; }
+.prd-texte-groupe { margin-top: 12px; padding: 0 22px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); }
+.prd-texte-groupe summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
 .prd-texte { display: block; margin: 0 0 16px; }
-.prd-texte > span { display: block; margin: 12px 0 4px; font-size: 13px; font-weight: 500; color: #50575e; }
+.prd-texte > span { display: block; margin: 0 0 4px; font-size: 13px; font-weight: 500; color: #50575e; }
 .prd-texte textarea { min-height: 44px; }
-.dom-grille { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; align-items: start; }
-.dom-grille > li { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 6px 24px rgba(28, 28, 28, .05); }
-.dom-grille > li.actif { border-color: var(--pim); box-shadow: 0 8px 28px rgba(151, 2, 50, .12); }
-.dom-entete { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 14px 16px; cursor: pointer; }
-.dom-entete input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--pim); cursor: pointer; }
-.dom-entete strong { display: block; font-size: 16px; font-weight: 600; line-height: 1.3; }
-.dom-entete small { display: block; margin-top: 2px; color: #646970; font-size: 12.5px; }
-.dom-visuel { display: grid; place-items: center; aspect-ratio: 16 / 10; background: var(--paper); color: #8c8f94; }
-.dom-visuel img { width: 100%; height: 100%; object-fit: cover; }
-.dom-legende { margin: 0; padding: 10px 16px 0; color: #646970; font-size: 12.5px; }
-.dom-actions { display: flex; gap: 8px; padding: 12px 14px 14px; }
-.dom-actions .adm-btn { flex: 1; position: relative; overflow: hidden; }
-.dom-actions .adm-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+/* Écran d'une réalisation et vue par domaine */
+.rea-barre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 10px; padding: 10px 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 6px 24px rgba(28, 28, 28, .08); position: sticky; top: 56px; z-index: 20; }
+.rea-barre nav { display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 500; }
+.rea-regle { margin: 10px 0; padding: 10px 14px; background: var(--pim-tint); border-radius: 10px; }
+.rea-message { position: sticky; top: 124px; z-index: 19; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.rea-message button { border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: inherit; }
+.rea-section { margin-top: 30px; scroll-margin-top: 130px; }
+.adm .rea-section > h2 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.rea-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; align-items: start; }
+.rea-grille > .rea-photo { padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 6px 24px rgba(28, 28, 28, .05); }
+.rea-photo { min-width: 0; }
+.rea-photo.occupe { opacity: .6; }
+.adm .rea-photo h4, .adm .rea-texte h4 { margin: 0 0 2px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.rea-aide { margin: 0 0 8px; color: #646970; font-size: 12.5px; line-height: 1.35; overflow-wrap: anywhere; }
+.rea-visuel { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; margin: 0; overflow: hidden; border: 2px dashed transparent; border-radius: 10px; background: var(--paper); color: #8c8f94; cursor: pointer; }
+.rea-visuel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.rea-visuel input, .rea-fichier input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.rea-survol { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); padding: 4px 12px; border-radius: 999px; background: rgba(28, 28, 28, .82); color: #fff; font-size: 12px; font-style: normal; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.rea-visuel:hover, .rea-visuel:focus-within, .rea-visuel.survol { border-color: var(--pim); }
+.rea-visuel:hover .rea-survol, .rea-visuel:focus-within .rea-survol, .rea-visuel.survol .rea-survol { opacity: 1; }
+.rea-etats { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 8px 0; font-size: 12.5px; color: #50575e; }
+.rea-attente { padding: 1px 8px; border-radius: 999px; background: #fcf0d4; color: #6e4b00; }
+.rea-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.rea-actions .adm-btn { padding: 5px 12px; }
+.rea-fichier { position: relative; overflow: hidden; cursor: pointer; }
+.rea-liens { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; }
+.adm .rea-lien { margin: 0; padding: 0; border: 0; background: none; color: var(--pim); font: inherit; font-size: 13px; font-weight: 500; text-decoration: underline; cursor: pointer; }
+.rea-suite { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.rea-suite li { position: relative; width: 74px; height: 52px; }
+.rea-suite img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.rea-suite button { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border: 0; border-radius: 999px; background: #1c1c1c; color: #fff; line-height: 1; cursor: pointer; }
+.rea-puces { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.rea-puces > a, .rea-puces > button { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 500; text-decoration: none; cursor: pointer; }
+.rea-puces > .actif { background: var(--pim); border-color: var(--pim); color: #fff; }
+.rea-puces span { margin-left: 4px; opacity: .65; }
+.rea-domaine { margin-top: 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 6px 24px rgba(28, 28, 28, .05); scroll-margin-top: 130px; }
+.rea-domaine > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.adm .rea-domaine h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.rea-domaine > header > div { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; font-size: 13px; }
+.rea-domaine-corps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; padding: 16px 18px 18px; align-items: start; }
+.rea-texte label { display: block; margin: 0; }
+.rea-texte textarea { margin: 6px 0 8px; }
+.rea-recherche { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.rea-recherche input { width: 280px; }
+.rea-ajouter { margin: 12px 0; }
+.rea-ajouter summary { font-weight: 600; color: var(--pim); cursor: pointer; }
+@media (max-width: 700px) { .rea-barre, .rea-message { position: static; } }

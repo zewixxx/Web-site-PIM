@@ -3,6 +3,7 @@
 import { gardeEcriture, reponseJson } from "@/lib/server/admin";
 import { estPageProduit } from "@/lib/server/admin-ecrans";
 import { manifesteEditeur } from "@/lib/server/contenu";
+import { lireBrouillon } from "@/lib/server/contenu-lecture";
 import { journalAdmin } from "@/lib/server/journal";
 import { imageValide } from "@/lib/contenu/liens";
 import { ErreurImage, enregistrerImage, lireCadrage, lireRatio } from "@/lib/server/images";
@@ -28,7 +29,9 @@ export async function POST(request: Request): Promise<Response> {
   const source = imageValide(String(form.get("source") ?? ""));
   const pageChamps = manifesteEditeur(route);
   const champ = pageChamps !== undefined ? pageChamps.images.find((i) => i.k === cle) : undefined;
-  const photoDomaine = cle === "domaine" && estPageProduit(route);
+  /* photo d'un domaine (volet sans emplacement, vignette) : format donné par l'écran, borné */
+  const photoDomaine = cle === "domaine" && (estPageProduit(route) || (await lireBrouillon()).pages[route]?.creee !== undefined);
+  const cote = (nom: string, defaut: number) => Math.min(2560, Math.max(200, Math.round(Number(form.get(nom)) || defaut)));
   if (champ === undefined && !photoDomaine) return reponseJson({ ok: false, message: "Emplacement d’image inconnu." }, 400);
 
   let octets: Buffer | null = null;
@@ -45,7 +48,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     /* Toujours recadré au format de l'emplacement : la mise en page ne bouge pas.
        Si un cadrage est fourni, c'est la zone choisie dans l'éditeur qui est gardée. */
-    const media = await enregistrerImage(octets, photoDomaine ? 1600 : champ!.width, photoDomaine ? 1200 : champ!.height, true, { nom, cadrage: lireCadrage(form.get("cadrage")), ratio: lireRatio(form.get("ratio")) });
+    const media = await enregistrerImage(octets, photoDomaine ? cote("largeur", 1600) : champ!.width, photoDomaine ? cote("hauteur", 1200) : champ!.height, true, { nom, cadrage: lireCadrage(form.get("cadrage")), ratio: lireRatio(form.get("ratio")) });
     await journalAdmin(request.headers, "image", `image ${media} envoyée pour ${route} (${cle})`);
     return reponseJson({ ok: true, media });
   } catch (e) {

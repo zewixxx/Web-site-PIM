@@ -7,7 +7,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-export type Rubrique = "tableau" | "stats" | "pages" | "produits" | "domaines" | "medias" | "apparence" | "versions";
+export type Rubrique = "tableau" | "stats" | "pages" | "produits" | "medias" | "apparence" | "versions";
 
 interface PageNav {
   route: string;
@@ -21,7 +21,6 @@ const ICONES: Record<Rubrique | "site" | "sortie" | "chercher" | "menu", string>
   stats: "M3 3v18h18 M7 16v-5 M12 16V7 M17 16v-8",
   pages: "M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z M14 3v6h6 M8 13h8 M8 17h6",
   produits: "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z M3.3 7L12 12l8.7-5 M12 22V12",
-  domaines: "M12 2l9 5-9 5-9-5 9-5z M3 12l9 5 9-5 M3 17l9 5 9-5",
   medias: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M21 15l-5-5L5 21",
   apparence: "M4 6h16 M4 12h10 M4 18h16 M18 10l2 2-2 2",
   versions: "M3 12a9 9 0 1 0 3-6.7L3 8 M3 3v5h5 M12 7v5l3 2",
@@ -43,8 +42,7 @@ const SECTIONS: { titre: string; liens: { id: Rubrique; href: string; libelle: s
     titre: "Contenu",
     liens: [
       { id: "pages", href: "/admin/pages", libelle: "Pages", aide: "Toutes les pages du site" },
-      { id: "produits", href: "/admin/produits", libelle: "Réalisations", aide: "Fiches réalisation" },
-      { id: "domaines", href: "/admin/domaines", libelle: "Réalisations par domaine", aide: "Photo et volet de chaque réalisation, domaine par domaine" },
+      { id: "produits", href: "/admin/produits", libelle: "Réalisations", aide: "Photos, domaines, textes et services" },
       { id: "medias", href: "/admin/medias", libelle: "Médias", aide: "Photos et images du site" },
     ],
   },

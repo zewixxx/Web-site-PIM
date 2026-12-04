@@ -61,8 +61,12 @@ export default function Mediatheque({ images, orphelines, csrf, aSynchroniser }:
 
   const nb = (im: ImageSite) => `${im.usages.length} emplacement${im.usages.length > 1 ? "s" : ""}`;
 
+  /* cet écran agit sur tous les emplacements d'une image : on le fait confirmer dès qu'il y en a plusieurs */
+  const accord = async (im: ImageSite) => im.usages.length < 2 || confirmer(`La photo changera sur les ${nb(im)} qui montrent cette image. Pour n’en changer qu’un, passez par la page ou la réalisation concernée.`, { titre: "Remplacer partout ?", confirmer: "Remplacer partout" });
+
   function envoyer(im: ImageSite, fichier: File) {
     void agir(im, async () => {
+      if (!(await accord(im))) return;
       const form = new FormData();
       form.set("fichier", fichier);
       const r = await appelerApi("/admin/api/media", csrf, form);
@@ -73,6 +77,7 @@ export default function Mediatheque({ images, orphelines, csrf, aSynchroniser }:
 
   function choisir(im: ImageSite) {
     void agir(im, async () => {
+      if (!(await accord(im))) return;
       const r = await admin.choisirImage();
       if (r === null) return;
       const m = /^\/media\/([a-f0-9]{24})\.webp$/.exec(r.src);
@@ -134,10 +139,10 @@ export default function Mediatheque({ images, orphelines, csrf, aSynchroniser }:
       {aSynchroniser > 0 && (
         <div className="adm-alerte mim-synchro" role="status">
           <span>
-            <b>{aSynchroniser} image{aSynchroniser > 1 ? "s" : ""}</b> {aSynchroniser > 1 ? "ont été changées" : "a été changée"} sur une seule page alors qu’elle{aSynchroniser > 1 ? "s apparaissent" : " apparaît"} aussi ailleurs.
+            <b>{aSynchroniser} image{aSynchroniser > 1 ? "s" : ""}</b> {aSynchroniser > 1 ? "ont une photo propre" : "a une photo propre"} à un seul emplacement. C’est normal : chaque emplacement est indépendant.
           </span>
-          <button type="button" className="adm-btn primaire" disabled={occupe !== ""} onClick={() => void synchroniser()}>
-            {occupe === "*" ? "Synchronisation…" : "Appliquer partout"}
+          <button type="button" className="adm-btn" disabled={occupe !== ""} onClick={() => void synchroniser()}>
+            {occupe === "*" ? "Application…" : "Les appliquer partout…"}
           </button>
         </div>
       )}

@@ -1,14 +1,18 @@
 /* Produits × domaines d'activité : une seule source de vérité pour savoir, pour un produit et un domaine,
      - s'il y est présent (page domaine, filtre de Réalisations, volet de la fiche) ;
-     - quelle photo montrer : la photo de l'image du volet de ce domaine sur la fiche, résolue par la règle unique
-       (lib/contenu/images.ts : retirée / propre à la fiche / commune / origine), sinon la photo de base du produit.
-       Seul un volet sans image modifiable sur la fiche garde une photo à part (`domaines[route].media|src`) ;
+     - quelle photo montre le VOLET de la fiche (`photo`) : l'image du volet, résolue par la règle unique
+       (lib/contenu/images.ts), ou, pour un volet sans emplacement d'image, `domaines[route].media|src` ;
+     - quelle VIGNETTE montrent la page du domaine et les Réalisations filtrées (`vignette`) : réglage de la tuile sur
+       la page du domaine > `domaines[route].vignette` > par défaut la photo du volet.
+     Chaque photo est indépendante : quand l'administration change l'une, `figerPhotos` fixe celles qui en dépendaient
+     par défaut, pour qu'elles ne bougent pas ;
      - quel texte montrer dans le volet et où mène le lien (fiche ouverte sur le volet du domaine : #usage-<clé>).
    Ce que prévoit le code vient de produits-domaines.json (npm run domaines) ; ce qu'a réglé l'administration vient de
    `domaines` dans le contenu du produit. Module partagé entre le serveur et l'administration. */
 import brut from "./produits-domaines.json";
 import { DOMAINES, ancreVolet, type Domaine } from "./domaines";
 import { imageEffective, ROUTE_IMAGES } from "./images";
+import { tuileProduit } from "./tuiles-domaines";
 import type { Contenu, ContenuPage, DomaineProduit, ImageModifiee } from "./types";
 
 interface ImageCode {
@@ -50,7 +54,12 @@ export interface ProduitDansDomaine {
   present: boolean;
   /** présent dans ce domaine d'après le code (sinon : ajouté depuis l'administration) */
   prevu: boolean;
+  /** photo du volet de la fiche */
   photo: PhotoDomaine | null;
+  /** photo montrée sur la page du domaine et dans les Réalisations filtrées */
+  vignette: PhotoDomaine | null;
+  /** la vignette a été réglée à part (elle ne vient pas par défaut du volet) */
+  vignetteChoisie: boolean;
   /** texte du volet : clé du texte de la fiche (volet codé) ou texte saisi dans l'administration */
   texte: { valeur: string; k?: string; defaut: string };
   /** la fiche a (ou aura, une fois le produit présent) un volet pour ce domaine */
@@ -86,11 +95,6 @@ export function exceptionVolet(pages: Contenu["pages"], route: string, cleDomain
   return entree?.media !== undefined ? { media: entree.media } : entree?.src !== undefined ? { src: entree.src } : null;
 }
 
-/** Image du code d'un volet de fiche, quelle qu'elle soit (null : pas d'image de volet). */
-export function imageCodeDuVolet(route: string, cleDomaine: string): ImageCode | null {
-  return PRODUITS_CODES[route]?.volets[cleDomaine]?.image ?? null;
-}
-
 /** Images d'origine des volets et photos de base des fiches (y compris les volets sans image modifiable, qui suivent aussi
  *  la photo commune de leur image) : ce sont des clés d'images partagées valides. */
 export function imagesDesFiches(): Set<string> {
@@ -100,15 +104,6 @@ export function imagesDesFiches(): Set<string> {
     for (const v of Object.values(code.volets)) if (v.image) cles.add(v.image.src);
   }
   return cles;
-}
-
-/** L'image du volet est propre à ce domaine : ni le bandeau de la page domaine, ni la photo de base du produit, ni l'image
- *  d'un autre volet de la même fiche. Seule une telle image reçoit la photo du domaine comme photo commune. */
-export function imageVoletPropre(route: string, cleDomaine: string): boolean {
-  const code = PRODUITS_CODES[route];
-  const image = code?.volets[cleDomaine]?.image;
-  if (code === undefined || image == null || image.commeBandeau === true || image.src === code.base?.src) return false;
-  return Object.entries(code.volets).every(([d, v]) => d === cleDomaine || v.image?.src !== image.src);
 }
 
 /** Image modifiable de la fiche qui porte la photo d'un domaine (volet avec image `k`), ou null (photo à part, `domaines`). */
@@ -208,7 +203,85 @@ export function produitDansDomaine(pages: Contenu["pages"], route: string, domai
       ? { valeur: page?.textes?.[volet.texte.k] ?? volet.texte.defaut, k: volet.texte.k, defaut: volet.texte.defaut }
       : { valeur: entree?.texte ?? volet?.texte?.defaut ?? defaut, defaut: volet?.texte?.defaut ?? defaut };
   const aUnVolet = volet !== undefined || page?.creee === undefined;
-  return { domaine, present, prevu, photo, texte, volet: aUnVolet, href: aUnVolet ? `${route}#${ancreVolet(domaine.cle)}` : route };
+  const { vignette, choisie } = vignetteDe(pages, route, domaine, photo, libelle);
+  return { domaine, present, prevu, photo, vignette, vignetteChoisie: choisie, texte, volet: aUnVolet, href: aUnVolet ? `${route}#${ancreVolet(domaine.cle)}` : route };
+}
+
+/** Vignette d'un produit pour un domaine : tuile retirée ou changée sur la page du domaine > vignette réglée > photo du
+ *  volet. Sans rien de réglé, une tuile prévue dont la photo d'origine est celle du produit suit son image (comme le site). */
+function vignetteDe(pages: Contenu["pages"], route: string, domaine: Domaine, volet: PhotoDomaine | null, libelle: string): { vignette: PhotoDomaine | null; choisie: boolean } {
+  const tuile = tuileProduit(route, domaine.route);
+  const dims = { width: tuile?.image.width ?? 1600, height: tuile?.image.height ?? 1200 };
+  const alt = tuile?.image.alt ?? `${libelle}, domaine ${domaine.libelle}`;
+  const photo = (p: ImageModifiee): PhotoDomaine => ({ ...(p.media !== undefined ? media(p.media) : { src: p.src! }), alt: p.alt ?? alt, ...dims, origine: "domaine" });
+  const surLaTuile = tuile === undefined ? undefined : pages[domaine.route]?.images?.[tuile.image.k];
+  if (surLaTuile?.masquee === true) return { vignette: null, choisie: true };
+  if (surLaTuile?.media !== undefined || surLaTuile?.src !== undefined) return { vignette: photo(surLaTuile), choisie: true };
+  const reglee = pages[route]?.domaines?.[domaine.route]?.vignette;
+  if (reglee?.media !== undefined || reglee?.src !== undefined) return { vignette: photo(reglee), choisie: true };
+  if (tuile !== undefined && (volet === null || volet.src === tuile.image.src)) {
+    const { modif } = imageEffective(undefined, pages[ROUTE_IMAGES]?.images?.[tuile.image.cle ?? tuile.image.src]);
+    if (modif?.masquee === true) return { vignette: null, choisie: false };
+    return { vignette: modif?.media !== undefined || modif?.src !== undefined ? { ...photo(modif), origine: "base" } : { src: tuile.image.src, srcSet: tuile.image.srcSet, alt: tuile.image.alt, ...dims, origine: "base" }, choisie: false };
+  }
+  return { vignette: volet, choisie: false };
+}
+
+/** Forme enregistrée d'une photo affichée. */
+export function aEnregistrer(photo: PhotoDomaine): { media?: string; src?: string } {
+  const m = /^\/media\/([a-f0-9]{24})\.webp$/.exec(photo.src);
+  return m !== null ? { media: m[1] } : { src: photo.src };
+}
+
+/** Photos d'origine d'une réalisation pour un domaine : ce que montrerait le site sans aucun réglage. */
+export function photosOrigine(pages: Contenu["pages"], route: string, domaine: Domaine): Pick<ProduitDansDomaine, "photo" | "vignette"> {
+  return produitDansDomaine({ [route]: { creee: pages[route]?.creee } }, route, domaine);
+}
+
+/** Retire les photos fixées devenues inutiles (le même résultat sans elles) : un aller-retour ne laisse aucune trace. */
+export function elaguer(pages: Contenu["pages"], route: string): void {
+  for (const domaine of DOMAINES) {
+    for (const champs of [["vignette"], ["media", "src"]] as const) {
+      const page = pages[route];
+      const entree = page?.domaines?.[domaine.route];
+      if (page === undefined || entree === undefined || champs.every((c) => entree[c] === undefined)) continue;
+      const reste: DomaineProduit = { ...entree };
+      for (const c of champs) delete reste[c];
+      const domaines: Record<string, DomaineProduit> = { ...page.domaines };
+      const code = PRODUITS_CODES[route];
+      const prevu = code !== undefined && (code.volets[domaine.cle] !== undefined || code.realisations.includes(domaine.cle) || code.tuiles.includes(domaine.cle));
+      if (prevu && Object.keys(reste).length === 0) delete domaines[domaine.route];
+      else domaines[domaine.route] = reste;
+      const sans: ContenuPage = { ...page, domaines };
+      if (Object.keys(domaines).length === 0) delete sans.domaines;
+      const a = produitDansDomaine(pages, route, domaine);
+      const b = produitDansDomaine({ ...pages, [route]: sans }, route, domaine);
+      if (a.photo?.src !== b.photo?.src || a.vignette?.src !== b.vignette?.src) continue;
+      if (Object.keys(sans).length === 0) delete pages[route];
+      else pages[route] = sans;
+    }
+  }
+}
+
+/** CHAQUE PHOTO EST INDÉPENDANTE. Après le changement d'un emplacement d'une réalisation, les volets (sans emplacement
+ *  d'image) et les vignettes qui en reprenaient la photo par défaut gardent ce qu'ils montraient. `apres` est corrigé
+ *  sur place ; `sauf` désigne l'emplacement que l'on a voulu changer. */
+export function figerPhotos(avant: Contenu["pages"], apres: Contenu["pages"], route: string, sauf?: { type: "volet" | "vignette"; domaine: string }): void {
+  for (const domaine of DOMAINES) {
+    const a = produitDansDomaine(avant, route, domaine);
+    const entreeActuelle = apres[route]?.domaines?.[domaine.route];
+    if (entreeActuelle?.absent === true || (!a.prevu && entreeActuelle === undefined)) continue;
+    const b = produitDansDomaine(apres, route, domaine);
+    const change = (x: PhotoDomaine | null, y: PhotoDomaine | null) => x !== null && x.src !== y?.src;
+    const fige: DomaineProduit = {};
+    if (!(sauf?.type === "vignette" && sauf.domaine === domaine.cle) && change(a.vignette, b.vignette)) fige.vignette = aEnregistrer(a.vignette!);
+    const voletACode = PRODUITS_CODES[route]?.volets[domaine.cle]?.image?.k !== undefined;
+    if (a.volet && !voletACode && !(sauf?.type === "volet" && sauf.domaine === domaine.cle) && change(a.photo, b.photo)) Object.assign(fige, aEnregistrer(a.photo!));
+    if (Object.keys(fige).length === 0) continue;
+    const page: ContenuPage = { ...apres[route] };
+    page.domaines = { ...page.domaines, [domaine.route]: { ...page.domaines?.[domaine.route], ...fige } };
+    apres[route] = page;
+  }
 }
 
 /** Les huit domaines pour un produit. */

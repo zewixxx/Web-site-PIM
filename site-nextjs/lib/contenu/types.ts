@@ -27,8 +27,11 @@ export const SUITE_MAX = 3;
 
 /** Réglages d'un produit pour un domaine d'activité. */
 export interface DomaineProduit {
+  /** photo du volet de la fiche, quand ce volet n'a pas d'emplacement d'image dans le code */
   media?: string;
   src?: string;
+  /** vignette (page du domaine et Réalisations filtrées), indépendante de la photo du volet */
+  vignette?: { media?: string; src?: string };
   absent?: boolean;
   texte?: string;
 }
@@ -88,8 +91,7 @@ export interface ContenuPage {
   /** page retirée du site (404 pour les visiteurs, absente du plan du site), réversible depuis l’administration */
   masquee?: boolean;
   /** domaines d’activité du produit (clé : route de la page domaine), voir lib/server/produits-domaines.ts.
-      `absent` retire un domaine prévu dans le code ; une entrée sans `absent` ajoute le produit au domaine.
-      `media` / `src` : photo du produit pour ce domaine (tuiles, Réalisations filtrées, volet de la fiche).
+      `absent` retire le produit du domaine ; une entrée sans `absent` l'ajoute (voir DomaineProduit pour le reste).
       `texte` : texte du volet de ce domaine quand la fiche n'en a pas dans le code. */
   domaines?: Record<string, DomaineProduit>;
   /** page créée dans l'administration */

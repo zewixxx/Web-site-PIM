@@ -9,9 +9,9 @@ import { nouvelIdBloc } from "@/lib/contenu/blocs";
 import { blocsDuGabarit, blocsFicheProduit } from "@/lib/contenu/gabarits";
 import { DOMAINE_PAR_CLE } from "@/lib/contenu/domaines";
 import { cleImage, imageEffective, ROUTE_IMAGES, type PorteeImage } from "@/lib/contenu/images";
-import { imageCodeDuVolet, imagesDesFiches, imageVoletPropre, produitDansDomaine, routesProduits } from "@/lib/contenu/produits-domaines";
+import { aEnregistrer, elaguer, figerPhotos,imageDuVolet, imagesDesFiches, photosOrigine, produitDansDomaine, routesProduits } from "@/lib/contenu/produits-domaines";
 import { compterLiens, idMedia, imageValide, lienValide, renommerRoute, routeCreeeValide } from "@/lib/contenu/liens";
-import { tuilesDomaines } from "@/lib/contenu/tuiles-domaines";
+import { tuileProduit, tuilesDomaines } from "@/lib/contenu/tuiles-domaines";
 import manifesteBrut from "@/lib/contenu/manifeste.json";
 import type { Reglages } from "@/lib/contenu/reglages";
 import {
@@ -35,7 +35,7 @@ import {
 } from "@/lib/contenu/types";
 import { imagesDeDonnees, mediasDeBlocs, normaliserAjouts, normaliserCreee, retirerImages } from "@/lib/contenu/valide";
 import { config } from "./config";
-import { dossierHistorique, dossierMedias, estObjet, fichier, lireBrouillon, lireContenu, normaliserContenu, type NomContenu } from "./contenu-lecture";
+import { dossierHistorique, dossierMedias, estObjet, fichier, lireBrouillon, lireContenu, normaliserContenu, oublierContenu, type NomContenu } from "./contenu-lecture";
 import { ecrireFichier, serialiser } from "./ecriture";
 import { existeImage } from "./medias";
 
@@ -46,6 +46,7 @@ export const manifeste = manifesteBrut as unknown as Manifeste;
 
 async function ecrireContenu(nom: NomContenu, contenu: Contenu): Promise<void> {
   await ecrireFichier(fichier(nom), JSON.stringify({ ...contenu, modifie: new Date().toISOString() }, null, 1));
+  oublierContenu(nom);
 }
 
 /** Comparaison indépendante de l'ordre des clés et de la date d'écriture. */
@@ -313,6 +314,26 @@ function recopierEmplacements(source: Contenu["pages"], cible: Contenu["pages"],
   return [...touchees];
 }
 
+/** Tuiles d'une réalisation sur les pages des domaines (leur photo se règle aussi depuis la fiche de la réalisation). */
+function tuilesDe(route: string): { domaine: string; k: string }[] {
+  return Object.keys(tuilesDomaines).flatMap((domaine) => {
+    const t = tuileProduit(route, domaine);
+    return t === undefined ? [] : [{ domaine, k: t.image.k }];
+  });
+}
+
+/** Recopie de `source` vers `cible` les photos de ces tuiles ; renvoie les pages des domaines touchées. */
+function recopierTuiles(source: Contenu["pages"], cible: Contenu["pages"], routes: readonly string[]): string[] {
+  const touchees = new Set<string>();
+  for (const { domaine, k } of routes.flatMap(tuilesDe)) {
+    const voulu = source[domaine]?.images?.[k];
+    if (canonique(voulu ?? null) === canonique(cible[domaine]?.images?.[k] ?? null)) continue;
+    poserEmplacement(cible, domaine, k, voulu);
+    touchees.add(domaine);
+  }
+  return [...touchees];
+}
+
 /** Clés dont le remplacement partagé diffère entre deux contenus. */
 function clesPartageesChangees(a: Contenu, b: Contenu): string[] {
   const ia = a.pages[ROUTE_IMAGES]?.images ?? {};
@@ -353,7 +374,10 @@ export function emplacementsMedia(contenu: Contenu, id: string): { route: string
         sortie.push({ route, libelle: "Photo commune", ou: `remplace ${k.split("/").pop()} (${n} emplacement${n > 1 ? "s" : ""})` });
       } else sortie.push({ route, libelle, ou: `image ${k} (cette page seulement)` });
     }
-    for (const [d, v] of Object.entries(p.domaines ?? {})) if (v.media === id) sortie.push({ route, libelle, ou: `photo du domaine ${DOMAINE_PAR_ROUTE_LIBELLE(d)}` });
+    for (const [d, v] of Object.entries(p.domaines ?? {})) {
+      if (v.media === id) sortie.push({ route, libelle, ou: `photo du volet ${DOMAINE_PAR_ROUTE_LIBELLE(d)}` });
+      if (v.vignette?.media === id) sortie.push({ route, libelle, ou: `vignette du domaine ${DOMAINE_PAR_ROUTE_LIBELLE(d)}` });
+    }
     for (const sv of p.services ?? []) if (sv.media === id) sortie.push({ route, libelle, ou: `service « ${sv.titre} »` });
     if (mediasDeBlocs(p.ajouts).includes(id)) sortie.push({ route, libelle, ou: "bloc ajouté" });
     if (p.creee?.image !== undefined && idMedia(p.creee.image) === id) sortie.push({ route, libelle, ou: "image de la carte" });
@@ -399,9 +423,10 @@ export function retirerMediaPartout(id: string): Promise<number> {
       if (p.domaines !== undefined) {
         const domaines = { ...p.domaines };
         for (const [d, v] of Object.entries(domaines)) {
-          if (v.media !== id) continue;
+          if (v.media !== id && v.vignette?.media !== id) continue;
           const reste = { ...v };
-          delete reste.media;
+          if (reste.media === id) delete reste.media;
+          if (reste.vignette?.media === id) delete reste.vignette;
           domaines[d] = reste;
           n++;
         }
@@ -632,6 +657,10 @@ export async function normaliserPage(brut: unknown, page: PageManifeste, existan
       const entree: DomaineProduit = {};
       if (typeof v.media === "string" && ID_MEDIA.test(v.media) && (await mediaExiste(v.media))) entree.media = v.media;
       else if (typeof v.src === "string" && imageValide(v.src) !== "" && !v.src.startsWith("/media/") && (await existeImage(v.src))) entree.src = v.src;
+      if (estObjet(v.vignette)) {
+        if (typeof v.vignette.media === "string" && ID_MEDIA.test(v.vignette.media) && (await mediaExiste(v.vignette.media))) entree.vignette = { media: v.vignette.media };
+        else if (typeof v.vignette.src === "string" && imageValide(v.vignette.src) !== "" && !v.vignette.src.startsWith("/media/") && (await existeImage(v.vignette.src))) entree.vignette = { src: v.vignette.src };
+      }
       if (v.absent === true) entree.absent = true;
       const texte = nettoyerTexte(v.texte, LONGUEUR_TEXTE_MAX)?.trim();
       if (texte) entree.texte = texte;
@@ -741,8 +770,14 @@ export function enregistrerPage(route: string, page: ContenuPage, partagees: Rec
     if (actuelle?.services !== undefined && complete.services === undefined) complete.services = actuelle.services;
     if (actuelle?.masquee === true) complete.masquee = true;
     if (actuelle?.creee !== undefined && complete.creee === undefined) complete.creee = actuelle.creee;
+    const avant = structuredClone(brouillon.pages);
     if (pageVide(complete)) delete brouillon.pages[route];
     else brouillon.pages[route] = complete;
+    /* changer une photo de la fiche ne change aucune autre photo (volets et vignettes qui la reprenaient) */
+    if (routesProduits(avant).includes(route)) {
+      figerPhotos(avant, brouillon.pages, route);
+      elaguer(brouillon.pages, route);
+    }
     propagerFiche(brouillon, route, actuelle, complete);
     appliquerPartagees(brouillon, partagees, { sauf: route });
     await ecrireContenu("brouillon", brouillon);
@@ -943,6 +978,7 @@ export function annulerBrouillon(route?: string): Promise<void> {
       for (const cle of cles) retour[cle] = publie.pages[ROUTE_IMAGES]?.images?.[cle] ?? null;
       appliquerPartagees(brouillon, retour, { retirerLocales: false });
       recopierEmplacements(publie.pages, brouillon.pages, cles);
+      recopierTuiles(publie.pages, brouillon.pages, [route]);
     }
     await ecrireContenu("brouillon", brouillon);
   });
@@ -1004,7 +1040,8 @@ export function publier(demande?: string[]): Promise<{ pages: string[] }> {
       }
       if (change) imagesPartielles = fusion;
     }
-    if (concernees.length === 0 && imagesPartielles === null) return { pages: [] };
+    const vignettes = routes !== undefined && recopierTuiles(brouillon.pages, structuredClone(ancien.pages), routes.filter((r) => !r.startsWith("_"))).length > 0;
+    if (concernees.length === 0 && imagesPartielles === null && !vignettes) return { pages: [] };
 
     await archiver(ancien);
 
@@ -1025,6 +1062,7 @@ export function publier(demande?: string[]): Promise<{ pages: string[] }> {
     /* Une photo commune (ou un retrait partout) publiée emporte le réglage de chaque emplacement qui affiche cette image,
        sur toutes les pages : sinon une ancienne photo propre à une autre page resterait en ligne. */
     const emportees = routes === undefined ? [] : recopierEmplacements(brouillon.pages, publie.pages, clesPartageesChangees(ancien, publie), concernees);
+    if (routes !== undefined) emportees.push(...recopierTuiles(brouillon.pages, publie.pages, routes.filter((r) => !r.startsWith("_"))));
     for (const r of emportees) dates[r] = new Date().toISOString();
     await ecrireContenu("publie", publie);
     await ecrireContenu("brouillon", { ...brouillon, dates });
@@ -1042,88 +1080,168 @@ export function restaurer(nom: string): Promise<boolean> {
   });
 }
 
-/* ---------- Produits × domaines (Administration › Produits par domaine) ---------- */
+/* ---------- Réalisations (Administration › Réalisations) ----------
+   Chaque action ne change QUE l'emplacement désigné : aucune photo « commune », et `figerPhotos` empêche les photos
+   qui en reprenaient une par défaut de bouger. */
 
-export type ChangementDomaine = { action: "presence"; present: boolean } | { action: "photo"; media?: string; src?: string } | { action: "texte"; valeur: string };
+/** Emplacement de photo d'une réalisation : image de la fiche, photo d'un volet sans image dans le code, ou vignette. */
+export type LieuPhoto = { type: "image"; k: string } | { type: "volet"; domaine: string } | { type: "vignette"; domaine: string };
 
-/** Règle la présence, la photo ou le texte d'un produit pour un domaine, dans le brouillon. Renvoie un message si refusé. */
-export function modifierProduitDomaine(produit: string, cleDomaine: string, changement: ChangementDomaine): Promise<string | null> {
+export type ActionRealisation =
+  /** `photo` null : revenir à la photo d'origine (ou par défaut) de cet emplacement */
+  | { type: "photo"; lieu: LieuPhoto; photo: { media?: string; src?: string } | null }
+  | { type: "retirer"; k: string; retirer: boolean }
+  | { type: "cote"; k: string; media?: string; enlever?: number }
+  | { type: "domaine"; domaine: string; present: boolean }
+  | { type: "texte-domaine"; domaine: string; valeur: string }
+  | { type: "textes"; textes: Record<string, unknown> };
+
+/** Applique une action sur une réalisation, dans le brouillon. Renvoie un message si refusée. */
+export function modifierRealisation(route: string, action: ActionRealisation): Promise<string | null> {
   return serialiser(async () => {
     const brouillon = structuredClone(await lireBrouillon());
-    const domaine = DOMAINE_PAR_CLE.get(cleDomaine);
-    if (domaine === undefined) return "Domaine inconnu.";
-    if (!routesProduits(brouillon.pages).includes(produit)) return "Produit inconnu.";
-    const infos = produitDansDomaine(brouillon.pages, produit, domaine);
-    const page: ContenuPage = { ...(brouillon.pages[produit] ?? {}) };
-    const domaines = { ...(page.domaines ?? {}) };
-    const entree: DomaineProduit = { ...(domaines[domaine.route] ?? {}) };
-    let partageeVolet: Record<string, ImageModifiee | null> | null = null;
+    if (!routesProduits(brouillon.pages).includes(route)) return "Réalisation inconnue.";
+    const avant = structuredClone(brouillon.pages);
+    const page: ContenuPage = structuredClone(brouillon.pages[route] ?? {});
+    const champs = manifesteEditeur(route);
+    const champImage = (k: string) => champs?.images.find((i) => i.k === k);
+    let sauf: { type: "volet" | "vignette"; domaine: string } | undefined;
 
-    if (changement.action === "presence") {
-      if (changement.present || !infos.prevu) delete entree.absent;
-      else entree.absent = true;
-    } else if (changement.action === "photo") {
-      let photo: ImageModifiee | null = null;
-      if (changement.media !== undefined) {
-        if (!ID_MEDIA.test(changement.media) || !(await mediaExiste(changement.media))) return "Image introuvable.";
-        photo = { media: changement.media };
-      } else if (changement.src !== undefined) {
-        const src = imageValide(changement.src);
-        if (src === "" || src.startsWith("/media/") || !(await existeImage(src))) return "Image introuvable.";
-        photo = { src };
-      }
-      /* Règle unique (voir produitDansDomaine) : la photo d'un produit pour un domaine est la photo commune de l'image du
-         volet (elle change aussi ailleurs où cette image apparaît). Exception (photo propre à la fiche, ou photo à part du
-         domaine) quand l'image du volet n'est pas propre à ce domaine (aucune, bandeau de la page domaine, photo de base
-         ou photo d'un autre volet de la fiche : la remplacer partout changerait d'autres domaines).
-         Revenir en arrière retire d'abord l'exception s'il y en a une, sinon la photo commune. */
-      const image = imageCodeDuVolet(produit, domaine.cle);
-      const commune = image !== null && imageVoletPropre(produit, domaine.cle);
-      const exception = entree.media !== undefined || entree.src !== undefined || (image?.k !== undefined && page.images?.[image.k] !== undefined && page.images[image.k].masquee !== true && (page.images[image.k].media !== undefined || page.images[image.k].src !== undefined));
-      const images = { ...(page.images ?? {}) };
-      const poserException = (p: ImageModifiee | null) => {
-        delete entree.media;
-        delete entree.src;
-        if (image?.k !== undefined) {
-          /* seule la photo change : le texte alternatif et les images ajoutées à côté restent */
-          const reste = images[image.k] !== undefined ? sansPhoto(images[image.k]) : undefined;
-          if (p !== null) images[image.k] = { ...reste, ...p };
-          else if (reste !== undefined) images[image.k] = reste;
-          else delete images[image.k];
-        } else if (p !== null) Object.assign(entree, p);
-      };
-      if (!commune || (photo === null && exception)) poserException(photo);
-      else {
-        poserException(null);
-        partageeVolet = { [image.src]: photo };
-      }
+    const poserImage = (k: string, img: ImageModifiee | undefined) => {
+      const images = { ...page.images };
+      if (img === undefined || Object.keys(img).length === 0) delete images[k];
+      else images[k] = img;
       if (Object.keys(images).length > 0) page.images = images;
       else delete page.images;
+    };
+    const poserDomaine = (routeDomaine: string, entree: DomaineProduit | undefined) => {
+      const domaines = { ...page.domaines };
+      if (entree === undefined) delete domaines[routeDomaine];
+      else domaines[routeDomaine] = entree;
+      if (Object.keys(domaines).length > 0) page.domaines = domaines;
+      else delete page.domaines;
+    };
+    const verifier = async (photo: { media?: string; src?: string }): Promise<{ media?: string; src?: string } | null> => {
+      if (photo.media !== undefined) return ID_MEDIA.test(photo.media) && (await mediaExiste(photo.media)) ? { media: photo.media } : null;
+      const src = imageValide(photo.src ?? "");
+      return src !== "" && !src.startsWith("/media/") && (await existeImage(src)) ? { src } : null;
+    };
+
+    if (action.type === "photo") {
+      let photo: { media?: string; src?: string } | null = null;
+      if (action.photo !== null) {
+        photo = await verifier(action.photo);
+        if (photo === null) return "Image introuvable.";
+      }
+      if (action.lieu.type === "image") {
+        const champ = champImage(action.lieu.k);
+        if (champ === undefined) return "Emplacement d’image inconnu.";
+        const locale = page.images?.[champ.k];
+        const reste = locale === undefined ? undefined : sansPhoto(locale);
+        const commune = brouillon.pages[ROUTE_IMAGES]?.images?.[cleImage(champ)];
+        /* retour à l'origine alors qu'une photo commune existe : on la fixe sur cet emplacement seulement */
+        const origine = commune?.media !== undefined || commune?.src !== undefined || commune?.masquee === true ? { src: champ.src } : undefined;
+        poserImage(champ.k, { ...reste, ...(photo ?? origine) });
+      } else {
+        const domaine = DOMAINE_PAR_CLE.get(action.lieu.domaine);
+        if (domaine === undefined) return "Domaine inconnu.";
+        sauf = { type: action.lieu.type, domaine: domaine.cle };
+        const entree: DomaineProduit = { ...page.domaines?.[domaine.route] };
+        if (action.lieu.type === "volet") {
+          if (imageDuVolet(route, domaine.cle) !== null) return "Ce volet a sa propre image dans la fiche.";
+          delete entree.media;
+          delete entree.src;
+          Object.assign(entree, photo);
+        } else {
+          delete entree.vignette;
+          if (photo !== null) entree.vignette = photo;
+          /* une photo posée directement sur la tuile (éditeur) cède la place */
+          const tuile = tuileProduit(route, domaine.route);
+          const surLaTuile = tuile === undefined ? undefined : brouillon.pages[domaine.route]?.images?.[tuile.image.k];
+          if (tuile !== undefined && surLaTuile !== undefined) {
+            const reste = sansPhoto(surLaTuile);
+            poserEmplacement(brouillon.pages, domaine.route, tuile.image.k, reste);
+          }
+        }
+        const prevu = produitDansDomaine(avant, route, domaine).prevu;
+        poserDomaine(domaine.route, prevu && Object.keys(entree).length === 0 ? undefined : entree);
+      }
+    } else if (action.type === "retirer") {
+      const champ = champImage(action.k);
+      if (champ === undefined) return "Emplacement d’image inconnu.";
+      const locale = page.images?.[champ.k];
+      const suite = locale?.suite !== undefined ? { suite: locale.suite } : {};
+      if (action.retirer) poserImage(champ.k, { masquee: true, ...suite });
+      else {
+        const commune = brouillon.pages[ROUTE_IMAGES]?.images?.[cleImage(champ)];
+        poserImage(champ.k, { ...suite, ...(commune?.masquee === true ? { src: champ.src } : {}) });
+      }
+    } else if (action.type === "cote") {
+      const champ = champImage(action.k);
+      if (champ === undefined) return "Emplacement d’image inconnu.";
+      const img: ImageModifiee = { ...page.images?.[champ.k] };
+      const suite = [...(img.suite ?? [])];
+      if (action.media !== undefined) {
+        if (suite.length >= SUITE_MAX) return `Pas plus de ${SUITE_MAX} images à côté.`;
+        const photo = await verifier({ media: action.media });
+        if (photo === null) return "Image introuvable.";
+        suite.push(photo);
+      } else if (action.enlever !== undefined) suite.splice(action.enlever, 1);
+      if (suite.length > 0) img.suite = suite;
+      else delete img.suite;
+      poserImage(champ.k, img);
+    } else if (action.type === "textes") {
+      let textes = page;
+      for (const champ of champs?.textes ?? []) {
+        if (!Object.hasOwn(action.textes, champ.k)) continue;
+        const valeur = nettoyerTexte(action.textes[champ.k], LONGUEUR_TEXTE_MAX);
+        if (valeur !== null) textes = poserTexte(textes, champ.k, valeur, champ.defaut);
+      }
+      if (textes.textes === undefined) delete page.textes;
+      else page.textes = textes.textes;
     } else {
-      const valeur = nettoyerTexte(changement.valeur, LONGUEUR_TEXTE_MAX)?.trim() ?? "";
-      if (infos.texte.k !== undefined) {
-        /* volet écrit dans le code de la fiche : c'est son texte qui change (aussi modifiable dans l'éditeur) */
-        const textes = { ...(page.textes ?? {}) };
-        if (valeur === "" || valeur === infos.texte.defaut) delete textes[infos.texte.k];
-        else textes[infos.texte.k] = valeur;
-        if (Object.keys(textes).length > 0) page.textes = textes;
-        else delete page.textes;
-      } else if (valeur === "" || valeur === infos.texte.defaut) delete entree.texte;
-      else entree.texte = valeur;
+      const domaine = DOMAINE_PAR_CLE.get(action.domaine);
+      if (domaine === undefined) return "Domaine inconnu.";
+      const infos = produitDansDomaine(avant, route, domaine);
+      const entree: DomaineProduit = { ...page.domaines?.[domaine.route] };
+      if (action.type === "domaine") {
+        delete entree.absent;
+        const regle = Object.keys(entree).length > 0;
+        if (action.present) poserDomaine(domaine.route, infos.prevu && !regle ? undefined : entree);
+        /* retiré : ses réglages sont gardés pour le jour où on le remet */
+        else poserDomaine(domaine.route, !infos.prevu && !regle ? undefined : { ...entree, absent: true });
+      } else {
+        const valeur = nettoyerTexte(action.valeur, LONGUEUR_TEXTE_MAX)?.trim() ?? "";
+        if (infos.texte.k !== undefined) {
+          const suivante = poserTexte(page, infos.texte.k, valeur === "" ? undefined : valeur, infos.texte.defaut);
+          if (suivante.textes === undefined) delete page.textes;
+          else page.textes = suivante.textes;
+        } else {
+          if (valeur === "" || valeur === infos.texte.defaut) delete entree.texte;
+          else entree.texte = valeur;
+          poserDomaine(domaine.route, infos.prevu && Object.keys(entree).length === 0 ? undefined : entree);
+        }
+      }
     }
 
-    for (const cle of Object.keys(entree) as (keyof DomaineProduit)[]) if (entree[cle] === undefined) delete entree[cle];
-    /* Produit prévu par le code : l'entrée ne sert qu'à le retirer ou à régler sa photo / son texte.
-       Produit ajouté depuis l'administration : c'est l'entrée qui le rend présent (la retirer le sort du domaine). */
-    const presentApres = changement.action === "presence" ? changement.present : infos.present;
-    const garder = !infos.prevu ? presentApres : Object.keys(entree).length > 0;
-    if (garder) domaines[domaine.route] = entree;
-    else delete domaines[domaine.route];
-    if (Object.keys(domaines).length > 0) page.domaines = domaines;
-    else delete page.domaines;
-    if (pageVide(page)) delete brouillon.pages[produit];
-    else brouillon.pages[produit] = page;
-    if (partageeVolet !== null) appliquerPartagees(brouillon, partageeVolet);
+    if (pageVide(page)) delete brouillon.pages[route];
+    else brouillon.pages[route] = page;
+    /* « photo d'origine » d'un volet ou d'une vignette : si le défaut montre autre chose, on la fixe */
+    if (action.type === "photo" && action.photo === null && action.lieu.type !== "image") {
+      const domaine = DOMAINE_PAR_CLE.get(action.lieu.domaine)!;
+      const champ = action.lieu.type === "volet" ? "photo" : "vignette";
+      const voulue = photosOrigine(brouillon.pages, route, domaine)[champ];
+      if (voulue !== null && produitDansDomaine(brouillon.pages, route, domaine)[champ]?.src !== voulue.src) {
+        const photo = aEnregistrer(voulue);
+        const actuelle = brouillon.pages[route] ?? {};
+        const entree: DomaineProduit = { ...actuelle.domaines?.[domaine.route], ...(champ === "photo" ? photo : { vignette: photo }) };
+        brouillon.pages[route] = { ...actuelle, domaines: { ...actuelle.domaines, [domaine.route]: entree } };
+      }
+    }
+    if (action.type === "photo" || action.type === "retirer") {
+      figerPhotos(avant, brouillon.pages, route, sauf);
+      elaguer(brouillon.pages, route);
+    }
     await ecrireContenu("brouillon", brouillon);
     return null;
   });

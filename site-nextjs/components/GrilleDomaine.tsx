@@ -1,6 +1,6 @@
 /* Grille « produits adaptés » d'une page domaine. Tous les produits présents dans ce domaine (voir
    lib/contenu/produits-domaines.ts) : d'abord les tuiles prévues dans le code (titre et texte modifiables dans l'éditeur),
-   puis les autres produits du domaine. Chaque tuile montre la photo du produit pour ce domaine et ouvre la fiche
+   puis les autres produits du domaine. Chaque tuile montre la vignette du produit pour ce domaine et ouvre la fiche
    sur le volet de ce domaine. */
 import Link from "next/link";
 import { champs } from "@/lib/contenu/champs";
@@ -32,7 +32,7 @@ export default async function GrilleDomaine({ route }: { route: string }) {
       })}
       {autres.map(({ route: r, infos }) => (
         <Link className="tile" href={infos.href} key={r}>
-          {infos.photo !== null && <img src={infos.photo.src} srcSet={infos.photo.srcSet} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt={infos.photo.alt} width={infos.photo.width} height={infos.photo.height} loading="lazy" style={{ aspectRatio: "4 / 3", objectFit: "cover" }} />}
+          {infos.vignette !== null && <img src={infos.vignette.src} srcSet={infos.vignette.srcSet} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt={infos.vignette.alt} width={infos.vignette.width} height={infos.vignette.height} loading="lazy" style={{ aspectRatio: "4 / 3", objectFit: "cover" }} />}
           <span className="body">
             <h3>{libelleProduit(pages, r)}</h3>
             <p>{infos.texte.valeur}</p>
@@ -45,9 +45,9 @@ export default async function GrilleDomaine({ route }: { route: string }) {
 }
 
 function TuilePrevue({ tuile, infos, T, Img }: { tuile: TuileDomaine; infos: ProduitDansDomaine; T: ReturnType<typeof champs>["T"]; Img: ReturnType<typeof champs>["Img"] }) {
-  /* photo d'origine de la tuile seulement si le produit n'a aucune photo pour ce domaine */
-  const photo = infos.photo;
-  const propre = photo !== null && photo.src !== tuile.image.src;
+  /* photo d'origine de la tuile seulement si aucune autre vignette n'est réglée ni reprise du volet */
+  const photo = infos.vignette;
+  const propre = photo !== null && (infos.vignetteChoisie || photo.src !== tuile.image.src);
   return (
     <Link className="tile" href={infos.href}>
       <Img

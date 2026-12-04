@@ -314,6 +314,7 @@
    ========================================================================== */
 .adm-pastille { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 999px; background: var(--pim-tint); color: var(--pim); font-size: 11.5px; font-weight: 500; vertical-align: 1px; }
 .prd-badge.brouillon { background: var(--pim); }
+.prd-onglets { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
 .prd-onglets a { display: inline-block; padding: 7px 18px; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 500; }
 .prd-onglets a.actif { background: var(--pim); color: #fff; }
 .mim-onglets { margin-bottom: 14px; }
@@ -622,41 +623,6 @@
 @media (prefers-reduced-motion: reduce) { .wpe-statut.occupe .pastille { animation: none; } }
 
 /* ---------- Produits par domaine ---------- */
-.gdm-intro { max-width: 860px; }
-.gdm-domaines { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
-.gdm-domaines button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
-.gdm-domaines button span { min-width: 22px; padding: 0 6px; border-radius: 999px; background: var(--paper); font-size: 12px; line-height: 20px; text-align: center; color: #50575e; }
-.gdm-domaines button:hover { border-color: var(--pim); color: var(--pim); }
-.gdm-domaines button.actif { background: var(--pim); border-color: var(--pim); color: #fff; }
-.gdm-domaines button.actif span { background: rgba(255, 255, 255, .22); color: #fff; }
-.gdm-entete { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.gdm-entete h2 { margin: 0; font-size: 22px; }
-.gdm-entete .adm-note { margin: 4px 0 0; }
-.gdm-liens { display: flex; flex-wrap: wrap; gap: 8px; }
-.gdm-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
-.gdm-carte { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-card, 18px); background: #fff; box-shadow: 0 6px 24px rgba(28, 28, 28, .05); transition: opacity .15s; }
-.gdm-carte.occupe { opacity: .6; }
-.gdm-photo { position: relative; aspect-ratio: 16 / 10; background: var(--paper); }
-.gdm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.gdm-vide { display: grid; place-items: center; height: 100%; color: #8c8f94; font-size: 13px; }
-.gdm-badge { position: absolute; left: 10px; bottom: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .92); font-size: 12px; font-weight: 600; color: #50575e; }
-.gdm-badge.domaine { background: #0a6b3d; color: #fff; }
-.gdm-badge.volet { background: #fff; color: var(--pim); }
-.gdm-corps { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 12px; }
-.gdm-corps h3 { margin: 0; font-size: 16px; }
-.gdm-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.gdm-actions .adm-btn { min-height: 32px; padding: 4px 12px; font-size: 13px; }
-.gdm-actions label input { display: none; }
-.gdm-corps textarea { min-height: 72px; font-size: 14px; }
-.gdm-pied { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
-.gdm-retirer { padding: 0; border: 0; background: none; color: #b32d2e; font: inherit; cursor: pointer; }
-.gdm-retirer:hover { text-decoration: underline; }
-.gdm-absents { margin-top: 32px; }
-.gdm-absents h2 { margin: 0 0 4px; font-size: 18px; }
-.gdm-absents ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
-.gdm-absents li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 14px; background: #fff; }
-.gdm-absents img { width: 56px; height: 42px; object-fit: cover; border-radius: 8px; filter: grayscale(.6); opacity: .8; }
-.gdm-absents span { flex: 1; font-weight: 500; }
 .wpe-note-domaine { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #edf7f0; font-size: 13px; color: #24543a; }
 
 .cad-rapides { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-bottom: 8px; }

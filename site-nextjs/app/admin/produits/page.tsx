@@ -1,68 +1,67 @@
-/* /admin/produits : catalogue des produits (fiches codées et produits ajoutés : image, modifier, ajouter, supprimer, retirer du site) ;
-   ?page=<route> : images, textes et services d’une fiche codée. */
+/* /admin/produits « Réalisations » : un seul endroit pour tout.
+   - sans paramètre : le catalogue (modifier, ajouter, dupliquer, supprimer, retirer du site) ;
+   - ?domaine=<clé> : les réalisations d'un domaine d'activité (photos, texte, ajout, retrait) ;
+   - ?page=<route> : une réalisation (photos, domaines, textes, services, publication). */
 import "./produits.css";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Console from "@/components/admin/Console";
-import EditionProduit from "@/components/admin/EditionProduit";
+import { FournisseurAdmin } from "@/components/admin/ContexteAdmin";
+import FicheRealisation from "@/components/admin/FicheRealisation";
+import FiltreDomaine from "@/components/admin/FiltreDomaine";
 import ListeProduits, { type CarteProduit } from "@/components/admin/ListeProduits";
+import VueDomaine from "@/components/admin/VueDomaine";
 import { ecranProtege, estPageProduit, ORDRE_GROUPES } from "@/lib/server/admin-ecrans";
 import { catalogue, groupesDe } from "@/lib/server/catalogue";
 import { libelleDe, manifeste } from "@/lib/server/contenu";
 import { lireBrouillon } from "@/lib/server/contenu-lecture";
+import { domaineFiche, ficheRealisation } from "@/lib/server/realisation";
+import { DOMAINES } from "@/lib/contenu/domaines";
 import { cleImage, imageEffective, ROUTE_IMAGES, srcAffichee } from "@/lib/contenu/images";
-import { tuileProduit } from "@/lib/contenu/tuiles-domaines";
+import { libelleProduit, routesProduits } from "@/lib/contenu/produits-domaines";
 import { imagesDeDonnees } from "@/lib/contenu/valide";
 
-const DOMAINES: [string, string][] = [
-  ["/pages/industrie/domaines/domaine-aeronautique", "Aéronautique"],
-  ["/pages/industrie/domaines/domaine-automatisation", "Automatisation"],
-  ["/pages/industrie/domaines/domaine-automobile", "Automobile"],
-  ["/pages/industrie/domaines/domaine-electronique", "Électronique"],
-  ["/pages/industrie/domaines/domaine-machines-outils", "Machines-outils"],
-  ["/pages/industrie/domaines/domaine-medical", "Médical"],
-  ["/pages/industrie/domaines/domaine-nautique", "Nautique"],
-  ["/pages/industrie/domaines/domaine-transports", "Transports"],
-];
-
-export default async function PageProduits({ searchParams }: { searchParams: Promise<{ page?: string; onglet?: string }> }) {
+export default async function PageProduits({ searchParams }: { searchParams: Promise<{ page?: string; domaine?: string }> }) {
   const { session, modifiees, publie } = await ecranProtege();
-  const { page: route = "", onglet } = await searchParams;
+  const { page: route = "", domaine: cle } = await searchParams;
   const brouillon = await lireBrouillon();
+  const pages = catalogue(brouillon);
+  const commun = { csrf: session.csrf, pages, groupes: groupesDe(pages) };
 
   if (route !== "") {
-    if (brouillon.pages[route]?.creee !== undefined) redirect("/admin/editer?page=" + encodeURIComponent(route));
-    if (!estPageProduit(route)) notFound();
-    const page = manifeste[route];
+    if (!estPageProduit(route) && brouillon.pages[route]?.creee?.modele !== "produit") notFound();
+    const fiche = ficheRealisation(brouillon, publie, route, modifiees);
     return (
       <Console csrf={session.csrf} actif="produits" enAttente={modifiees.length}>
         <p>
           <Link href="/admin/produits">← Toutes les réalisations</Link>
         </p>
-        <h1 className="adm-titre-page">{page.libelle}</h1>
-        <p>
-          <Link className="adm-btn primaire" href={"/admin/editer?page=" + encodeURIComponent(route)}>
-            Modifier la page dans l’éditeur visuel
-          </Link>
-        </p>
-        <EditionProduit
-          key={route}
-          route={route}
-          csrf={session.csrf}
-          champs={{ textes: page.textes, images: page.images, blocs: page.blocs }}
-          initial={brouillon.pages[route] ?? {}}
-          partagees={Object.fromEntries(page.images.flatMap((im) => {
-            const remplacement = brouillon.pages[ROUTE_IMAGES]?.images?.[im.src];
-            return remplacement !== undefined ? [[im.src, remplacement]] : [];
-          }))}
-          services={brouillon.pages[route]?.services ?? []}
-          domaines={DOMAINES.filter(([r]) => manifeste[r] !== undefined).map(([r, libelle]) => {
-            const tuile = tuileProduit(route, r);
-            return { route: r, libelle, present: tuile !== undefined, image: tuile?.image.src ?? null };
-          })}
-          nonPublie={modifiees.includes(route)}
-          onglet={onglet === "textes" || onglet === "services" || onglet === "domaines" ? onglet : "images"}
-        />
+        <h1 className="adm-titre-page">{fiche.libelle}</h1>
+        <FournisseurAdmin {...commun}>
+          <FicheRealisation key={route} initial={fiche} services={brouillon.pages[route]?.services ?? []} />
+        </FournisseurAdmin>
+      </Console>
+    );
+  }
+
+  const routes = routesProduits(brouillon.pages);
+  const filtre = (
+    <FiltreDomaine
+      valeur={DOMAINES.some((d) => d.cle === cle) ? (cle as string) : ""}
+      options={DOMAINES.map((d) => ({ cle: d.cle, libelle: d.libelle, nombre: routes.filter((r) => domaineFiche(brouillon, publie, r, d).present).length }))}
+    />
+  );
+
+  const domaine = DOMAINES.find((d) => d.cle === cle);
+  if (domaine !== undefined) {
+    const lignes = routes.map((r) => ({ route: r, libelle: libelleProduit(brouillon.pages, r), domaine: domaineFiche(brouillon, publie, r, domaine) })).sort((a, b) => a.libelle.localeCompare(b.libelle, "fr"));
+    return (
+      <Console csrf={session.csrf} actif="produits" enAttente={modifiees.length}>
+        <h1 className="adm-titre-page">Réalisations</h1>
+        {filtre}
+        <FournisseurAdmin {...commun}>
+          <VueDomaine key={domaine.cle} cle={domaine.cle} libelle={domaine.libelle} route={domaine.route} lignes={lignes} />
+        </FournisseurAdmin>
       </Console>
     );
   }
@@ -104,10 +103,9 @@ export default async function PageProduits({ searchParams }: { searchParams: Pro
   return (
     <Console csrf={session.csrf} actif="produits" enAttente={modifiees.length}>
       <h1 className="adm-titre-page">Réalisations</h1>
-      <p className="adm-note">
-        {cartes.length} réalisations. « Ajouter une réalisation » crée une nouvelle fiche (photo, description, caractéristiques) que vous composez ensuite dans l’éditeur ; « Modifier » ouvre la réalisation dans l’éditeur visuel.
-      </p>
-      <ListeProduits produits={cartes} csrf={session.csrf} groupes={groupes} groupesExistants={[...new Set(groupesDe(catalogue(brouillon)).map(groupeProduit))]} />
+      <p className="adm-note">Cliquez sur une réalisation : ses photos, ses domaines, ses textes et ses services se règlent sur une seule page.</p>
+      {filtre}
+      <ListeProduits produits={cartes} csrf={session.csrf} groupes={groupes} groupesExistants={[...new Set(groupesDe(pages).map(groupeProduit))]} />
     </Console>
   );
 }

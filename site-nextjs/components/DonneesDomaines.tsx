@@ -1,5 +1,5 @@
 /* Données « produits × domaines » pour la page Réalisations : quand un visiteur choisit un domaine, chaque produit
-   montre sa photo pour ce domaine et mène à sa fiche avec le volet de ce domaine ouvert (voir lib/client/filtres.ts). */
+   montre sa vignette pour ce domaine et mène à sa fiche avec le volet de ce domaine ouvert (voir lib/client/filtres.ts). */
 import { contenuCourant } from "@/lib/contenu/courant";
 import { domainesDuProduit, routesProduits } from "@/lib/contenu/produits-domaines";
 
@@ -16,7 +16,7 @@ export default async function DonneesDomaines() {
     const presents = domainesDuProduit(pages, route).filter((d) => d.present);
     donnees[route] = {
       domaines: presents.map((d) => d.domaine.cle),
-      photos: Object.fromEntries(presents.flatMap((d) => (d.photo !== null ? [[d.domaine.cle, { src: d.photo.src, srcSet: d.photo.srcSet, alt: d.photo.alt }]] : []))),
+      photos: Object.fromEntries(presents.flatMap((d) => (d.vignette !== null ? [[d.domaine.cle, { src: d.vignette.src, srcSet: d.vignette.srcSet, alt: d.vignette.alt }]] : []))),
       liens: Object.fromEntries(presents.map((d) => [d.domaine.cle, d.href])),
     };
   }

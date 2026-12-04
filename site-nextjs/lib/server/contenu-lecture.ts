@@ -20,6 +20,11 @@ const memoire = new Map<string, { mtime: number; contenu: Contenu }>();
 
 export { estObjet };
 
+/** À appeler après une écriture : la date du fichier ne suffit pas quand deux écritures se suivent de très près. */
+export function oublierContenu(nom: NomContenu): void {
+  memoire.delete(fichier(nom));
+}
+
 /** Remet en forme un contenu lu sur le disque : tout ce qui n'a pas la bonne forme est ignoré. */
 export function normaliserContenu(brut: unknown): Contenu {
   if (!estObjet(brut) || !estObjet(brut.pages)) return structuredClone(CONTENU_VIDE);
@@ -107,6 +112,11 @@ export function normaliserContenu(brut: unknown): Contenu {
         const entree: DomaineProduit = {};
         if (typeof v.media === "string" && ID_MEDIA.test(v.media)) entree.media = v.media;
         else if (typeof v.src === "string" && imageValide(v.src) !== "" && !v.src.startsWith("/media/")) entree.src = v.src;
+        if (estObjet(v.vignette)) {
+          const src = imageValide(v.vignette.src);
+          if (typeof v.vignette.media === "string" && ID_MEDIA.test(v.vignette.media)) entree.vignette = { media: v.vignette.media };
+          else if (src !== "" && !src.startsWith("/media/")) entree.vignette = { src };
+        }
         if (v.absent === true) entree.absent = true;
         if (typeof v.texte === "string" && v.texte.trim() !== "") entree.texte = v.texte;
         domaines[d] = entree;
@@ -184,7 +194,7 @@ export function identifiantsMedias(c: Contenu): string[] {
     ...(p.creee?.image !== undefined ? (idMedia(p.creee.image) ?? []) : []),
     ...[p.reglages?.entete?.logo, p.reglages?.pied?.logo].flatMap((src) => (src !== undefined ? (idMedia(src) ?? []) : [])),
     ...(p.services ?? []).flatMap((s) => (s.media !== undefined ? [s.media] : [])),
-    ...Object.values(p.domaines ?? {}).flatMap((d) => (d.media !== undefined ? [d.media] : [])),
+    ...Object.values(p.domaines ?? {}).flatMap((d) => [d.media, d.vignette?.media].filter((m): m is string => m !== undefined)),
   ]);
 }
 

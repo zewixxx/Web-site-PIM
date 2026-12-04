@@ -1,5 +1,5 @@
 "use client";
-/* Catalogue des produits (fiches codées et produits ajoutés) : une carte par produit (image, services, accès à l'éditeur) ;
+/* Catalogue des réalisations (fiches codées et réalisations ajoutées) : une carte par réalisation, un bouton « Modifier » ;
    « Ajouter une réalisation » en crée un nouveau ; le bouton « Sélectionner » du haut active les cases à cocher pour retirer des produits du site (réversible). */
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -150,6 +150,7 @@ export default function ListeProduits({ produits, csrf, groupes, groupesExistant
                     <li key={p.route} className={"prd-carte" + (p.masque ? " masque" : "") + (coche ? " choisi" : "")}>
                       <div className="prd-image">
                         {p.image !== null ? <img src={p.image} alt="" loading="lazy" /> : <span>Sans image</span>}
+                        {!mode && <Link className="prd-ouvrir" href={"/admin/produits?page=" + encodeURIComponent(p.route)} aria-label={"Modifier " + p.libelle} tabIndex={-1} />}
                         {p.masque && <em className="prd-badge">Retiré du site</em>}
                         {!p.masque && p.nonPublie && <em className="prd-badge brouillon">Brouillon</em>}
                         {mode && (
@@ -163,29 +164,17 @@ export default function ListeProduits({ produits, csrf, groupes, groupesExistant
                         <h3>{p.libelle}</h3>
                         <small>{p.cree ? "Réalisation ajoutée" : `${p.services} service${p.services > 1 ? "s" : ""}`}</small>
                         <div className="prd-boutons">
-                          {p.cree ? (
+                          <Link className="adm-btn primaire" href={"/admin/produits?page=" + encodeURIComponent(p.route)}>
+                            Modifier
+                          </Link>
+                          {p.cree && (
                             <>
-                              <Link className="adm-btn primaire" href={"/admin/editer?page=" + encodeURIComponent(p.route)}>
-                                Modifier
-                              </Link>
                               <button type="button" className="adm-btn" disabled={occupe} onClick={() => void dupliquer(p)}>
                                 Dupliquer
                               </button>
                               <button type="button" className="adm-btn danger" disabled={occupe} onClick={() => void supprimer(p)}>
                                 Supprimer
                               </button>
-                            </>
-                          ) : (
-                            <>
-                              <Link className="adm-btn primaire" href={"/admin/editer?page=" + encodeURIComponent(p.route)}>
-                                Modifier la page
-                              </Link>
-                              <Link className="adm-btn" href={"/admin/produits?page=" + encodeURIComponent(p.route)}>
-                                Fiche
-                              </Link>
-                              <Link className="adm-btn" href={"/admin/produits?onglet=services&page=" + encodeURIComponent(p.route)}>
-                                Services
-                              </Link>
                             </>
                           )}
                         </div>

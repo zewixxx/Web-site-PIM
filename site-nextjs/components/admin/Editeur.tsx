@@ -192,7 +192,8 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
   const enregistreRef = useRef(enregistre);
   /* changement de page en cours (une seule fois) */
   const depart = useRef(false);
-  const [portee, setPortee] = useState<"partout" | "page">("partout");
+  /* image pour laquelle on a demandé « aussi ailleurs » : sans cela, toute modification ne touche que l'image choisie */
+  const [aussiAilleurs, setAussiAilleurs] = useState("");
   const [choixPage, setChoixPage] = useState(false);
   const [menuAdmin, setMenuAdmin] = useState(false);
   /* emplacements dont l'image affichée au chargement n'est pas celle du code (pour savoir quoi rétablir dans l'aperçu) */
@@ -485,13 +486,12 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
       return { ...c, textesMasques: masques.size > 0 ? [...masques] : undefined };
     });
 
-  /** Modifie un emplacement d'image, selon la règle unique (lib/contenu/images.ts). Remplacer et retirer s'appliquent
-   *  `partout` (toutes les pages qui montrent la même image) ou seulement sur cette page ; `null` revient en arrière.
-   *  L'image du volet d'un domaine sur une fiche est un emplacement comme un autre : sa photo est celle du produit pour ce domaine. */
+  /** Modifie un emplacement d'image, selon la règle unique (lib/contenu/images.ts). Chaque emplacement est indépendant
+   *  (`page`) ; `partout` n'est employé que si on l'a demandé pour toutes les pages qui montrent la même image. */
   const majImage = (
     champ: ChampImage,
     partie: { media?: string | null; src?: string | null; alt?: string; masquee?: boolean | null; reinitialiser?: "page" | "partout" },
-    ou: "partout" | "page" = "partout",
+    ou: "partout" | "page" = "page",
   ) =>
     modifier((c) => {
       const cle = cleImage(champ);
@@ -513,14 +513,19 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
       }
       if (partie.masquee === null) {
         delete locale.masquee;
-        if (communes[cle]?.masquee === true) delete communes[cle];
+        if (communes[cle]?.masquee === true) {
+          if (ou === "partout") delete communes[cle];
+          /* retirée partout : on la remet ici seulement */
+          else Object.assign(locale, { src: champ.src });
+        }
       }
       if (partie.reinitialiser !== undefined) {
         delete locale.media;
         delete locale.src;
         delete locale.masquee;
         delete locale.alt;
-        if (partie.reinitialiser === "partout" || communes[cle]?.masquee === true) delete communes[cle];
+        if (partie.reinitialiser === "partout") delete communes[cle];
+        else if (communes[cle] !== undefined) locale.src = champ.src;
       }
       if (partie.media !== undefined || partie.src !== undefined) {
         delete locale.masquee;
@@ -534,7 +539,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
       }
       if (partie.alt !== undefined) {
         /* le texte alternatif suit la photo : commun si la photo est commune, sinon propre à la page */
-        if (imageEffective(locale, communes[cle]).portee === "partout" && locale.alt === undefined) {
+        if (ou === "partout" && imageEffective(locale, communes[cle]).portee === "partout" && locale.alt === undefined) {
           const commune: ImageModifiee = { ...communes[cle] };
           if (partie.alt === champ.alt) delete commune.alt;
           else commune.alt = partie.alt;
@@ -595,8 +600,8 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
     setMessage({ type: "ok", texte: "Les autres pages montrent maintenant la même photo (brouillon, à publier)." });
   }
 
-  /** Une image affichée sur d'autres pages est remplacée partout, sauf si l'administrateur a choisi « cette page seulement ». */
-  const porteeDe = (champ: ChampImage): "partout" | "page" => ((usages[cleImage(champ)]?.length ?? 0) > 0 ? portee : "partout");
+  /** Seule l'image choisie change, sauf demande explicite pour les autres pages qui montrent la même photo. */
+  const porteeDe = (champ: ChampImage): "partout" | "page" => ((usages[cleImage(champ)]?.length ?? 0) > 0 && aussiAilleurs === champ.k ? "partout" : "page");
 
   function fermerCadrage() {
     if (occupe) return;
@@ -1376,17 +1381,22 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
                 {etat === "retiree" ? `Cette photo n’apparaît plus sur cette page${autres.length > 0 ? " (les autres pages gardent la leur)" : ""}.` : `Cette photo est retirée de toutes les pages qui l’affichent (${autres.length + 1}).`} Publiez pour que ce soit aussi le cas pour les visiteurs.
               </p>
               <button type="button" className="adm-btn primaire" onClick={() => majImage(champ, { masquee: null })}>
-                {etat === "retiree-partout" && autres.length > 0 ? "Remettre la photo partout" : "Remettre la photo"}
+                Remettre la photo ici
               </button>
+              {etat === "retiree-partout" && autres.length > 0 && (
+                <button type="button" className="adm-btn" onClick={() => majImage(champ, { masquee: null }, "partout")}>
+                  La remettre partout
+                </button>
+              )}
             </>
           ) : (
             <>
               <img className="wpe-miniature" src={miniature} alt="" />
               {voletDomaine !== null && (
                 <p className="wpe-note-domaine">
-                  Photo du volet « {voletDomaine.libelle} » : c’est aussi la photo de cette réalisation sur la page {voletDomaine.libelle} et dans les Réalisations filtrées.{" "}
-                  <Link href={"/admin/domaines?domaine=" + voletDomaine.cle} onClick={quitter}>
-                    Toutes les réalisations de ce domaine
+                  Photo du volet « {voletDomaine.libelle} » de cette fiche. La vignette de la page {voletDomaine.libelle} est une autre photo :{" "}
+                  <Link href={"/admin/produits?page=" + encodeURIComponent(route) + "#domaine-" + voletDomaine.cle} onClick={quitter}>
+                    la régler
                   </Link>
                 </p>
               )}
@@ -1405,12 +1415,12 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
                 <fieldset className="wpe-choix-portee">
                   <legend>Quand je remplace ou retire cette photo :</legend>
                   <label>
-                    <input type="radio" name="portee" checked={choix === "partout"} onChange={() => setPortee("partout")} />
-                    Toutes les pages qui l’affichent ({autres.length + 1})
+                    <input type="radio" name="portee" checked={choix === "page"} onChange={() => setAussiAilleurs("")} />
+                    Seulement cette image
                   </label>
                   <label>
-                    <input type="radio" name="portee" checked={choix === "page"} onChange={() => setPortee("page")} />
-                    Cette page seulement
+                    <input type="radio" name="portee" checked={choix === "partout"} onChange={() => setAussiAilleurs(champ.k)} />
+                    {autres.length > 1 ? `Aussi sur les ${autres.length} autres pages qui la montrent` : "Aussi sur l’autre page qui la montre"}
                   </label>
                 </fieldset>
               )}
@@ -1436,9 +1446,9 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
                 </button>
               </div>
               <label className="adm-etiquette" htmlFor="wpe-alt">
-                Texte alternatif{etat === "partout" && autres.length > 0 ? " (commun à toutes ces pages)" : ""}
+                Texte alternatif{etat === "partout" && choix === "partout" && autres.length > 0 ? " (commun à toutes ces pages)" : ""}
               </label>
-              <input id="wpe-alt" type="text" maxLength={LONGUEUR_ALT_MAX} value={modif?.alt ?? champ.alt} onChange={(e) => majImage(champ, { alt: e.target.value })} />
+              <input id="wpe-alt" type="text" maxLength={LONGUEUR_ALT_MAX} value={modif?.alt ?? champ.alt} onChange={(e) => majImage(champ, { alt: e.target.value }, choix)} />
               <div className="wpe-rangee">
                 {etat === "page" && (
                   <button type="button" className="adm-btn" onClick={() => majImage(champ, { reinitialiser: "page" })}>
@@ -1456,8 +1466,8 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
                   </button>
                 )}
                 {etat === "partout" && (
-                  <button type="button" className="adm-btn" onClick={() => majImage(champ, { reinitialiser: "partout" })}>
-                    Revenir à la photo d’origine{autres.length > 0 ? " partout" : ""}
+                  <button type="button" className="adm-btn" onClick={() => majImage(champ, { reinitialiser: autres.length > 0 ? choix : "partout" })}>
+                    Revenir à la photo d’origine{autres.length > 0 ? (choix === "partout" ? " partout" : " ici") : ""}
                   </button>
                 )}
               </div>
