@@ -2,7 +2,7 @@
 /* Avant d'appliquer une image : toute la photo est visible, et un cadre en pointillés (le format de l'emplacement tel
    qu'il est affiché sur la page) se déplace et change de taille.
    Le cadre peut être plus petit que la photo (on en garde une partie) ou plus grand (toute la photo est gardée, les
-   bords vides deviennent transparents) : « Photo entière » et « Remplir le cadre » donnent les deux réglages extrêmes. */
+   bords vides deviennent blancs) : « Photo entière » et « Remplir le cadre » donnent les deux réglages extrêmes. */
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export interface Cadrage {
@@ -36,7 +36,7 @@ function zoneRemplir(nw: number, nh: number, ratio: number): Zone {
   return { x: (nw - w) / 2, y: (nh - h) / 2, w, h };
 }
 
-/** Cadre au format de l'emplacement qui contient toute la photo (bords vides transparents). */
+/** Cadre au format de l'emplacement qui contient toute la photo (bords vides blancs). */
 function zoneEntiere(nw: number, nh: number, ratio: number): Zone {
   let w = nw;
   let h = w / ratio;
@@ -249,7 +249,7 @@ export default function CadrageImage({ src, ratio, legende, occupe = false, erre
 
           <div className="cad-manettes" role="group" aria-label="Déplacer et redimensionner le cadre">
             <div className="cad-rapides">
-              <button type="button" className="adm-btn" disabled={bloque} onClick={() => dim !== null && setZone(zoneEntiere(dim.nw, dim.nh, format))} title="Toute la photo est visible ; les bords vides seront transparents">
+              <button type="button" className="adm-btn" disabled={bloque} onClick={() => dim !== null && setZone(zoneEntiere(dim.nw, dim.nh, format))} title="Toute la photo est visible ; les bords vides seront blancs">
                 Photo entière
               </button>
               <button type="button" className="adm-btn" disabled={bloque} onClick={() => dim !== null && setZone(zoneRemplir(dim.nw, dim.nh, format))} title="La photo remplit tout l’emplacement">
@@ -266,7 +266,7 @@ export default function CadrageImage({ src, ratio, legende, occupe = false, erre
               {bouton("−", "Réduire", () => changerTaille(0.92), bloque || auMin)}
               {bouton("+", "Agrandir", () => changerTaille(1.08), bloque || auMax)}
             </div>
-            {deborde && <p className="adm-note cad-info">Le cadre dépasse de la photo : les bords vides seront transparents.</p>}
+            {deborde && <p className="adm-note cad-info">Le cadre dépasse de la photo : les bords vides seront blancs.</p>}
           </div>
           {erreur !== null && erreur !== "" && (
             <p className="adm-alerte" role="alert">

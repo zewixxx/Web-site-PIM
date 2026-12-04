@@ -475,7 +475,7 @@ export default function Page() {
                   </div>
                 </article>
                 <article>
-                  <Img k="i20" src="/img/clavier-a-coupelles-realisation-pim-industrie.webp" srcSet="/img/clavier-a-coupelles-realisation-pim-industrie-800.webp 800w, /img/clavier-a-coupelles-realisation-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Report de composants" loading="lazy" width="1600" height="900" />
+                  <Img k="i20" src="/img/clavier-a-coupelles-arret-d-urgence.webp" srcSet="/img/clavier-a-coupelles-arret-d-urgence-800.webp 800w, /img/clavier-a-coupelles-arret-d-urgence.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Report de composants" loading="lazy" width="1600" height="900" />
                   <div className="body">
                     <h3><T k="t175">Report de composants</T></h3>
                     <table className="kv">

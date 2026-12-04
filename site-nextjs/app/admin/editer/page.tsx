@@ -8,6 +8,7 @@ import { cleImage, ROUTE_IMAGES } from "@/lib/contenu/images";
 import { reglagesEffectifs } from "@/lib/contenu/reglages";
 import { ROUTE_REGLAGES, type ImageModifiee } from "@/lib/contenu/types";
 import { administrationActive, exigerSession } from "@/lib/server/admin";
+import { estPageProduit } from "@/lib/server/admin-ecrans";
 import { catalogue, groupesDe } from "@/lib/server/catalogue";
 import { pageManifeste, pagesModifiees, usagesAvecEtat } from "@/lib/server/contenu";
 import { lireBrouillon, lireContenu } from "@/lib/server/contenu-lecture";
@@ -51,6 +52,7 @@ export default async function PageEditer({ searchParams }: { searchParams: Promi
       csrf={session.csrf}
       nonPublie={modifiees.includes(route) || (modifiees.includes(ROUTE_IMAGES) && Object.keys(partagees).length > 0)}
       jamaisPubliee={page.fichier === "" && publie.pages[route] === undefined}
+      realisation={estPageProduit(route) || brouillon.pages[route]?.creee?.modele === "produit"}
       elementInitial={element}
       catalogue={pages}
       groupes={groupesDe(pages)}

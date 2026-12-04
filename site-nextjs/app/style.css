@@ -108,7 +108,7 @@ section[id], article[id], div[id] { scroll-margin-top: 100px; }
 .head-center .lead { margin-top: 18px; }
 
 /* ---------- Photos ---------- */
-.photo { width: 100%; height: 400px; object-fit: cover; border-radius: var(--r-photo); background: var(--paper); }
+.photo { width: 100%; height: 400px; object-fit: cover; border-radius: var(--r-photo); background: #fff; }
 img[data-pim-retiree="1"], pim-t[data-pim-retiree="1"] { display: none !important; }
 h1:empty, h2:empty, h3:empty, h4:empty, p:empty, li:empty { display: none; }
 .photo.tall { height: 460px; }
@@ -206,7 +206,7 @@ section.plain:has(.split.start .photo) .photo.tall {
   margin-top: 0 !important;
   object-fit: contain !important;
   object-position: center;
-  background: var(--paper);
+  background: #fff;
   justify-self: center;
 }
 section.plain:has(.split.start .photo) > .wrap.split.start > div:not(:has(.photo)) {
@@ -322,7 +322,7 @@ figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .plain .tile { background: var(--paper); }
 .tile:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(109,1,36,.12); }
 /* Le composant Img pose le ratio du fichier en style. Un seul cadre 4:3 aligne toutes les cartes. */
-.tile img { width: 100%; height: auto !important; aspect-ratio: 4 / 3 !important; object-fit: cover !important; object-position: center; background: #eceae9; }
+.tile img { width: 100%; height: auto !important; aspect-ratio: 4 / 3 !important; object-fit: cover !important; object-position: center; background: #fff; }
 .tile .body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .tile h3 { font-size: 19px; }
 .tile p { margin: 0; font-size: 14.5px; color: var(--muted); }
@@ -882,7 +882,7 @@ details[id] { scroll-margin-top: 100px; }
 .pb-liste.c2 li { break-inside: avoid; }
 .pb-imgtxt .copy + .copy { margin-top: 14px; }
 .pb-imgtxt.solo { grid-template-columns: 1fr; }
-.pb-photo { width: 100%; object-fit: cover; border-radius: var(--r-photo); background: var(--paper); }
+.pb-photo { width: 100%; object-fit: cover; border-radius: var(--r-photo); background: #fff; }
 .pb-photo.pb-f-paysage { aspect-ratio: 4 / 3; }
 .pb-photo.pb-f-carre { aspect-ratio: 1 / 1; }
 .pb-photo.pb-f-portrait { aspect-ratio: 3 / 4; }

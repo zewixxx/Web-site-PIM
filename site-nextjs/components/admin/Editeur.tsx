@@ -61,6 +61,8 @@ interface Props {
   nonPublie: boolean;
   /** page créée dans l'administration, pas encore publiée */
   jamaisPubliee: boolean;
+  /** page d'une réalisation : sa fiche (Administration › Réalisations) est proposée en tête */
+  realisation?: boolean;
   elementInitial?: string;
   catalogue: InfoPage[];
   groupes: string[];
@@ -178,7 +180,7 @@ const LIBELLE_ETAT: Record<PorteeImage, string> = {
   origine: "photo d’origine",
 };
 
-function EditeurInterne({ route, page, initial: initialPage, partagees: partageesInitiales, usages, csrf, nonPublie: nonPublieInitial, jamaisPubliee: jamaisInitial, elementInitial, catalogue, reglages }: Props) {
+function EditeurInterne({ route, page, initial: initialPage, partagees: partageesInitiales, usages, csrf, nonPublie: nonPublieInitial, jamaisPubliee: jamaisInitial, realisation = false, elementInitial, catalogue, reglages }: Props) {
   const admin = useAdmin();
   const routeur = useRouter();
   const [initial] = useState<EtatPage>(() => (Object.keys(partageesInitiales).length > 0 ? { ...initialPage, _partagees: partageesInitiales } : initialPage));
@@ -1705,6 +1707,14 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
 
       <div className="wpe-corps">
         <aside className="wpe-lateral" aria-label="Réglages">
+          {realisation && (
+            <p className="wpe-realisation">
+              Cette page est une réalisation : photos, domaines, textes et services se règlent plus simplement dans sa fiche.{" "}
+              <Link className="adm-btn primaire" href={"/admin/produits?page=" + encodeURIComponent(route)} onClick={quitter}>
+                Modifier la réalisation
+              </Link>
+            </p>
+          )}
           <div className="wpe-onglets" role="tablist">
             {(
               [

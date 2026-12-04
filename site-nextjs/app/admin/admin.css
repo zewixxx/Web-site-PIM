@@ -140,6 +140,8 @@
 .wpe { display: flex; flex-direction: column; height: 100vh; background: #fff; }
 .wpe-corps { flex: 1; display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: 0; }
 .wpe-lateral { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid #dcdcde; background: #fff; }
+.wpe-realisation { margin: 0; padding: 10px 12px; border-bottom: 1px solid #dcdcde; background: #f6f7f7; font-size: 13px; line-height: 1.45; }
+.wpe-realisation .adm-btn { margin-top: 6px; }
 .wpe-onglets { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid #dcdcde; }
 .wpe-onglets button { padding: 12px 4px; border: 0; border-bottom: 3px solid transparent; background: none; color: #50575e; font: inherit; font-size: 13px; cursor: pointer; }
 .wpe-onglets button:hover { color: var(--pim); }

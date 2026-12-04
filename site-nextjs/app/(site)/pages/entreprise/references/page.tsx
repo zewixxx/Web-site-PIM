@@ -205,7 +205,7 @@ export default function Page() {
                   <h3><T k="t18">Clavier plat</T></h3>
                   <p><T k="t19">Membrane plate et étiquette interchangeable, pour un pupitre lisible et facile à mettre à jour.</T></p>
                   <span className="more"><T k="t20">Voir la fiche</T></span>
-                </span></Lien><Lien k="l3" className="tile" href="/pages/industrie/claviers/clavier-coupelles" data-cat="claviers industrie" data-domaine="automatisation machines"><Img k="i2" src="/img/clavier-a-coupelles-realisation-pim-industrie.webp" srcSet="/img/clavier-a-coupelles-realisation-pim-industrie-800.webp 800w, /img/clavier-a-coupelles-realisation-pim-industrie.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier à coupelles, fabriqué par PIM Industrie" loading="lazy" width="1600" height="900" /><span className="body">
+                </span></Lien><Lien k="l3" className="tile" href="/pages/industrie/claviers/clavier-coupelles" data-cat="claviers industrie" data-domaine="automatisation machines"><Img k="i2" src="/img/clavier-a-coupelles-arret-d-urgence.webp" srcSet="/img/clavier-a-coupelles-arret-d-urgence-800.webp 800w, /img/clavier-a-coupelles-arret-d-urgence.webp 1600w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" alt="Clavier à coupelles, fabriqué par PIM Industrie" loading="lazy" width="1600" height="900" /><span className="body">
                   <h3><T k="t21">Clavier à coupelles</T></h3>
                   <p><T k="t22">Un clic net et plusieurs duretés, pour les commandes de machine.</T></p>
                   <span className="more"><T k="t23">Voir la fiche</T></span>

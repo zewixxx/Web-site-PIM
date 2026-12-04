@@ -99,12 +99,12 @@ export async function enregistrerImage(
   const hauteur = !recadrer ? undefined : options.ratio !== undefined ? Math.round(largeur / options.ratio) : hauteurCible > 0 && largeurCible > 0 ? Math.round((largeur * hauteurCible) / largeurCible) : undefined;
   const ratio = hauteur !== undefined && largeur > 0 ? largeur / hauteur : undefined;
   const zone = options.cadrage !== undefined && (orientee.width ?? 0) > 0 && (orientee.height ?? 0) > 0 ? zoneCadrage(options.cadrage, orientee.width ?? 0, orientee.height ?? 0, ratio) : undefined;
-  /* cadre qui dépasse de la photo : on l'entoure d'abord de marges transparentes */
+  /* cadre qui dépasse de la photo : on l'entoure d'abord de marges blanches (fond du site, pas de démarcation) */
   const iw = orientee.width ?? 0;
   const ih = orientee.height ?? 0;
   const marges = zone === undefined ? null : { left: Math.max(0, -zone.left), top: Math.max(0, -zone.top), right: Math.max(0, zone.left + zone.width - iw), bottom: Math.max(0, zone.top + zone.height - ih) };
   const avecMarges = marges !== null && (marges.left > 0 || marges.top > 0 || marges.right > 0 || marges.bottom > 0);
-  const source = avecMarges ? await sharp(octets, { limitInputPixels: 40_000_000 }).rotate().extend({ ...marges, background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer() : null;
+  const source = avecMarges ? await sharp(octets, { limitInputPixels: 40_000_000 }).rotate().extend({ ...marges, background: { r: 255, g: 255, b: 255, alpha: 1 } }).png().toBuffer() : null;
   const produire = (l: number) => {
     let pipeline = source !== null ? sharp(source, { limitInputPixels: 80_000_000 }) : sharp(octets, { limitInputPixels: 40_000_000 }).rotate();
     if (zone !== undefined && marges !== null) pipeline = pipeline.extract({ left: zone.left + marges.left, top: zone.top + marges.top, width: zone.width, height: zone.height });

@@ -85,7 +85,9 @@
     }
    }
   },
-  "realisations": [],
+  "realisations": [
+   "automatisation"
+  ],
   "tuiles": [
    "automatisation"
   ]
@@ -128,7 +130,10 @@
     }
    }
   },
-  "realisations": [],
+  "realisations": [
+   "medical",
+   "electronique"
+  ],
   "tuiles": [
    "electronique",
    "medical"
@@ -138,8 +143,8 @@
   "libelle": "Clavier à coupelles (dômes métal) sur mesure",
   "base": {
    "k": "i1",
-   "src": "/img/clavier-a-coupelles-realisation-pim-industrie.webp",
-   "alt": "Clavier à coupelles, réalisation PIM Industrie",
+   "src": "/img/clavier-a-coupelles-arret-d-urgence.webp",
+   "alt": "Clavier à coupelles métalliques avec arrêt d’urgence, réalisation PIM Industrie",
    "width": 1600,
    "height": 900
   },
@@ -205,7 +210,10 @@
     }
    }
   },
-  "realisations": [],
+  "realisations": [
+   "machines",
+   "nautique"
+  ],
   "tuiles": [
    "machines",
    "nautique"
@@ -236,7 +244,9 @@
     }
    }
   },
-  "realisations": [],
+  "realisations": [
+   "aeronautique"
+  ],
   "tuiles": [
    "aeronautique"
   ]
@@ -305,7 +315,12 @@
     }
    }
   },
-  "realisations": [],
+  "realisations": [
+   "medical",
+   "machines",
+   "nautique",
+   "transports"
+  ],
   "tuiles": [
    "machines",
    "medical",
@@ -490,7 +505,16 @@
     }
    }
   },
-  "realisations": [],
+  "realisations": [
+   "medical",
+   "aeronautique",
+   "automobile",
+   "automatisation",
+   "machines",
+   "nautique",
+   "electronique",
+   "transports"
+  ],
   "tuiles": [
    "aeronautique",
    "automobile",
@@ -705,7 +729,7 @@
   ]
  },
  "/pages/industrie/facade-metal": {
-  "libelle": "Plaque constructeur et façade métal",
+  "libelle": "Étiquettes métalliques, plaques et façades métal",
   "base": {
    "k": "i1",
    "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp",
@@ -822,10 +846,10 @@
    "automobile": {
     "image": {
      "k": "i4",
-     "src": "/img/faces-avant-plastique-usage-automobile.webp",
-     "alt": "Faces avant plastique, usage Automobile",
-     "width": 1152,
-     "height": 864
+     "src": "/img/face-avant-plastique-engin-de-chantier.webp",
+     "alt": "Face avant plastique découpée pour la commande d’un engin de chantier, réalisation PIM Industrie",
+     "width": 1600,
+     "height": 1200
     },
     "texte": {
      "k": "t46",
@@ -928,17 +952,22 @@
     }
    }
   },
-  "realisations": [],
+  "realisations": [
+   "medical",
+   "automatisation",
+   "machines",
+   "nautique"
+  ],
   "tuiles": []
  },
  "/pages/industrie/plaque-constructeur": {
   "libelle": "Plaque constructeur sur mesure en métal",
   "base": {
    "k": "i1",
-   "src": "/img/facades-et-plaques-metal-fabrication-pim-industrie-piece.webp",
-   "alt": "Plaque constructeur en métal gravée et découpée, réalisation PIM Industrie",
-   "width": 1213,
-   "height": 925
+   "src": "/img/gravure-sur-metal-atelier-pim.webp",
+   "alt": "Gravure d’une plaque en métal",
+   "width": 1600,
+   "height": 900
   },
   "section": true,
   "volets": {
@@ -987,7 +1016,12 @@
     }
    }
   },
-  "realisations": [],
+  "realisations": [
+   "machines",
+   "transports",
+   "automobile",
+   "aeronautique"
+  ],
   "tuiles": []
  }
 }
