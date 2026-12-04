@@ -1,5 +1,5 @@
 "use client";
-/* Bouton « Ajouter une page » / « Ajouter un produit » et sa fenêtre : titre, modèle de départ, famille, adresse, image.
+/* Bouton « Ajouter une page » / « Ajouter une réalisation » et sa fenêtre : titre, modèle de départ, famille, adresse, image.
    La page est créée en brouillon puis ouverte dans l'éditeur. */
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
@@ -26,11 +26,11 @@ const FAMILLES = [
 ] as const;
 
 /** Rubriques déjà présentes sur le site : elles ne sont pas proposées comme nouvelle famille de produits. */
-const GROUPES_SITE = new Set(["Accueil", "L’entreprise", "Industrie", "Industrie · Claviers", "Industrie · Domaines", "Luxe & PLV", "Savoir-faire", "Ressources", "Contact", "Pages légales", "Tout le site", "Produits", "Pages créées", "Produits ajoutés"]);
+const GROUPES_SITE = new Set(["Accueil", "L’entreprise", "Industrie", "Industrie · Claviers", "Industrie · Domaines", "Luxe & PLV", "Savoir-faire", "Ressources", "Contact", "Pages légales", "Tout le site", "Produits", "Pages créées", "Réalisations ajoutées"]);
 
 export default function BoutonCreation({ csrf, groupes, modele = "page", libelle, primaire = true, grand = false }: Props) {
   const [ouvert, setOuvert] = useState(false);
-  const texte = libelle ?? (modele === "produit" ? "Ajouter un produit" : "Ajouter une page");
+  const texte = libelle ?? (modele === "produit" ? "Ajouter une réalisation" : "Ajouter une page");
   return (
     <>
       <button type="button" className={"adm-btn" + (primaire ? " primaire" : "") + (grand ? " grand" : "")} onClick={() => setOuvert(true)}>
@@ -87,7 +87,7 @@ function FenetreProduit({ csrf, groupes, onFermer }: { csrf: string; groupes: st
 
   async function creer() {
     if (nom.trim() === "") {
-      setMessage("Indiquez le nom du produit.");
+      setMessage("Indiquez le nom de la réalisation.");
       return;
     }
     if (famille.trim() === "") {
@@ -130,7 +130,7 @@ function FenetreProduit({ csrf, groupes, onFermer }: { csrf: string; groupes: st
       >
         <header className="mdl-haut">
           <div>
-            <h2 id={id}>Nouveau produit</h2>
+            <h2 id={id}>Nouvelle réalisation</h2>
             <p className="adm-note">Chaque champ est recopié à sa place sur la fiche : titre, famille, domaines, description et caractéristiques.</p>
           </div>
           <button type="button" className="svc-fermer" onClick={onFermer} aria-label="Fermer" disabled={occupe}>
@@ -138,7 +138,7 @@ function FenetreProduit({ csrf, groupes, onFermer }: { csrf: string; groupes: st
           </button>
         </header>
         <div className="mdl-corps mdl-formulaire">
-          <label className="adm-etiquette" htmlFor={id + "-nom"}>Nom du produit</label>
+          <label className="adm-etiquette" htmlFor={id + "-nom"}>Nom de la réalisation</label>
           <input id={id + "-nom"} type="text" autoFocus required value={nom} maxLength={120} placeholder="Ex. : Clavier à touches rétroéclairées" onChange={(e) => setNom(e.target.value)} />
 
           <span className="adm-etiquette" id={id + "-fam"}>Famille</span>
@@ -160,7 +160,7 @@ function FenetreProduit({ csrf, groupes, onFermer }: { csrf: string; groupes: st
             <input type="text" value={famille} maxLength={60} placeholder="Nom de la nouvelle famille" aria-label="Nom de la nouvelle famille" onChange={(e) => setFamille(e.target.value)} />
           ) : (
             <button type="button" className="prd-creer-lien" onClick={() => { setAutre(true); setFamille(""); }}>
-              Ce produit n’est ni Industrie ni Luxe
+              Cette réalisation n’est ni Industrie ni Luxe
             </button>
           )}
 
@@ -174,7 +174,7 @@ function FenetreProduit({ csrf, groupes, onFermer }: { csrf: string; groupes: st
           <SelecteurImage valeur={image} alt={false} onChange={setImage} />
 
           <span className="adm-etiquette">Domaines d’activité</span>
-          <p className="adm-note">Le produit apparaît sur la page de chaque domaine coché, avec sa photo et son nom.</p>
+          <p className="adm-note">La réalisation apparaît sur la page de chaque domaine coché, avec sa photo et son nom.</p>
           <ul className="prd-creer-domaines">
             {DOMAINES.map(([routeDomaine, libelle]) => (
               <li key={routeDomaine}>
@@ -216,7 +216,7 @@ function FenetreProduit({ csrf, groupes, onFermer }: { csrf: string; groupes: st
             Annuler
           </button>
           <button type="submit" className="adm-btn primaire" disabled={occupe || nom.trim() === "" || famille.trim() === ""}>
-            {occupe ? "Création…" : "Créer le produit"}
+            {occupe ? "Création…" : "Créer la réalisation"}
           </button>
         </footer>
       </form>
@@ -314,7 +314,7 @@ function FenetreCreation({ csrf, groupes, modeleInitial, onFermer }: { csrf: str
         }}
       >
         <header className="mdl-haut">
-          <h2 id={id + "-titre"}>{modele === "produit" ? "Nouveau produit" : "Nouvelle page"}</h2>
+          <h2 id={id + "-titre"}>{modele === "produit" ? "Nouvelle réalisation" : "Nouvelle page"}</h2>
           <span className="adm-espace" />
           <button type="button" className="svc-fermer" onClick={onFermer} aria-label="Fermer" disabled={occupe}>
             ×
@@ -327,20 +327,20 @@ function FenetreCreation({ csrf, groupes, modeleInitial, onFermer }: { csrf: str
               <small>Une page d’information, de rubrique ou d’accueil</small>
             </button>
             <button type="button" className={modele === "produit" ? "actif" : undefined} aria-pressed={modele === "produit"} onClick={() => choisirModele("produit")}>
-              <strong>Produit</strong>
+              <strong>Réalisation</strong>
               <small>Une fiche classée dans Industrie ou Luxe & PLV</small>
             </button>
           </div>
 
           <label className="adm-etiquette" htmlFor={id + "-t"}>
-            {modele === "produit" ? "Nom du produit" : "Titre de la page"}
+            {modele === "produit" ? "Nom de la réalisation" : "Titre de la page"}
           </label>
           <input id={id + "-t"} type="text" autoFocus required value={titre} maxLength={120} onChange={(e) => setTitre(e.target.value)} placeholder={modele === "produit" ? "Ex. : Clavier à touches rétroéclairées" : "Ex. : Nos certifications"} />
 
           {modele === "produit" ? (
             <>
               <span className="adm-etiquette" id={id + "-fam"}>
-                Famille du produit
+                Famille de la réalisation
               </span>
               <div className="mdl-choix" role="radiogroup" aria-labelledby={id + "-fam"}>
                 {FAMILLES.map((f) => (
@@ -379,7 +379,7 @@ function FenetreCreation({ csrf, groupes, modeleInitial, onFermer }: { csrf: str
               </label>
               <select id={id + "-c"} value={GROUPES_SITE.has(groupe) || groupe === "" ? groupe : "__autre"} onChange={(e) => (e.target.value === "__autre" ? (setAutre(true), setGroupe("")) : (setAutre(false), setGroupe(e.target.value)))}>
                 <option value="">Sans rubrique</option>
-                {[...GROUPES_SITE].filter((g) => g !== "Tout le site" && g !== "Produits ajoutés").map((g) => (
+                {[...GROUPES_SITE].filter((g) => g !== "Tout le site" && g !== "Réalisations ajoutées").map((g) => (
                   <option key={g} value={g}>
                     {g}
                   </option>

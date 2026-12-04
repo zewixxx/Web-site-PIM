@@ -118,7 +118,7 @@ export default function GestionServices({ route, csrf, services: depart }: { rou
   }
 
   async function publier() {
-    if (!(await confirmer("Les services seront visibles sur le site.", { titre: "Publier cette page produit ?", confirmer: "Publier" }))) return;
+    if (!(await confirmer("Les services seront visibles sur le site.", { titre: "Publier cette fiche réalisation ?", confirmer: "Publier" }))) return;
     setOccupe(true);
     const r = await appelerApi("/admin/api/publier", csrf, { route });
     setOccupe(false);

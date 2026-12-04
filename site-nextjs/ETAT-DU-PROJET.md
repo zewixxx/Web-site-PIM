@@ -43,6 +43,8 @@ Dernière mise à jour : 2026-12-03. Dernier commit sur `main` : `5c9989a` (pous
 
 - 2026-12-03 : À propos, frise chronologique calée à droite (année 2026) à l'arrivée (`components/FriseChrono.tsx`) ; note sous la frise : « vers la gauche pour remonter le temps ». Non commité.
 
+- 2026-12-04 : Admin › « Produits » renommé « Réalisations » (admin seulement ; adresses inchangées). Fiches : bouton « + Ajouter une image à côté » (3 max par emplacement, `images[k].suite`, côte à côte, empilées sur mobile). Rendu vérifié par build sur données isolées ; changer une photo de domaine conserve les images ajoutées (testé) ; bouton d’ajout non testé connecté.
+
 ## Reste à faire
 - **Photos à obtenir de l'utilisateur** : vernisseuse Robert Bürkle, testeur électrique, poste de création graphique, **vraie plaque constructeur** (l'ovale chromé actuel ressemble à une pièce de luxe), photos propres à chaque domaine pour les volets « Ce produit chez vous » (~35 volets répètent les mêmes images). Version pleine taille de la photo Swissqprint (800 px actuellement).
 - **Textes à décider** : reformuler la phrase « le clavier qui la pilote, protégé de l'huile et de la poussière » (page Machines-outils) ; libellés « Domaine » → « Secteur d'activité » proposés, **non appliqués**.

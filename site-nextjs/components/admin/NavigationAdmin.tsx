@@ -43,8 +43,8 @@ const SECTIONS: { titre: string; liens: { id: Rubrique; href: string; libelle: s
     titre: "Contenu",
     liens: [
       { id: "pages", href: "/admin/pages", libelle: "Pages", aide: "Toutes les pages du site" },
-      { id: "produits", href: "/admin/produits", libelle: "Produits", aide: "Fiches produits" },
-      { id: "domaines", href: "/admin/domaines", libelle: "Produits par domaine", aide: "Photo et volet de chaque produit, domaine par domaine" },
+      { id: "produits", href: "/admin/produits", libelle: "Réalisations", aide: "Fiches réalisation" },
+      { id: "domaines", href: "/admin/domaines", libelle: "Réalisations par domaine", aide: "Photo et volet de chaque réalisation, domaine par domaine" },
       { id: "medias", href: "/admin/medias", libelle: "Médias", aide: "Photos et images du site" },
     ],
   },
@@ -230,7 +230,7 @@ function RechercheRapide({ pages, onFermer }: { pages: PageNav[]; onFermer: () =
           type="search"
           autoFocus
           value={q}
-          placeholder="Chercher une page, un produit, une rubrique…"
+          placeholder="Chercher une page, une réalisation, une rubrique…"
           aria-label="Chercher"
           aria-controls="adm-palette-liste"
           onChange={(e) => {

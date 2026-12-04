@@ -49,12 +49,12 @@ export default async function PageAdmin({ searchParams }: { searchParams: Promis
 
       <section className="adm-bienvenue" aria-labelledby="bienvenue">
         <h2 id="bienvenue">Bienvenue dans l’administration de PIM Industrie</h2>
-        <p>Modifiez les textes, les images et les liens, créez des pages et des produits, ajoutez des blocs (texte, photos, texte posé sur une image…), changez le menu et les couleurs : comme dans WordPress, sans toucher au code.</p>
+        <p>Modifiez les textes, les images et les liens, créez des pages et des réalisations, ajoutez des blocs (texte, photos, texte posé sur une image…), changez le menu et les couleurs : comme dans WordPress, sans toucher au code.</p>
         <div className="adm-etapes">
           <div>
             <b>1</b>
             <h3>Choisissez ou créez une page</h3>
-            <p>Ouvrez la liste des pages et cliquez sur « Modifier », ou ajoutez une nouvelle page ou un nouveau produit.</p>
+            <p>Ouvrez la liste des pages et cliquez sur « Modifier », ou ajoutez une nouvelle page ou une nouvelle réalisation.</p>
           </div>
           <div>
             <b>2</b>
@@ -77,7 +77,7 @@ export default async function PageAdmin({ searchParams }: { searchParams: Promis
         </p>
         <p style={{ margin: "10px 0 0", display: "flex", flexWrap: "wrap", gap: 10 }}>
           <BoutonCreation csrf={session.csrf} groupes={groupes} modele="page" libelle="+ Ajouter une page" primaire={false} grand />
-          <BoutonCreation csrf={session.csrf} groupes={groupes} modele="produit" libelle="+ Ajouter un produit" primaire={false} grand />
+          <BoutonCreation csrf={session.csrf} groupes={groupes} modele="produit" libelle="+ Ajouter une réalisation" primaire={false} grand />
           <Link className="adm-btn grand" href="/admin/apparence">
             Menu, pied de page et couleurs
           </Link>

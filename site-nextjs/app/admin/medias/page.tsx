@@ -51,7 +51,7 @@ export default async function PageMedias({ searchParams }: { searchParams: Promi
       ) : (
         <>
           <p className="adm-note">
-            Les images ajoutées ici se choisissent ensuite dans l’éditeur (blocs, produits, logo…). Elles sont réduites à 1600 px et converties en WebP pour que le site reste rapide.
+            Les images ajoutées ici se choisissent ensuite dans l’éditeur (blocs, réalisations, logo…). Elles sont réduites à 1600 px et converties en WebP pour que le site reste rapide.
           </p>
           <MesImages csrf={session.csrf} />
         </>

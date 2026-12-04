@@ -1,6 +1,6 @@
 "use client";
 /* Catalogue des produits (fiches codées et produits ajoutés) : une carte par produit (image, services, accès à l'éditeur) ;
-   « Ajouter un produit » en crée un nouveau ; le bouton « Sélectionner » du haut active les cases à cocher pour retirer des produits du site (réversible). */
+   « Ajouter une réalisation » en crée un nouveau ; le bouton « Sélectionner » du haut active les cases à cocher pour retirer des produits du site (réversible). */
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -68,8 +68,8 @@ export default function ListeProduits({ produits, csrf, groupes, groupesExistant
   async function supprimer(p: CarteProduit) {
     const compte = await appelerApi("/admin/api/pages", csrf, { action: "compter", route: p.route });
     const liens = typeof compte.liens === "number" ? compte.liens : 0;
-    const avertissement = liens > 0 ? ` ${liens} lien${liens > 1 ? "s" : ""} mène${liens > 1 ? "nt" : ""} à ce produit.` : "";
-    if (!(await confirmer(`« ${p.libelle} » sera supprimé du site immédiatement.${avertissement} Une copie reste dans « Versions » s’il était publié.`, { titre: "Supprimer ce produit ?", confirmer: "Supprimer", danger: true }))) return;
+    const avertissement = liens > 0 ? ` ${liens} lien${liens > 1 ? "s" : ""} mène${liens > 1 ? "nt" : ""} à cette réalisation.` : "";
+    if (!(await confirmer(`« ${p.libelle} » sera supprimé du site immédiatement.${avertissement} Une copie reste dans « Versions » s’il était publié.`, { titre: "Supprimer cette réalisation ?", confirmer: "Supprimer", danger: true }))) return;
     setOccupe(true);
     const r = await appelerApi("/admin/api/pages", csrf, { action: "supprimer", route: p.route });
     setOccupe(false);
@@ -88,7 +88,7 @@ export default function ListeProduits({ produits, csrf, groupes, groupesExistant
   return (
     <>
       <div className="prd-barre">
-        <input type="search" value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher un produit…" aria-label="Rechercher un produit" />
+        <input type="search" value={recherche} onChange={(e) => setRecherche(e.target.value)} placeholder="Rechercher une réalisation…" aria-label="Rechercher une réalisation" />
         <select value={groupe} onChange={(e) => setGroupe(e.target.value)} aria-label="Filtrer par catégorie">
           <option value="">Toutes les catégories</option>
           {groupes.map((g) => (
@@ -123,7 +123,7 @@ export default function ListeProduits({ produits, csrf, groupes, groupesExistant
             <button type="button" className="adm-btn" onClick={() => setMode(true)}>
               Sélectionner
             </button>
-            <BoutonCreation csrf={csrf} groupes={groupesExistants} modele="produit" libelle="Ajouter un produit" />
+            <BoutonCreation csrf={csrf} groupes={groupesExistants} modele="produit" libelle="Ajouter une réalisation" />
           </>
         )}
       </div>
@@ -134,7 +134,7 @@ export default function ListeProduits({ produits, csrf, groupes, groupesExistant
         </p>
       )}
 
-      {visibles.length === 0 && <p className="adm-vide">Aucun produit ne correspond.</p>}
+      {visibles.length === 0 && <p className="adm-vide">Aucune réalisation ne correspond.</p>}
 
       {groupes
         .filter((g) => visibles.some((p) => p.groupe === g))
@@ -161,7 +161,7 @@ export default function ListeProduits({ produits, csrf, groupes, groupesExistant
                       </div>
                       <div className="prd-corps">
                         <h3>{p.libelle}</h3>
-                        <small>{p.cree ? "Produit ajouté" : `${p.services} service${p.services > 1 ? "s" : ""}`}</small>
+                        <small>{p.cree ? "Réalisation ajoutée" : `${p.services} service${p.services > 1 ? "s" : ""}`}</small>
                         <div className="prd-boutons">
                           {p.cree ? (
                             <>

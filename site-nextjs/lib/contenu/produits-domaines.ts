@@ -138,7 +138,7 @@ export function migrerPhotosDomaines(pages: Contenu["pages"]): string[] {
       }
       const memePhoto = (a: ImageModifiee | undefined) => a !== undefined && a.masquee !== true && a.media === photo.media && a.src === photo.src;
       if (!memePhoto(locale) && !(locale?.media === undefined && locale?.src === undefined && image.commeBandeau !== true && memePhoto(commune))) {
-        page.images = { ...page.images, [image.k]: { ...photo, ...(locale?.alt !== undefined ? { alt: locale.alt } : {}) } };
+        page.images = { ...page.images, [image.k]: { ...photo, ...(locale?.alt !== undefined ? { alt: locale.alt } : {}), ...(locale?.suite !== undefined ? { suite: locale.suite } : {}) } };
         journal.push(`${route} ${d.cle} : photo du domaine → photo propre à la fiche (${image.k})`);
       } else journal.push(`${route} ${d.cle} : photo du domaine déjà affichée, retirée du doublon`);
       const reste: DomaineProduit = { ...entree };

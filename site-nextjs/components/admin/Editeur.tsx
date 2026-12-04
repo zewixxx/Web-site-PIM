@@ -499,11 +499,13 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
       const communes = { ...c._partagees };
       const locale: ImageModifiee = { ...images[champ.k] };
       if (partie.masquee === true) {
-        if (ou === "page") images[champ.k] = { masquee: true };
+        const suite = locale.suite !== undefined ? { suite: locale.suite } : {};
+        if (ou === "page") images[champ.k] = { masquee: true, ...suite };
         else {
           /* retirée de toutes les pages : la photo propre à cette page part aussi (les autres pages : côté serveur) */
           communes[cle] = { masquee: true };
-          delete images[champ.k];
+          if (locale.suite !== undefined) images[champ.k] = suite;
+          else delete images[champ.k];
         }
         const retiree: EtatPage = { ...c, images: sansVide(images), _partagees: sansVide(communes) };
         if (retiree.images === undefined) delete retiree.images;
@@ -540,7 +542,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
         } else if (partie.alt === champ.alt) delete locale.alt;
         else locale.alt = partie.alt;
       }
-      if (locale.masquee !== true && locale.media === undefined && locale.src === undefined && locale.alt === undefined) delete images[champ.k];
+      if (locale.masquee !== true && locale.media === undefined && locale.src === undefined && locale.alt === undefined && locale.suite === undefined) delete images[champ.k];
       else images[champ.k] = locale;
       const suivant: EtatPage = { ...c, images: sansVide(images), _partagees: sansVide(communes) };
       if (suivant.images === undefined) delete suivant.images;
@@ -1382,9 +1384,9 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
               <img className="wpe-miniature" src={miniature} alt="" />
               {voletDomaine !== null && (
                 <p className="wpe-note-domaine">
-                  Photo du volet « {voletDomaine.libelle} » : c’est aussi la photo de ce produit sur la page {voletDomaine.libelle} et dans les Réalisations filtrées.{" "}
+                  Photo du volet « {voletDomaine.libelle} » : c’est aussi la photo de cette réalisation sur la page {voletDomaine.libelle} et dans les Réalisations filtrées.{" "}
                   <Link href={"/admin/domaines?domaine=" + voletDomaine.cle} onClick={quitter}>
-                    Tous les produits de ce domaine
+                    Toutes les réalisations de ce domaine
                   </Link>
                 </p>
               )}
@@ -1627,7 +1629,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
             )}
           </div>
           <div className="wpe-titre">
-            <small className="wpe-rubrique">{estCreee ? creee?.groupe || (creee?.modele === "produit" ? "Produit" : "Page créée") : page.groupe}</small>
+            <small className="wpe-rubrique">{estCreee ? creee?.groupe || (creee?.modele === "produit" ? "Réalisation" : "Page créée") : page.groupe}</small>
             <button type="button" className="wpe-choix-page" aria-expanded={choixPage} aria-haspopup="dialog" onClick={() => setChoixPage((v) => !v)} title={"Modifier une autre page (actuellement " + route + ")"}>
               <strong>{estCreee ? (creee?.titre ?? page.libelle) : page.libelle}</strong>
               <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
@@ -1721,7 +1723,7 @@ function EditeurInterne({ route, page, initial: initialPage, partagees: partagee
                     </label>
                     <input id="pg-titre" type="text" maxLength={LONGUEUR_TITRE_MAX} value={creee.titre} onChange={(e) => majCreee({ titre: e.target.value })} />
                     <label className="adm-etiquette" htmlFor="pg-groupe">
-                      Catégorie ({creee.modele === "produit" ? "famille de produits" : "rubrique"})
+                      Catégorie ({creee.modele === "produit" ? "famille de réalisations" : "rubrique"})
                     </label>
                     <input id="pg-groupe" type="text" list="pg-groupes" maxLength={60} value={creee.groupe} onChange={(e) => majCreee({ groupe: e.target.value })} placeholder="Ex. : Claviers, Luxe, Nouveautés…" />
                     <datalist id="pg-groupes">
@@ -2041,7 +2043,7 @@ function ChoixPage({ pages, actuelle, onChoisir, onFermer }: { pages: InfoPage[]
 const RUBRIQUES_ADMIN: [string, string][] = [
   ["/admin", "Tableau de bord"],
   ["/admin/pages", "Toutes les pages"],
-  ["/admin/produits", "Produits"],
+  ["/admin/produits", "Réalisations"],
   ["/admin/medias", "Médias"],
   ["/admin/apparence", "Menu et apparence"],
   ["/admin/versions", "Versions"],

@@ -37,7 +37,7 @@ export default async function PageProduits({ searchParams }: { searchParams: Pro
     return (
       <Console csrf={session.csrf} actif="produits" enAttente={modifiees.length}>
         <p>
-          <Link href="/admin/produits">← Tous les produits</Link>
+          <Link href="/admin/produits">← Toutes les réalisations</Link>
         </p>
         <h1 className="adm-titre-page">{page.libelle}</h1>
         <p>
@@ -91,7 +91,7 @@ export default async function PageProduits({ searchParams }: { searchParams: Pro
     .map(([r, p]) => ({
       route: r,
       libelle: libelleDe(r, brouillon.pages),
-      groupe: p.creee?.groupe !== undefined && p.creee.groupe !== "" ? groupeProduit(p.creee.groupe) : "Produits ajoutés",
+      groupe: p.creee?.groupe !== undefined && p.creee.groupe !== "" ? groupeProduit(p.creee.groupe) : "Réalisations ajoutées",
       image: p.creee?.image ?? (p.ajouts ?? []).flatMap((b) => imagesDeDonnees(b.donnees))[0] ?? null,
       services: 0,
       masque: p.masquee === true,
@@ -103,9 +103,9 @@ export default async function PageProduits({ searchParams }: { searchParams: Pro
 
   return (
     <Console csrf={session.csrf} actif="produits" enAttente={modifiees.length}>
-      <h1 className="adm-titre-page">Produits</h1>
+      <h1 className="adm-titre-page">Réalisations</h1>
       <p className="adm-note">
-        {cartes.length} produits. « Ajouter un produit » crée une nouvelle fiche (photo, description, caractéristiques) que vous composez ensuite dans l’éditeur ; « Modifier » ouvre le produit dans l’éditeur visuel.
+        {cartes.length} réalisations. « Ajouter une réalisation » crée une nouvelle fiche (photo, description, caractéristiques) que vous composez ensuite dans l’éditeur ; « Modifier » ouvre la réalisation dans l’éditeur visuel.
       </p>
       <ListeProduits produits={cartes} csrf={session.csrf} groupes={groupes} groupesExistants={[...new Set(groupesDe(catalogue(brouillon)).map(groupeProduit))]} />
     </Console>

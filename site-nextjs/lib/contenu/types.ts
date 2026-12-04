@@ -11,7 +11,19 @@ export interface ImageModifiee {
   alt?: string;
   /** l'image d'origine n'est plus affichée sur la page */
   masquee?: boolean;
+  /** images ajoutées à côté de celle-ci, dans le même cadre (propres à la page, jamais partagées) */
+  suite?: ImageSuite[];
 }
+
+/** Image ajoutée à côté d'un emplacement (voir `ImageModifiee.suite`). */
+export interface ImageSuite {
+  media?: string;
+  src?: string;
+  alt?: string;
+}
+
+/** Nombre d'images que l'on peut ajouter à côté d'un emplacement. */
+export const SUITE_MAX = 3;
 
 /** Réglages d'un produit pour un domaine d'activité. */
 export interface DomaineProduit {

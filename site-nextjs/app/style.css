@@ -112,6 +112,11 @@ section[id], article[id], div[id] { scroll-margin-top: 100px; }
 img[data-pim-retiree="1"], pim-t[data-pim-retiree="1"] { display: none !important; }
 h1:empty, h2:empty, h3:empty, h4:empty, p:empty, li:empty { display: none; }
 .photo.tall { height: 460px; }
+/* images ajoutées à côté d'un emplacement : côte à côte dans le même cadre */
+.img-suite { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; width: 100%; min-width: 0; align-self: start; }
+.img-suite > img { width: 100% !important; min-width: 0; }
+.acc .img-suite > img { max-width: 100%; }
+@media (max-width: 700px) { .img-suite { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); } }
 .photo.hero-img { height: clamp(300px, 40vw, 520px); margin-top: 48px; }
 
 /* Fiches produit, sur le site et dans l'éditeur (les sections y sont dans pim-b).

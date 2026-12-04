@@ -7,7 +7,7 @@ import GestionServices from "@/components/admin/GestionServices";
 import { appelerApi } from "@/lib/client/admin";
 import { confirmer } from "@/lib/client/dialogue";
 import { cleImage, imageEffective, srcAffichee } from "@/lib/contenu/images";
-import type { ChampImage, ChampTexte, ContenuPage, ImageModifiee, PageManifeste, ServiceProduit } from "@/lib/contenu/types";
+import { SUITE_MAX, type ChampImage, type ChampTexte, type ContenuPage, type ImageModifiee, type ImageSuite, type PageManifeste, type ServiceProduit } from "@/lib/contenu/types";
 
 type DomaineProduit = { route: string; libelle: string; present: boolean; image: string | null };
 
@@ -111,12 +111,44 @@ export default function EditionProduit({
     const locale = contenu.images?.[champ.k];
     if (locale !== undefined && (locale.media !== undefined || locale.src !== undefined || locale.masquee === true)) {
       const images = { ...contenu.images };
-      delete images[champ.k];
+      if (locale.suite !== undefined) images[champ.k] = { suite: locale.suite };
+      else delete images[champ.k];
       ok = await enregistrer({ ...contenu, images }, "");
     }
     setAPublier(true);
     setMessage({ erreur: false, texte: media === undefined ? "Image d’origine rétablie sur toutes les pages qui l’affichent." : "Image remplacée sur toutes les pages qui l’affichent." });
     routeur.refresh();
+    setOccupe("");
+    return ok;
+  }
+
+  /** Images ajoutées à côté d'un emplacement : propres à cette fiche. */
+  async function enregistrerSuite(champ: ChampImage, suite: ImageSuite[], succes: string): Promise<boolean> {
+    const images = { ...contenu.images };
+    const img: ImageModifiee = { ...images[champ.k] };
+    if (suite.length > 0) img.suite = suite;
+    else delete img.suite;
+    if (Object.keys(img).length > 0) images[champ.k] = img;
+    else delete images[champ.k];
+    return enregistrer({ ...contenu, images }, succes);
+  }
+
+  async function ajouterACote(champ: ChampImage, fichier: File, zone: Cadrage): Promise<boolean> {
+    setOccupe(champ.k);
+    setMessage(null);
+    const form = new FormData();
+    form.set("fichier", fichier);
+    form.set("route", route);
+    form.set("k", champ.k);
+    form.set("recadrer", "1");
+    form.set("cadrage", JSON.stringify(zone));
+    const r = await appelerApi("/admin/api/image", csrf, form);
+    if (!r.ok || typeof r.media !== "string") {
+      setMessage({ erreur: true, texte: r.message ?? "Image refusée." });
+      setOccupe("");
+      return false;
+    }
+    const ok = await enregistrerSuite(champ, [...(contenu.images?.[champ.k]?.suite ?? []), { media: r.media }], "Image ajoutée à côté. Pensez à publier.");
     setOccupe("");
     return ok;
   }
@@ -133,7 +165,7 @@ export default function EditionProduit({
   }
 
   async function definirDomaine(d: DomaineProduit, actif: boolean) {
-    if (!actif && !(await confirmer(`La page du domaine « ${d.libelle} » ne l’affichera plus une fois publiée. Vous pourrez le remettre à tout moment.`, { titre: "Retirer ce produit du domaine ?", confirmer: "Retirer", danger: true }))) return;
+    if (!actif && !(await confirmer(`La page du domaine « ${d.libelle} » ne l’affichera plus une fois publiée. Vous pourrez le remettre à tout moment.`, { titre: "Retirer cette réalisation du domaine ?", confirmer: "Retirer", danger: true }))) return;
     const liste = { ...(contenu.domaines ?? {}) };
     const media = liste[d.route]?.media;
     if (d.present) {
@@ -185,11 +217,11 @@ export default function EditionProduit({
   }
 
   async function publier() {
-    if (!(await confirmer("Les modifications seront visibles par tous les visiteurs.", { titre: "Publier ce produit ?", confirmer: "Publier" }))) return;
+    if (!(await confirmer("Les modifications seront visibles par tous les visiteurs.", { titre: "Publier cette réalisation ?", confirmer: "Publier" }))) return;
     setOccupe("publier");
     const r = await appelerApi("/admin/api/publier", csrf, { route });
     setOccupe("");
-    setMessage({ erreur: !r.ok, texte: r.ok ? "Produit publié : les modifications sont en ligne." : (r.message ?? "Publication impossible.") });
+    setMessage({ erreur: !r.ok, texte: r.ok ? "Réalisation publiée : les modifications sont en ligne." : (r.message ?? "Publication impossible.") });
     if (r.ok) {
       setAPublier(false);
       routeur.refresh();
@@ -204,7 +236,7 @@ export default function EditionProduit({
   return (
     <>
       <div className="adm-entete svc-barre">
-        <nav className="prd-onglets" aria-label="Contenu du produit">
+        <nav className="prd-onglets" aria-label="Contenu de la réalisation">
           {(
             [
               ["images", `Images (${champs.images.length})`],
@@ -272,7 +304,34 @@ export default function EditionProduit({
                           Rétablir
                         </button>
                       )}
+                      {(contenu.images?.[im.k]?.suite?.length ?? 0) < SUITE_MAX && (
+                        <label className="adm-btn" aria-disabled={occupe !== ""}>
+                          + Ajouter une image à côté
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            disabled={occupe !== ""}
+                            onChange={(e) => {
+                              const f = e.target.files?.[0] ?? null;
+                              e.target.value = "";
+                              if (f !== null) ouvrirCadrage(f, im.width / Math.max(1, im.height), `${im.width} × ${im.height} px`, (fichier, zone) => ajouterACote(im, fichier, zone));
+                            }}
+                          />
+                        </label>
+                      )}
                     </div>
+                    {(contenu.images?.[im.k]?.suite?.length ?? 0) > 0 && (
+                      <ul className="prd-suite">
+                        {contenu.images![im.k].suite!.map((s, i, tous) => (
+                          <li key={(s.media ?? s.src ?? "") + i}>
+                            <img src={s.media !== undefined ? `/media/${s.media}-800.webp` : s.src} alt="" loading="lazy" />
+                            <button type="button" className="adm-btn danger" disabled={occupe !== ""} onClick={() => void enregistrerSuite(im, tous.filter((_, j) => j !== i), "Image ajoutée retirée. Pensez à publier.")}>
+                              Retirer
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 </li>
               );
@@ -311,7 +370,7 @@ export default function EditionProduit({
 
       {onglet === "domaines" && (
         <>
-          <p className="adm-note">Les domaines déjà cochés sont ceux où ce produit figure aujourd’hui. La photo est celle de la tuile. Décochez pour le retirer, ou cochez un autre domaine : sa photo part de l’image principale, et se change ici.</p>
+          <p className="adm-note">Les domaines déjà cochés sont ceux où cette réalisation figure aujourd’hui. La photo est celle de la tuile. Décochez pour la retirer, ou cochez un autre domaine : sa photo part de l’image principale, et se change ici.</p>
           <ul className="dom-grille">
             {domaines.map((d) => {
               const choisi = coche(d);
@@ -329,7 +388,7 @@ export default function EditionProduit({
                   {choisi && (
                     <>
                       <div className="dom-visuel">{src !== null ? <img src={src} alt="" /> : <span>Sans photo</span>}</div>
-                      <p className="dom-legende">{media !== undefined ? "Photo choisie pour ce domaine" : d.image !== null ? "Photo actuelle de la page" : "Image principale du produit"}</p>
+                      <p className="dom-legende">{media !== undefined ? "Photo choisie pour ce domaine" : d.image !== null ? "Photo actuelle de la page" : "Image principale de la réalisation"}</p>
                       <div className="dom-actions">
                         <label className="adm-btn primaire">
                           {occupe === d.route ? "Envoi…" : "Changer la photo"}

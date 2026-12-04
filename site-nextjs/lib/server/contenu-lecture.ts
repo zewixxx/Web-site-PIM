@@ -5,7 +5,7 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { idMedia, imageValide, lienValide } from "@/lib/contenu/liens";
 import { migrerPhotosDomaines } from "@/lib/contenu/produits-domaines";
-import { CONTENU_VIDE, ID_MEDIA, ROUTE_REGLAGES, type Contenu, type ContenuPage, type DomaineProduit, type ServiceProduit } from "@/lib/contenu/types";
+import { CONTENU_VIDE, ID_MEDIA, ROUTE_REGLAGES, SUITE_MAX, type Contenu, type ContenuPage, type DomaineProduit, type ImageSuite, type ServiceProduit } from "@/lib/contenu/types";
 import { estObjet, mediasDeBlocs, normaliserAjouts, normaliserCreee, normaliserReglages } from "@/lib/contenu/valide";
 import { config } from "./config";
 
@@ -47,10 +47,12 @@ export function normaliserContenu(brut: unknown): Contenu {
       for (const [k, v] of Object.entries(page.images)) {
         if (!estObjet(v)) continue;
         const img: NonNullable<ContenuPage["images"]>[string] = {};
+        const suite = lireSuite(v.suite);
         if (v.masquee === true) {
-          images[k] = { masquee: true };
+          images[k] = suite.length > 0 ? { masquee: true, suite } : { masquee: true };
           continue;
         }
+        if (suite.length > 0) img.suite = suite;
         if (typeof v.media === "string" && ID_MEDIA.test(v.media)) img.media = v.media;
         const src = imageValide(v.src);
         if (src !== "" && !src.startsWith("/media/")) img.src = src;
@@ -123,6 +125,20 @@ export function normaliserContenu(brut: unknown): Contenu {
   return { version: 1, modifie: typeof brut.modifie === "string" ? brut.modifie : undefined, dates, pages };
 }
 
+/** Images ajoutées à côté d'un emplacement, telles qu'enregistrées (forme seulement). */
+function lireSuite(brut: unknown): ImageSuite[] {
+  if (!Array.isArray(brut)) return [];
+  return brut.slice(0, SUITE_MAX).flatMap((v): ImageSuite[] => {
+    if (!estObjet(v)) return [];
+    const s: ImageSuite = {};
+    if (typeof v.media === "string" && ID_MEDIA.test(v.media)) s.media = v.media;
+    else if (imageValide(v.src) !== "" && !String(v.src).startsWith("/media/")) s.src = imageValide(v.src);
+    else return [];
+    if (typeof v.alt === "string") s.alt = v.alt;
+    return [s];
+  });
+}
+
 /* Le contenu en mémoire est partagé entre les requêtes : chaque lecture en renvoie une copie, pour qu'une modification
    en cours (avant écriture) ne puisse jamais fuir dans ce que lisent les autres requêtes. */
 export async function lireContenu(nom: NomContenu): Promise<Contenu> {
@@ -163,7 +179,7 @@ export async function lireBrouillon(): Promise<Contenu> {
 
 export function identifiantsMedias(c: Contenu): string[] {
   return Object.values(c.pages).flatMap((p) => [
-    ...Object.values(p.images ?? {}).flatMap((i) => (i.media !== undefined ? [i.media] : [])),
+    ...Object.values(p.images ?? {}).flatMap((i) => [...(i.media !== undefined ? [i.media] : []), ...(i.suite ?? []).flatMap((s) => (s.media !== undefined ? [s.media] : []))]),
     ...mediasDeBlocs(p.ajouts),
     ...(p.creee?.image !== undefined ? (idMedia(p.creee.image) ?? []) : []),
     ...[p.reglages?.entete?.logo, p.reglages?.pied?.logo].flatMap((src) => (src !== undefined ? (idMedia(src) ?? []) : [])),

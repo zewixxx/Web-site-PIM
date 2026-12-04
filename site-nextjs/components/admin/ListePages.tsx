@@ -91,7 +91,7 @@ export default function ListePages({ pages, csrf, filtreInitial, ordreGroupes, g
           ))}
         </ul>
         <div className="svc-actions">
-          <BoutonCreation csrf={csrf} groupes={groupesExistants} modele="produit" libelle="Ajouter un produit" primaire={false} />
+          <BoutonCreation csrf={csrf} groupes={groupesExistants} modele="produit" libelle="Ajouter une réalisation" primaire={false} />
           <BoutonCreation csrf={csrf} groupes={groupesExistants} modele="page" libelle="Ajouter une page" />
         </div>
       </div>
@@ -132,7 +132,7 @@ export default function ListePages({ pages, csrf, filtreInitial, ordreGroupes, g
                     <Link className="pgl-titre" href={"/admin/editer?page=" + encodeURIComponent(p.route)}>
                       {p.libelle}
                     </Link>
-                    {p.creee && <span className="adm-pastille">{p.produit ? "Produit" : "Page"} ajouté{p.produit ? "" : "e"}</span>}
+                    {p.creee && <span className="adm-pastille">{p.produit ? "Réalisation" : "Page"} ajoutée</span>}
                     {p.jamaisPubliee ? <span className="adm-etat-ligne"> — Brouillon</span> : p.modifiee && <span className="adm-etat-ligne"> — À publier</span>}
                     {p.masquee && <span className="adm-etat-ligne"> — Retirée</span>}
                     <small className="adm-url">{p.route}</small>

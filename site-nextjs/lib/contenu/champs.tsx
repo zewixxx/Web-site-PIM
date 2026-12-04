@@ -58,7 +58,25 @@ export function champs(route: string) {
 
   /* Règle unique (lib/contenu/images.ts, imageEffective) : retirée de la page > photo propre à la page > retirée partout
      > photo commune (page spéciale _images, rangée par adresse d'origine) > image du code. */
-  async function Img({ k, partage, style, className, ...props }: ImgProps) {
+  /* Images ajoutées à côté d'un emplacement (Administration › Réalisations) : elles partagent son cadre, côte à côte. */
+  async function Img(props: ImgProps) {
+    const suite = (await page())?.images?.[props.k]?.suite ?? [];
+    const principale = await ImgSeule(props);
+    if (suite.length === 0) return principale;
+    /* attributs repris tels quels par les images ajoutées (pas la clé, le partage ni le srcSet de la principale) */
+    const reste: Partial<ImgProps> = { ...props };
+    for (const nom of ["k", "partage", "style", "srcSet", "src", "alt", "className"] as const) delete reste[nom];
+    return (
+      <span className="img-suite">
+        {principale}
+        {suite.map((s, i) => (
+          <img key={i} {...(reste as ImgHTMLAttributes<HTMLImageElement>)} className={props.className} src={s.media !== undefined ? `/media/${s.media}.webp` : s.src} alt={s.alt ?? props.alt} style={styleCadre(props.width, props.height, props.className, typeof props.src === "string" ? props.src : "")} />
+        ))}
+      </span>
+    );
+  }
+
+  async function ImgSeule({ k, partage, style, className, ...props }: ImgProps) {
     const contenu = await contenuCourant();
     const cle = partage === false ? undefined : (partage ?? (typeof props.src === "string" ? props.src : undefined));
     const modif = imageEffective(contenu.pages[route]?.images?.[k], cle !== undefined ? contenu.pages[ROUTE_IMAGES]?.images?.[cle] : undefined).modif;

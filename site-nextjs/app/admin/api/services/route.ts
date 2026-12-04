@@ -18,7 +18,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const corps = await lireJson(request);
   if (!estObjet(corps) || typeof corps.route !== "string" || !estPageProduit(corps.route)) {
-    return reponseJson({ ok: false, message: "Page produit inconnue." }, 400);
+    return reponseJson({ ok: false, message: "Fiche réalisation inconnue." }, 400);
   }
   const services = await normaliserServices(corps.services);
   if (services === null) return reponseJson({ ok: false, message: "Un service doit avoir un nom et une description." }, 400);

@@ -22,10 +22,12 @@ import {
   LONGUEUR_TITRE_MAX,
   nettoyerTexte,
   ROUTE_REGLAGES,
+  SUITE_MAX,
   type Contenu,
   type ContenuPage,
   type DomaineProduit,
   type ImageModifiee,
+  type ImageSuite,
   type Manifeste,
   type ModelePage,
   type PageManifeste,
@@ -226,8 +228,8 @@ function appliquerPartagees(contenu: Contenu, changements: Record<string, ImageM
       const locale = contenu.pages[u.route]?.images?.[u.k];
       if (u.route === sauf || locale === undefined || locale.masquee === true || (locale.media === undefined && locale.src === undefined)) continue;
       const page: ContenuPage = { ...contenu.pages[u.route], images: { ...contenu.pages[u.route].images } };
-      const reste: ImageModifiee = locale.alt !== undefined ? { alt: locale.alt } : {};
-      if (reste.alt !== undefined) page.images![u.k] = reste;
+      const reste = sansPhoto(locale);
+      if (reste !== undefined) page.images![u.k] = reste;
       else delete page.images![u.k];
       if (Object.keys(page.images!).length === 0) delete page.images;
       if (pageVide(page)) delete contenu.pages[u.route];
@@ -247,7 +249,7 @@ export function imposerPartout(cle: string, sauf?: string): Promise<number> {
     for (const u of imagesDuSite().get(cle)?.usages ?? []) {
       const locale = brouillon.pages[u.route]?.images?.[u.k];
       if (u.route === sauf || locale === undefined || locale.masquee === true || (locale.media === undefined && locale.src === undefined)) continue;
-      poserEmplacement(brouillon.pages, u.route, u.k, locale.alt !== undefined ? { alt: locale.alt } : undefined);
+      poserEmplacement(brouillon.pages, u.route, u.k, sansPhoto(locale));
       n++;
     }
     if (n > 0) await ecrireContenu("brouillon", brouillon);
@@ -267,6 +269,14 @@ export function enregistrerPartagees(changements: Record<string, ImageModifiee |
 /** Clés partagées des images d'une page codée. */
 export function clesImagesDe(route: string): string[] {
   return [...new Set((manifesteEditeur(route)?.images ?? []).map(cleImage))];
+}
+
+/** Ce qui reste d'un réglage d'emplacement quand sa photo propre est retirée : texte alternatif et images ajoutées à côté. */
+function sansPhoto(locale: ImageModifiee): ImageModifiee | undefined {
+  const reste: ImageModifiee = {};
+  if (locale.alt !== undefined) reste.alt = locale.alt;
+  if (locale.suite !== undefined && locale.suite.length > 0) reste.suite = locale.suite;
+  return Object.keys(reste).length > 0 ? reste : undefined;
 }
 
 /** Pose (ou retire, avec undefined) le réglage d'un emplacement d'image dans un jeu de pages. */
@@ -289,8 +299,13 @@ function recopierEmplacements(source: Contenu["pages"], cible: Contenu["pages"],
   for (const cle of cles) {
     for (const u of site.get(cle)?.usages ?? []) {
       if (sauf.includes(u.route)) continue;
-      const voulu = source[u.route]?.images?.[u.k];
-      if (canonique(voulu ?? null) === canonique(cible[u.route]?.images?.[u.k] ?? null)) continue;
+      /* les images ajoutées à côté appartiennent à la page : elles ne voyagent pas avec la photo commune */
+      const avant = cible[u.route]?.images?.[u.k];
+      const fusion: ImageModifiee = { ...source[u.route]?.images?.[u.k] };
+      delete fusion.suite;
+      if (avant?.suite !== undefined) fusion.suite = avant.suite;
+      const voulu = Object.keys(fusion).length > 0 ? fusion : undefined;
+      if (canonique(voulu ?? null) === canonique(avant ?? null)) continue;
       poserEmplacement(cible, u.route, u.k, voulu);
       touchees.add(u.route);
     }
@@ -331,6 +346,7 @@ export function emplacementsMedia(contenu: Contenu, id: string): { route: string
   for (const [route, p] of Object.entries(contenu.pages)) {
     const libelle = libelleDe(route, contenu.pages);
     for (const [k, v] of Object.entries(p.images ?? {})) {
+      if ((v.suite ?? []).some((s) => s.media === id)) sortie.push({ route, libelle, ou: `à côté de l’image ${k}` });
       if (v.media !== id) continue;
       if (route === ROUTE_IMAGES) {
         const n = site.get(k)?.usages.length ?? 0;
@@ -362,9 +378,20 @@ export function retirerMediaPartout(id: string): Promise<number> {
       if (p.images !== undefined) {
         const images = { ...p.images };
         for (const [k, v] of Object.entries(images)) {
-          if (v.media !== id) continue;
-          delete images[k];
-          n++;
+          let img: ImageModifiee | undefined = v;
+          if (v.suite?.some((s) => s.media === id)) {
+            const suite = v.suite.filter((s) => s.media !== id);
+            n += v.suite.length - suite.length;
+            img = { ...v };
+            if (suite.length > 0) img.suite = suite;
+            else delete img.suite;
+          }
+          if (img.media === id) {
+            img = route === ROUTE_IMAGES ? undefined : sansPhoto(img);
+            n++;
+          }
+          if (img === undefined || Object.keys(img).length === 0) delete images[k];
+          else images[k] = img;
         }
         if (Object.keys(images).length > 0) p.images = images;
         else delete p.images;
@@ -453,7 +480,8 @@ export function synchroniserImages(): Promise<{ synchronisees: number; conflits:
         const reste: ImageModifiee = {};
         const altLocal = restantes[u.k]?.alt;
         if (altLocal !== undefined && altLocal !== nouvelle.alt && alts.size > 1) reste.alt = altLocal;
-        if (reste.alt !== undefined) restantes[u.k] = reste;
+        if (restantes[u.k]?.suite !== undefined) reste.suite = restantes[u.k].suite;
+        if (reste.alt !== undefined || reste.suite !== undefined) restantes[u.k] = reste;
         else delete restantes[u.k];
         if (Object.keys(restantes).length > 0) page.images = restantes;
         else delete page.images;
@@ -485,6 +513,23 @@ export function imagesNonSynchronisees(contenu: Contenu): number {
 
 async function mediaExiste(id: string): Promise<boolean> {
   return existeImage(`/media/${id}.webp`);
+}
+
+/** Images ajoutées à côté d'un emplacement, envoyées par l'administration : seules celles qui existent sont gardées. */
+async function normaliserSuite(brut: unknown): Promise<ImageSuite[]> {
+  if (!Array.isArray(brut)) return [];
+  const sortie: ImageSuite[] = [];
+  for (const v of brut.slice(0, SUITE_MAX)) {
+    if (!estObjet(v)) continue;
+    const s: ImageSuite = {};
+    if (typeof v.media === "string" && ID_MEDIA.test(v.media) && (await mediaExiste(v.media))) s.media = v.media;
+    else if (typeof v.src === "string" && imageValide(v.src) !== "" && !v.src.startsWith("/media/") && (await existeImage(v.src))) s.src = v.src;
+    else continue;
+    const alt = nettoyerTexte(v.alt, LONGUEUR_ALT_MAX)?.replace(/\s+/g, " ").trim();
+    if (alt) s.alt = alt;
+    sortie.push(s);
+  }
+  return sortie;
 }
 
 /** Ne garde que ce qui correspond à un champ réel de la page et diffère de la valeur d'origine. */
@@ -521,15 +566,17 @@ export async function normaliserPage(brut: unknown, page: PageManifeste, existan
       const v = brut.images[champ.k];
       if (!estObjet(v)) continue;
       const img: NonNullable<ContenuPage["images"]>[string] = {};
+      const suite = await normaliserSuite(v.suite);
       if (v.masquee === true) {
-        images[champ.k] = { masquee: true };
+        images[champ.k] = suite.length > 0 ? { masquee: true, suite } : { masquee: true };
         continue;
       }
+      if (suite.length > 0) img.suite = suite;
       if (typeof v.media === "string" && ID_MEDIA.test(v.media) && (await mediaExiste(v.media))) img.media = v.media;
       else if (typeof v.src === "string" && imageValide(v.src) !== "" && !v.src.startsWith("/media/") && (await existeImage(v.src))) img.src = v.src;
       const alt = nettoyerTexte(v.alt, LONGUEUR_ALT_MAX);
       if (alt !== null && alt !== champ.alt) img.alt = alt.replace(/\s+/g, " ").trim();
-      if (img.media !== undefined || img.src !== undefined || img.alt !== undefined) images[champ.k] = img;
+      if (img.media !== undefined || img.src !== undefined || img.alt !== undefined || img.suite !== undefined) images[champ.k] = img;
     }
     if (Object.keys(images).length > 0) sortie.images = images;
   }
@@ -1038,9 +1085,10 @@ export function modifierProduitDomaine(produit: string, cleDomaine: string, chan
         delete entree.media;
         delete entree.src;
         if (image?.k !== undefined) {
-          const alt = images[image.k]?.alt;
-          if (p !== null) images[image.k] = { ...p, ...(alt !== undefined ? { alt } : {}) };
-          else if (alt !== undefined) images[image.k] = { alt };
+          /* seule la photo change : le texte alternatif et les images ajoutées à côté restent */
+          const reste = images[image.k] !== undefined ? sansPhoto(images[image.k]) : undefined;
+          if (p !== null) images[image.k] = { ...reste, ...p };
+          else if (reste !== undefined) images[image.k] = reste;
           else delete images[image.k];
         } else if (p !== null) Object.assign(entree, p);
       };

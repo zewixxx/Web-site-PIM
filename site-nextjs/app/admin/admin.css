@@ -495,6 +495,9 @@
 .wpe-etat.page { background: #fcf0d9; color: #8a5a00; }
 .wpe-etat.partout { background: #e6f4ea; color: #0a6b3d; }
 .wpe-etat.retiree, .wpe-etat.retiree-partout { background: #fbeaea; color: #8a1f1f; }
+.prd-suite { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.prd-suite li { display: grid; gap: 4px; justify-items: center; }
+.prd-suite img { width: 90px; height: 68px; object-fit: cover; border-radius: 8px; }
 .mim-emplacements { font-size: 12px; }
 .mim-emplacements ul { margin: 4px 0; padding-left: 16px; }
 .wpe-choix-portee { display: grid; gap: 4px; margin: 10px 0 4px; padding: 10px 12px; border: 1px solid var(--line, #dcdcde); border-radius: 10px; }

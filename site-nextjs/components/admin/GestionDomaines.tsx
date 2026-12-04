@@ -1,5 +1,5 @@
 "use client";
-/* Produits par domaine : un onglet par domaine ; pour chaque produit présent, sa photo pour ce domaine (choisir, envoyer,
+/* Réalisations par domaine : un onglet par domaine ; pour chaque produit présent, sa photo pour ce domaine (choisir, envoyer,
    revenir à la photo par défaut), le texte de son volet, et les liens pour vérifier sur le site. Les produits absents
    se rajoutent d'un clic. Chaque action est enregistrée aussitôt dans le brouillon. */
 import Link from "next/link";
@@ -19,7 +19,7 @@ export interface LigneDomaine {
 const ORIGINES: Record<OriginePhoto, string> = {
   domaine: "Photo choisie pour ce domaine",
   volet: "Photo du volet de la fiche",
-  base: "Photo habituelle du produit",
+  base: "Photo habituelle de la réalisation",
   aucune: "Pas de photo",
 };
 
@@ -81,7 +81,7 @@ export default function GestionDomaines({ csrf, lignes: lignesInitiales, domaine
   }
 
   async function retirer(ligne: LigneDomaine) {
-    if (!(await confirmer(`« ${ligne.libelle} » n’apparaîtra plus sur la page ${domaine.libelle}, ni dans les Réalisations filtrées sur ce domaine. Vous pourrez le remettre à tout moment.`, { titre: "Retirer ce produit du domaine ?", confirmer: "Retirer", danger: true }))) return;
+    if (!(await confirmer(`« ${ligne.libelle} » n’apparaîtra plus sur la page ${domaine.libelle}, ni dans les Réalisations filtrées sur ce domaine. Vous pourrez le remettre à tout moment.`, { titre: "Retirer cette réalisation du domaine ?", confirmer: "Retirer", danger: true }))) return;
     await agir(ligne, { action: "presence", present: false }, `« ${ligne.libelle} » retiré du domaine ${domaine.libelle}.`);
   }
 
@@ -191,7 +191,7 @@ export default function GestionDomaines({ csrf, lignes: lignesInitiales, domaine
 
       {absents.length > 0 && (
         <section className="gdm-absents" aria-labelledby="gdm-absents">
-          <h2 id="gdm-absents">Autres produits</h2>
+          <h2 id="gdm-absents">Autres réalisations</h2>
           <p className="adm-note">Ils ne sont pas proposés aux visiteurs du domaine {domaine.libelle}. Ajoutez-les d’un clic.</p>
           <ul>
             {absents.map((l) => (

@@ -24,10 +24,10 @@ export default async function PageDomaines({ searchParams }: { searchParams: Pro
 
   return (
     <Console csrf={session.csrf} actif="domaines" enAttente={modifiees.length}>
-      <h1 className="adm-titre-page">Produits par domaine</h1>
+      <h1 className="adm-titre-page">Réalisations par domaine</h1>
       <p className="adm-note gdm-intro">
-        Choisissez un domaine : voici les produits que verra un visiteur de ce secteur, sur la page du domaine et dans les Réalisations filtrées. Donnez à chaque produit une photo adaptée au domaine et
-        le texte de son volet : en cliquant sur le produit, le visiteur arrive sur la fiche avec ce volet déjà ouvert. Sans photo propre au domaine, le produit garde sa photo habituelle.
+        Choisissez un domaine : voici les réalisations que verra un visiteur de ce secteur, sur la page du domaine et dans les Réalisations filtrées. Donnez à chaque réalisation une photo adaptée au domaine et
+        le texte de son volet : en cliquant sur la réalisation, le visiteur arrive sur la fiche avec ce volet déjà ouvert. Sans photo propre au domaine, la réalisation garde sa photo habituelle.
       </p>
       <FournisseurAdmin csrf={session.csrf} pages={pages} groupes={groupesDe(pages)}>
         <GestionDomaines csrf={session.csrf} lignes={lignes} domaineInitial={DOMAINES.some((d) => d.cle === domaine) ? (domaine as string) : DOMAINES[0].cle} />
