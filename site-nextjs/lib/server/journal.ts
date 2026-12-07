@@ -19,10 +19,13 @@ export function dateParis(d: Date): string {
     hourCycle: "h23",
     timeZoneName: "longOffset",
   }).formatToParts(d);
-  const p = (t: Intl.DateTimeFormatPartTypes): string => parties.find((x) => x.type === t)?.value ?? "";
-  const decalage = p("timeZoneName").replace("GMT", "") || "+00:00";
-  return `${p("year")}-${p("month")}-${p("day")}T${p("hour")}:${p("minute")}:${p("second")}${decalage}`;
+  const partie = (type: Intl.DateTimeFormatPartTypes): string => parties.find((x) => x.type === type)?.value ?? "";
+  const decalage = partie("timeZoneName").replace("GMT", "") || "+00:00";
+  return `${partie("year")}-${partie("month")}-${partie("day")}T${partie("hour")}:${partie("minute")}:${partie("second")}${decalage}`;
 }
+
+/** au-delà de 512 Ko, le journal est renommé en « .1 » (l'ancien « .1 » est remplacé) et un nouveau commence */
+const TAILLE_JOURNAL_MAX = 512 * 1024;
 
 async function ecrire(fichierJournal: string, headers: Headers, niveau: string, msg: string): Promise<void> {
   try {
@@ -31,7 +34,7 @@ async function ecrire(fichierJournal: string, headers: Headers, niveau: string, 
     const fichier = path.join(dossier, fichierJournal);
     const ligne = `${dateParis(new Date())} [${niveau}] ip=${await ipHash(headers)} ${msg.replace(/[\x00-\x1F\x7F]+/g, " ")}\n`;
     try {
-      if ((await stat(fichier)).size > 524288) await rename(fichier, fichier + ".1");
+      if ((await stat(fichier)).size > TAILLE_JOURNAL_MAX) await rename(fichier, fichier + ".1");
     } catch {
       /* pas encore de journal : rien à faire tourner */
     }

@@ -85,7 +85,9 @@ export async function supprimerMedia(id: string): Promise<void> {
   });
 }
 
-/* ---------- images du site (dossier public/img) ---------- */
+/* ---------- images du site (dossier public/img) ----------
+   Les chemins ci-dessous ne sont connus qu'à l'exécution : le commentaire « turbopackIgnore » empêche le build de copier
+   tout le projet (sources, données) dans la sortie serveur. public/ y est copié à part (script postbuild). */
 
 function dossiersImagesSite(): string[] {
   const cwd = process.cwd();
@@ -96,7 +98,7 @@ function dossiersImagesSite(): string[] {
 async function dossierImagesSite(): Promise<string | null> {
   for (const d of dossiersImagesSite()) {
     try {
-      if ((await stat(d)).isDirectory()) return d;
+      if ((await stat(/*turbopackIgnore: true*/ d)).isDirectory()) return d;
     } catch {
       /* essai suivant */
     }
@@ -108,7 +110,7 @@ async function dossierImagesSite(): Promise<string | null> {
 export async function imagesDuSite(): Promise<{ src: string; nom: string }[]> {
   const dossier = await dossierImagesSite();
   if (dossier === null) return [];
-  const noms = await readdir(dossier);
+  const noms = await readdir(/*turbopackIgnore: true*/ dossier);
   const tous = new Set(noms);
   return noms
     .filter((n) => /\.(webp|jpe?g|png|gif)$/i.test(n) && !/^(favicon|apple-touch)/i.test(n))
@@ -125,7 +127,7 @@ export async function lireOctetsImage(src: string): Promise<Buffer | null> {
     if (id !== null) return await readFile(path.join(dossierMedias(), id + ".webp"));
     const dossier = await dossierImagesSite();
     if (dossier === null) return null;
-    return await readFile(path.join(dossier, src.slice("/img/".length)));
+    return await readFile(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ dossier, src.slice("/img/".length)));
   } catch {
     return null;
   }
@@ -138,7 +140,7 @@ export async function existeImage(src: string): Promise<boolean> {
   try {
     if (id !== null) return (await stat(path.join(dossierMedias(), id + ".webp"))).isFile();
     const dossier = await dossierImagesSite();
-    return dossier !== null && (await stat(path.join(dossier, src.slice("/img/".length)))).isFile();
+    return dossier !== null && (await stat(/*turbopackIgnore: true*/ path.join(/*turbopackIgnore: true*/ dossier, src.slice("/img/".length)))).isFile();
   } catch {
     return false;
   }

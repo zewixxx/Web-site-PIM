@@ -8,18 +8,25 @@ import { config } from "./config";
 
 let secretMemo: Promise<string> | null = null;
 
+/** clé secrète : CONTACT_SECRET d'au moins 32 caractères, sinon clé générée (32 octets, soit 64 caractères hexadécimaux) */
+const SECRET_LONGUEUR_MIN = 32;
+const CLE_GENEREE_OCTETS = 32;
+const CLE_GENEREE_LONGUEUR = CLE_GENEREE_OCTETS * 2;
+/** empreinte d'adresse IP : 16 caractères hexadécimaux (64 bits) suffisent à distinguer les visiteurs sans les identifier */
+const EMPREINTE_IP_LONGUEUR = 16;
+
 async function chargerSecret(): Promise<string> {
   const cfg = config();
-  if (cfg.secret.length >= 32) return cfg.secret;
+  if (cfg.secret.length >= SECRET_LONGUEUR_MIN) return cfg.secret;
   await mkdir(cfg.dossierDonnees, { recursive: true, mode: 0o700 });
   const fichier = path.join(cfg.dossierDonnees, "cle-secrete.key");
   try {
-    const k = (await readFile(fichier, "utf8")).trim();
-    if (k.length >= 64) return k;
+    const cle = (await readFile(fichier, "utf8")).trim();
+    if (cle.length >= CLE_GENEREE_LONGUEUR) return cle;
   } catch {
     /* pas encore de clé */
   }
-  const nouvelle = randomBytes(32).toString("hex");
+  const nouvelle = randomBytes(CLE_GENEREE_OCTETS).toString("hex");
   await writeFile(fichier, nouvelle, { mode: 0o600 });
   return nouvelle;
 }
@@ -51,9 +58,9 @@ export async function signer(donnees: string): Promise<string> {
 
 /** Comparaison à temps constant. */
 export function egal(a: string, b: string): boolean {
-  const x = Buffer.from(a);
-  const y = Buffer.from(b);
-  return x.length === y.length && timingSafeEqual(x, y);
+  const octetsA = Buffer.from(a);
+  const octetsB = Buffer.from(b);
+  return octetsA.length === octetsB.length && timingSafeEqual(octetsA, octetsB);
 }
 
 /** Adresse du visiteur. Derrière nginx, X-Real-IP = $remote_addr (posé par nginx, écrase la valeur du client).
@@ -69,7 +76,7 @@ export function ip(headers: Headers): string {
 /** L'adresse IP n'est jamais stockée en clair (RGPD) : empreinte tronquée. */
 export async function ipHash(headers: Headers): Promise<string> {
   try {
-    return createHmac("sha256", await secret()).update(ip(headers)).digest("hex").slice(0, 16);
+    return createHmac("sha256", await secret()).update(ip(headers)).digest("hex").slice(0, EMPREINTE_IP_LONGUEUR);
   } catch {
     return "inconnue";
   }
@@ -95,8 +102,8 @@ export function controleOrigine(request: Request, hotes: string[] = config().hot
   const origine = request.headers.get("origin") ?? request.headers.get("referer") ?? "";
   let hote = "";
   try {
-    const u = new URL(origine);
-    hote = u.hostname.toLowerCase() + (u.port ? ":" + u.port : "");
+    const adresse = new URL(origine);
+    hote = adresse.hostname.toLowerCase() + (adresse.port ? ":" + adresse.port : "");
   } catch {
     hote = "";
   }

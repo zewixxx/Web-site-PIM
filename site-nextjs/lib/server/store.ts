@@ -18,18 +18,22 @@ const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** État lu, {} s'il n'existe pas encore. Un fichier verrouillé (antivirus, synchronisation) est relu quelques fois ;
  *  un fichier illisible ou abîmé lève une erreur : il n'est jamais réécrit vide (sessions et compteurs d'échecs gardés). */
+/** fichier momentanément verrouillé (antivirus, synchronisation) : jusqu'à 5 nouveaux essais, après 40, 80, 120… ms */
+const ESSAIS_LECTURE = 5;
+const ATTENTE_ENTRE_ESSAIS_MS = 40;
+
 async function lire(fichier: string): Promise<Etat> {
   for (let essai = 0; ; essai++) {
     try {
       const brut = await readFile(fichier, "utf8");
-      const d: unknown = JSON.parse(brut || "{}");
-      if (typeof d !== "object" || d === null || Array.isArray(d)) throw new Error("État illisible : " + path.basename(fichier));
-      return d as Etat;
+      const donnees: unknown = JSON.parse(brut || "{}");
+      if (typeof donnees !== "object" || donnees === null || Array.isArray(donnees)) throw new Error("État illisible : " + path.basename(fichier));
+      return donnees as Etat;
     } catch (e) {
       const code = (e as NodeJS.ErrnoException).code;
       if (code === "ENOENT") return {};
-      if ((code === "EBUSY" || code === "EPERM" || code === "EACCES" || e instanceof SyntaxError) && essai < 5) {
-        await pause(40 * (essai + 1));
+      if ((code === "EBUSY" || code === "EPERM" || code === "EACCES" || e instanceof SyntaxError) && essai < ESSAIS_LECTURE) {
+        await pause(ATTENTE_ENTRE_ESSAIS_MS * (essai + 1));
         continue;
       }
       throw e;

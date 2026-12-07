@@ -37,13 +37,14 @@ export function texteMultiligne(v: string): string {
 /** Téléphone (obligatoire) : même règle que le navigateur (lib/client/contact.ts, telValide) */
 export function telValide(tel: string): boolean {
   if (!/^\+?[0-9 .()/-]{8,29}$/.test(tel)) return false;
-  let ch = tel.replace(/\D/g, "");
-  if (tel.charAt(0) === "+" || ch.startsWith("00")) {
-    if (ch.startsWith("00")) ch = ch.slice(2);
-    return /^[1-9][0-9]{7,14}$/.test(ch);
+  /** chiffres seuls du numéro */
+  let chiffres = tel.replace(/\D/g, "");
+  if (tel.charAt(0) === "+" || chiffres.startsWith("00")) {
+    if (chiffres.startsWith("00")) chiffres = chiffres.slice(2);
+    return /^[1-9][0-9]{7,14}$/.test(chiffres);
   }
-  if (ch !== "" && ch.charAt(0) === "0") return ch.length === 10 && ch.charAt(1) !== "0";
-  return ch.length >= 8 && ch.length <= 15;
+  if (chiffres !== "" && chiffres.charAt(0) === "0") return chiffres.length === 10 && chiffres.charAt(1) !== "0";
+  return chiffres.length >= 8 && chiffres.length <= 15;
 }
 
 const chaine = z.string().refine((v) => v.isWellFormed());
@@ -91,7 +92,7 @@ export type Resultat = { ok: true; demande: Demande } | { ok: false; champ: keyo
 
 /** Valide champ par champ ; valeurs absentes : name/email/message → erreur, company/tel → "", world → "autre". */
 export function valider(champs: Record<string, string>, maxLiens: number): Resultat {
-  const s = schemas(maxLiens);
+  const regles = schemas(maxLiens);
   const valeurs: Record<keyof Demande, string | undefined> = {
     name: champs.name,
     company: champs.company ?? "",
@@ -103,9 +104,9 @@ export function valider(champs: Record<string, string>, maxLiens: number): Resul
   const ordre: (keyof Demande)[] = ["name", "company", "email", "tel", "world", "message"];
   const sortie: Partial<Demande> = {};
   for (const champ of ordre) {
-    const r = s[champ].safeParse(valeurs[champ]);
-    if (!r.success) {
-      const premier = r.error.issues[0];
+    const resultat = regles[champ].safeParse(valeurs[champ]);
+    if (!resultat.success) {
+      const premier = resultat.error.issues[0];
       const message =
         premier && premier.code === "custom" && premier.message && !premier.message.startsWith("Invalid")
           ? premier.message
@@ -115,7 +116,7 @@ export function valider(champs: Record<string, string>, maxLiens: number): Resul
       if (message.startsWith("Le message ne doit pas contenir")) spam = "balises dans le message";
       return { ok: false, champ, message, spam };
     }
-    Object.assign(sortie, { [champ]: r.data });
+    Object.assign(sortie, { [champ]: resultat.data });
   }
   return { ok: true, demande: sortie as Demande };
 }

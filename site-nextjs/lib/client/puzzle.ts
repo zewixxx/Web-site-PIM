@@ -1,130 +1,156 @@
 import type { Portee } from "./portee";
 
-/* Puzzle anti-robot : glisser (souris, doigt, stylet) ou clavier ; images fabriquées par le serveur
-   (route /contact-envoi.php?captcha=1). Le serveur garde la position de la pièce, vérifie la position
-   et le geste, puis délivre un laissez-passer à usage unique. */
+/* Puzzle anti-robot (fenêtre « Vérifiez pour continuer ») : glisser la pièce à la souris, au doigt, au stylet ou au clavier.
+   Les images sont fabriquées par le serveur (route /contact-envoi.php?captcha=1) : il garde la vraie position de la pièce,
+   vérifie la position et le geste, puis délivre un laissez-passer à usage unique (`api.pass`).
+   Coordonnées échangées avec le serveur : en « unités logiques » de l'image (largeur `defi.largeur`, 640 par défaut). */
 
 export type EtatPuzzle = "chargement" | "pret" | "verif" | "reussi" | "erreur" | "inactif";
 
 export interface Puzzle {
+  /** laissez-passer délivré par le serveur après une vérification réussie ("" sinon) */
   pass: string;
   charger(): Promise<void>;
-  etat(nom: EtatPuzzle, txt?: string, fnReessayer?: () => void): void;
+  etat(nom: EtatPuzzle, texte?: string, reessayer?: () => void): void;
   focus(): void;
   badgeApercu(): void;
 }
 
+export interface OptionsPuzzle {
+  /** appelé quand la pièce est bien placée (le laissez-passer est alors dans `pass`) */
+  surReussite?: () => void;
+}
+
+/** Défi envoyé par le serveur (noms des champs : ceux de l'échange JSON). */
 interface Defi {
   id: string;
-  w: number;
-  h: number;
-  pw: number;
-  y: number;
+  /** largeur et hauteur de l'image, en unités logiques */
+  largeur: number;
+  hauteur: number;
+  /** largeur de la pièce et position verticale de son haut, en unités logiques */
+  largeurPiece: number;
+  hautPiece: number;
 }
 
-interface DefiServeur extends Defi {
-  fond: string;
-  piece: string;
-}
+/** Point du geste : [temps en ms depuis le début du geste, position de la pièce en unités logiques] */
+type PointDuGeste = [number, number];
 
-type Point = [number, number];
+/* ---------- réglages ---------- */
+const LARGEUR_LOGIQUE_PAR_DEFAUT = 640;
+/** au-delà, on retire des points au milieu du geste (le début et la fin comptent pour le serveur) */
+const POINTS_DU_GESTE_MAX = 500;
+/** en dessous de ce déplacement (unités logiques), un relâchement est un simple clic : rien à vérifier */
+const DEPLACEMENT_MINIMUM = 2;
+/** pas du clavier, en unités logiques : flèche, Maj + flèche, Page préc./suiv. */
+const PAS_FLECHE = 2;
+const PAS_FLECHE_MAJ = 10;
+const PAS_PAGE = 40;
+/** durées des animations (ms) : secousse d'un essai raté, retour de la pièce au départ (cf. style.css .pz-rate / .pz-retour) */
+const DUREE_SECOUSSE = 520;
+const DUREE_RETOUR = 480;
+
+const arrondiDixieme = (v: number): number => Math.round(v * 10) / 10;
 
 function objet(v: unknown): Record<string, unknown> {
   return typeof v === "object" && v !== null ? (v as Record<string, unknown>) : {};
 }
 
-function lireDefi(v: unknown): DefiServeur | null {
-  const d = objet(v);
-  const { id, w, h, pw, y, fond, piece } = d;
-  if (
-    typeof id === "string" &&
-    typeof w === "number" &&
-    typeof h === "number" &&
-    typeof pw === "number" &&
-    typeof y === "number" &&
-    typeof fond === "string" &&
-    typeof piece === "string"
-  ) {
-    return { id, w, h, pw, y, fond, piece };
+/** Lit la réponse du serveur : { id, w, h, pw, y, fond, piece } (w/h/pw/y en unités logiques). */
+function lireDefi(v: unknown): (Defi & { imageFond: string; imagePiece: string }) | null {
+  const { id, w, h, pw, y, fond, piece } = objet(v);
+  if (typeof id === "string" && typeof w === "number" && typeof h === "number" && typeof pw === "number" && typeof y === "number" && typeof fond === "string" && typeof piece === "string") {
+    return { id, largeur: w, hauteur: h, largeurPiece: pw, hautPiece: y, imageFond: fond, imagePiece: piece };
   }
   return null;
 }
 
-function requis<T extends Element>(zone: Element, sel: string, type: { new (): T }): T | null {
-  const el = zone.querySelector(sel);
+function element<T extends Element>(zone: Element, selecteur: string, type: { new (): T }): T | null {
+  const el = zone.querySelector(selecteur);
   return el instanceof type ? el : null;
 }
 
-export function creerPuzzle(zone: HTMLElement, action: string, portee: Portee): Puzzle | null {
+export function creerPuzzle(zone: HTMLElement, action: string, portee: Portee, options: OptionsPuzzle = {}): Puzzle | null {
   const { signal } = portee;
-  const scene = requis(zone, ".pz-scene", HTMLElement);
-  const fond = requis(zone, ".pz-fond", HTMLImageElement);
-  const piece = requis(zone, ".pz-piece", HTMLImageElement);
-  const texte = requis(zone, ".pz-texte", HTMLElement);
-  const reessayer = requis(zone, ".pz-reessayer", HTMLButtonElement);
-  const recharger = requis(zone, ".pz-recharger", HTMLButtonElement);
-  const piste = requis(zone, ".pz-piste", HTMLElement);
-  const poignee = requis(zone, ".pz-poignee", HTMLElement);
-  const remplissage = requis(zone, ".pz-remplissage", HTMLElement);
-  const msg = requis(zone, ".pz-msg", HTMLElement);
-  if (!scene || !fond || !piece || !texte || !reessayer || !recharger || !piste || !poignee || !remplissage || !msg) return null;
+  const scene = element(zone, ".pz-scene", HTMLElement);
+  const imageFond = element(zone, ".pz-fond", HTMLImageElement);
+  const piece = element(zone, ".pz-piece", HTMLImageElement);
+  const texteEtat = element(zone, ".pz-texte", HTMLElement);
+  const boutonReessayer = element(zone, ".pz-reessayer", HTMLButtonElement);
+  const boutonNouvelleImage = element(zone, ".pz-recharger", HTMLButtonElement);
+  const piste = element(zone, ".pz-piste", HTMLElement);
+  const poignee = element(zone, ".pz-poignee", HTMLElement);
+  const remplissage = element(zone, ".pz-remplissage", HTMLElement);
+  const message = element(zone, ".pz-msg", HTMLElement);
+  const identifiant = element(zone, ".pz-id", HTMLElement);
+  const signaler = element(zone, ".pz-signaler", HTMLAnchorElement);
+  if (!scene || !imageFond || !piece || !texteEtat || !boutonReessayer || !boutonNouvelleImage || !piste || !poignee || !remplissage || !message) return null;
+  const adresseSignalement = signaler?.getAttribute("href") ?? "";
 
   let defi: Defi | null = null;
-  let pos = 0;
-  let max = 1;
-  let trace: Point[] = [];
-  let t0 = 0;
-  let glisse: { x: number; depart: number; ratio: number; id: number } | null = null;
-  let rafPrevu = false;
-  let generation = 0;
-  let rappel: (() => void) | null = null;
-  let modeClavier = false;
+  /** position horizontale de la pièce (unités logiques), de 0 à `positionMax` */
+  let position = 0;
+  let positionMax = 1;
+  let geste: PointDuGeste[] = [];
+  let debutGeste = 0;
+  let glissement: { xDepart: number; positionDepart: number; unitesParPixel: number; pointeur: number } | null = null;
+  let dessinPrevu = false;
+  /** numéro du chargement en cours : une réponse d'un chargement plus ancien est ignorée */
+  let chargementEnCours = 0;
+  let siReessayer: (() => void) | null = null;
+  let gesteAuClavier = false;
 
-  function etat(nom: EtatPuzzle, txt?: string, fnReessayer?: () => void): void {
+  const etatActuel = (): string | null => zone.getAttribute("data-etat");
+
+  function etat(nom: EtatPuzzle, texte?: string, reessayer?: () => void): void {
     zone.setAttribute("data-etat", nom);
-    if (txt && texte) texte.textContent = txt;
-    rappel = fnReessayer ?? null;
-    if (reessayer) reessayer.hidden = !fnReessayer;
+    if (texte && texteEtat) texteEtat.textContent = texte;
+    siReessayer = reessayer ?? null;
+    if (boutonReessayer) boutonReessayer.hidden = !reessayer;
     const jouable = nom === "pret";
     poignee?.setAttribute("tabindex", jouable ? "0" : "-1");
     poignee?.setAttribute("aria-disabled", jouable ? "false" : "true");
-    if (recharger) recharger.disabled = !(nom === "pret" || nom === "reussi" || nom === "erreur");
+    if (boutonNouvelleImage) boutonNouvelleImage.disabled = !(nom === "pret" || nom === "reussi" || nom === "erreur");
+    if (nom === "reussi") options.surReussite?.();
   }
-  function info(t: string): void {
-    if (!msg) return;
-    msg.textContent = t;
-    msg.hidden = !t;
+  function afficherMessage(texte: string): void {
+    if (!message) return;
+    message.textContent = texte;
+    message.hidden = !texte;
   }
-  function defiW(): number {
-    return defi ? defi.w : 640;
+  function afficherIdentifiant(id: string): void {
+    if (identifiant) identifiant.textContent = id;
+    /* le signalement d'un problème cite l'identifiant de l'image */
+    if (signaler && adresseSignalement) signaler.href = adresseSignalement + (id ? encodeURIComponent(" (" + id + ")") : "");
   }
-  /* position courante → pièce + poignée (une fois par image affichée) */
+  const largeurLogique = (): number => defi?.largeur ?? LARGEUR_LOGIQUE_PAR_DEFAUT;
+  /** distance (px) que la poignée peut parcourir dans la piste */
+  const coursePoignee = (): number => (piste && poignee ? piste.clientWidth - poignee.offsetWidth : 0);
+
+  /* position courante -> pièce + poignée (une fois par image affichée) */
   function dessiner(): void {
-    rafPrevu = false;
+    dessinPrevu = false;
     if (!scene || !piste || !poignee || !piece || !remplissage) return;
-    const largeur = scene.clientWidth;
-    const course = piste.clientWidth - poignee.offsetWidth - 6;
-    const r = max > 0 ? pos / max : 0;
-    piece.style.setProperty("--pz-x", ((pos * largeur) / defiW()).toFixed(2) + "px");
-    poignee.style.setProperty("--pz-h", (r * course).toFixed(2) + "px");
-    remplissage.style.width = (r * course + poignee.offsetWidth / 2 + 3).toFixed(1) + "px";
-    poignee.setAttribute("aria-valuenow", String(Math.round(r * 100)));
+    const course = coursePoignee();
+    const avancement = positionMax > 0 ? position / positionMax : 0;
+    piece.style.setProperty("--pz-x", ((position * scene.clientWidth) / largeurLogique()).toFixed(2) + "px");
+    poignee.style.setProperty("--pz-h", (avancement * course).toFixed(2) + "px");
+    remplissage.style.width = (avancement * course + poignee.offsetWidth / 2).toFixed(1) + "px";
+    poignee.setAttribute("aria-valuenow", String(Math.round(avancement * 100)));
   }
-  function planifier(): void {
-    if (!rafPrevu) {
-      rafPrevu = true;
+  function planifierDessin(): void {
+    if (!dessinPrevu) {
+      dessinPrevu = true;
       portee.image(dessiner);
     }
   }
   function placerPiece(d: Defi): void {
     if (!piece) return;
-    piece.style.width = (d.pw / d.w) * 100 + "%";
-    piece.style.top = (d.y / d.h) * 100 + "%";
+    piece.style.width = (d.largeurPiece / d.largeur) * 100 + "%";
+    piece.style.top = (d.hautPiece / d.hauteur) * 100 + "%";
   }
-  function noter(): void {
-    const t = Math.round((performance.now() - t0) * 10) / 10;
-    trace.push([t, Math.round(pos * 10) / 10]);
-    if (trace.length > 500) trace.splice(1, 2); /* garde le début et la fin */
+  function noterPoint(): void {
+    geste.push([arrondiDixieme(performance.now() - debutGeste), arrondiDixieme(position)]);
+    if (geste.length > POINTS_DU_GESTE_MAX) geste.splice(1, 2);
   }
   function chargerImage(el: HTMLImageElement, src: string): Promise<void> {
     return new Promise((ok, ko) => {
@@ -133,39 +159,47 @@ export function creerPuzzle(zone: HTMLElement, action: string, portee: Portee): 
       el.src = src;
     });
   }
+  function revenirAuDepart(): void {
+    zone.classList.add("pz-retour");
+    position = 0;
+    dessiner();
+    portee.plusTard(() => zone.classList.remove("pz-retour", "pz-bouge"), DUREE_RETOUR);
+  }
 
-  async function chargerBase(): Promise<void> {
-    const g = ++generation;
+  async function chargerDefi(): Promise<void> {
+    const numero = ++chargementEnCours;
     api.pass = "";
     defi = null;
-    pos = 0;
-    info("");
+    position = 0;
+    afficherMessage("");
+    afficherIdentifiant("");
     zone.classList.remove("pz-rate", "pz-bouge", "pz-glisse", "pz-retour");
     etat("chargement", "Chargement du puzzle…");
     try {
-      const r = await fetch(action + "?captcha=1", { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" }, signal });
+      const reponse = await fetch(action + "?captcha=1", { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" }, signal });
       let brut: unknown = {};
       try {
-        brut = await r.json();
+        brut = await reponse.json();
       } catch {
         brut = {};
       }
-      const o = objet(brut);
-      const d = lireDefi(brut);
-      if (!r.ok || o.ok !== true || !d) throw new Error(typeof o.message === "string" ? o.message : "");
-      if (!fond || !piece) return;
-      await Promise.all([chargerImage(fond, d.fond), chargerImage(piece, d.piece)]);
-      if (g !== generation || signal.aborted) return;
-      defi = { id: d.id, w: d.w, h: d.h, pw: d.pw, y: d.y };
-      max = d.w - d.pw;
-      fond.hidden = false;
+      const corps = objet(brut);
+      const recu = lireDefi(brut);
+      if (!reponse.ok || corps.ok !== true || !recu) throw new Error(typeof corps.message === "string" ? corps.message : "");
+      if (!imageFond || !piece) return;
+      await Promise.all([chargerImage(imageFond, recu.imageFond), chargerImage(piece, recu.imagePiece)]);
+      if (numero !== chargementEnCours || signal.aborted) return;
+      defi = { id: recu.id, largeur: recu.largeur, hauteur: recu.hauteur, largeurPiece: recu.largeurPiece, hautPiece: recu.hautPiece };
+      positionMax = defi.largeur - defi.largeurPiece;
+      imageFond.hidden = false;
       piece.hidden = false;
       placerPiece(defi);
+      afficherIdentifiant(defi.id);
       dessiner();
       etat("pret");
     } catch (e) {
-      if (g !== generation || signal.aborted) return;
-      if (fond) fond.hidden = true;
+      if (numero !== chargementEnCours || signal.aborted) return;
+      if (imageFond) imageFond.hidden = true;
       if (piece) piece.hidden = true;
       etat("erreur", (e instanceof Error && e.message) || "Le puzzle n’a pas pu se charger.", () => {
         void api.charger();
@@ -176,86 +210,83 @@ export function creerPuzzle(zone: HTMLElement, action: string, portee: Portee): 
   const api: Puzzle = {
     pass: "",
     charger() {
-      trace = [];
-      modeClavier = false;
-      return chargerBase();
+      geste = [];
+      gesteAuClavier = false;
+      return chargerDefi();
     },
     etat,
     focus() {
-      if (zone.getAttribute("data-etat") === "pret") poignee?.focus();
-      zone.scrollIntoView({ block: "center" });
+      if (etatActuel() === "pret") poignee?.focus();
     },
     badgeApercu() {
       const titre = zone.querySelector(".pz-titre");
       if (!titre || titre.querySelector(".pz-badge")) return;
-      const b = document.createElement("span");
-      b.className = "pz-badge";
-      b.textContent = "Aperçu local";
-      b.title = "Aperçu sur ce poste : les messages sont enregistrés dans data/boite-test, aucun e-mail n’est envoyé.";
-      titre.appendChild(b);
+      const badge = document.createElement("span");
+      badge.className = "pz-badge";
+      badge.textContent = "Aperçu local";
+      badge.title = "Aperçu sur ce poste : les messages sont enregistrés dans data/boite-test, aucun e-mail n’est envoyé.";
+      titre.appendChild(badge);
     },
   };
 
-  function echec(nouveau: boolean): void {
+  /** Essai raté : la pièce tremble puis revient au départ (ou une nouvelle image si le serveur le demande). */
+  function essaiRate(nouvelleImage: boolean): void {
     zone.classList.add("pz-rate");
     portee.plusTard(() => {
       zone.classList.remove("pz-rate");
-      if (nouveau) {
+      if (nouvelleImage) {
         void api.charger();
         return;
       }
-      zone.classList.add("pz-retour");
-      pos = 0;
-      dessiner();
-      portee.plusTard(() => zone.classList.remove("pz-retour", "pz-bouge"), 480);
+      revenirAuDepart();
       etat("pret");
-    }, 520);
+    }, DUREE_SECOUSSE);
   }
 
   async function verifier(mode: "pointeur" | "clavier"): Promise<void> {
-    if (!defi || zone.getAttribute("data-etat") !== "pret") return;
-    noter();
+    if (!defi || etatActuel() !== "pret") return;
+    noterPoint();
     etat("verif");
-    const d = new FormData();
-    d.append("id", defi.id);
-    d.append("x", String(Math.round(pos * 10) / 10));
-    d.append("mode", mode);
-    d.append("trace", JSON.stringify(trace));
-    const g = generation;
+    const donnees = new FormData();
+    donnees.append("id", defi.id);
+    donnees.append("x", String(arrondiDixieme(position)));
+    donnees.append("mode", mode);
+    donnees.append("trace", JSON.stringify(geste));
+    const numero = chargementEnCours;
     try {
-      const r = await fetch(action + "?captcha=1", {
+      const reponse = await fetch(action + "?captcha=1", {
         method: "POST",
-        body: d,
+        body: donnees,
         credentials: "same-origin",
         headers: { "X-Requested-With": "fetch", Accept: "application/json" },
         signal,
       });
-      const rep = objet(await r.json());
-      if (g !== generation || signal.aborted) return;
-      if (rep.ok === true && typeof rep.pass === "string" && rep.pass) {
-        api.pass = rep.pass;
-        info("");
+      const corps = objet(await reponse.json());
+      if (numero !== chargementEnCours || signal.aborted) return;
+      if (corps.ok === true && typeof corps.pass === "string" && corps.pass) {
+        api.pass = corps.pass;
+        afficherMessage("");
         etat("reussi");
         return;
       }
-      info(typeof rep.message === "string" && rep.message ? rep.message : "Pas tout à fait : réessayez.");
-      echec(rep.nouveau === true);
+      afficherMessage(typeof corps.message === "string" && corps.message ? corps.message : "Pas tout à fait : réessayez.");
+      essaiRate(corps.nouveau === true);
     } catch {
-      if (g !== generation || signal.aborted) return;
-      info("La vérification n’a pas pu aboutir. Vérifiez votre connexion puis réessayez.");
-      echec(false);
+      if (numero !== chargementEnCours || signal.aborted) return;
+      afficherMessage("La vérification n’a pas pu aboutir. Vérifiez votre connexion puis réessayez.");
+      essaiRate(false);
     }
   }
 
   /* Glisser : poignée ou pièce, souris / doigt / stylet (Pointer Events) */
-  function debut(e: PointerEvent): void {
-    if (zone.getAttribute("data-etat") !== "pret" || e.button > 0) return;
+  function commencerGlissement(e: PointerEvent): void {
+    if (etatActuel() !== "pret" || e.button > 0) return;
     if (!scene || !piste || !poignee) return;
     e.preventDefault();
     const cible = e.currentTarget;
-    const surPiece = cible === piece;
-    const course = surPiece ? (scene.clientWidth * max) / defiW() : piste.clientWidth - poignee.offsetWidth - 6;
-    glisse = { x: e.clientX, depart: pos, ratio: course > 0 ? max / course : 0, id: e.pointerId };
+    /* la pièce suit le doigt sur la photo ; la poignée parcourt la piste : pas la même échelle */
+    const coursePixels = cible === piece ? (scene.clientWidth * positionMax) / largeurLogique() : coursePoignee();
+    glissement = { xDepart: e.clientX, positionDepart: position, unitesParPixel: coursePixels > 0 ? positionMax / coursePixels : 0, pointeur: e.pointerId };
     if (cible instanceof Element) {
       try {
         cible.setPointerCapture(e.pointerId);
@@ -263,93 +294,90 @@ export function creerPuzzle(zone: HTMLElement, action: string, portee: Portee): 
         /* capture refusée par le navigateur : le geste continue sans elle */
       }
     }
-    if (!trace.length || modeClavier) {
-      trace = [];
-      t0 = performance.now();
-      modeClavier = false;
+    if (!geste.length || gesteAuClavier) {
+      geste = [];
+      debutGeste = performance.now();
+      gesteAuClavier = false;
     }
     zone.classList.add("pz-glisse", "pz-bouge");
-    info("");
-    noter();
+    afficherMessage("");
+    noterPoint();
   }
-  function mouvement(e: PointerEvent): void {
-    const gl = glisse;
-    if (!gl || e.pointerId !== gl.id) return;
-    let evts: PointerEvent[] = typeof e.getCoalescedEvents === "function" ? e.getCoalescedEvents() : [];
-    if (!evts.length) evts = [e];
-    evts.forEach((ev) => {
-      pos = Math.max(0, Math.min(max, gl.depart + (ev.clientX - gl.x) * gl.ratio));
-      noter();
+  function suivreGlissement(e: PointerEvent): void {
+    const g = glissement;
+    if (!g || e.pointerId !== g.pointeur) return;
+    let evenements: PointerEvent[] = typeof e.getCoalescedEvents === "function" ? e.getCoalescedEvents() : [];
+    if (!evenements.length) evenements = [e];
+    evenements.forEach((ev) => {
+      position = Math.max(0, Math.min(positionMax, g.positionDepart + (ev.clientX - g.xDepart) * g.unitesParPixel));
+      noterPoint();
     });
-    planifier();
+    planifierDessin();
   }
-  function fin(e: PointerEvent): void {
-    if (!glisse || e.pointerId !== glisse.id) return;
-    glisse = null;
+  function terminerGlissement(e: PointerEvent): void {
+    if (!glissement || e.pointerId !== glissement.pointeur) return;
+    glissement = null;
     zone.classList.remove("pz-glisse");
     if (e.type === "pointercancel") {
       /* geste interrompu (défilement, appel…) : retour au départ, sans essai perdu */
-      zone.classList.add("pz-retour");
-      pos = 0;
-      dessiner();
-      trace = [];
-      portee.plusTard(() => zone.classList.remove("pz-retour", "pz-bouge"), 480);
+      revenirAuDepart();
+      geste = [];
       return;
     }
-    if (pos < 2) {
-      /* simple clic : rien à vérifier */
-      pos = 0;
+    if (position < DEPLACEMENT_MINIMUM) {
+      position = 0;
       dessiner();
       zone.classList.remove("pz-bouge");
-      trace = [];
+      geste = [];
       return;
     }
     void verifier("pointeur");
   }
   [poignee, piece].forEach((el) => {
-    el.addEventListener("pointerdown", debut, { signal });
-    el.addEventListener("pointermove", mouvement, { signal });
-    el.addEventListener("pointerup", fin, { signal });
-    el.addEventListener("pointercancel", fin, { signal });
+    el.addEventListener("pointerdown", commencerGlissement, { signal });
+    el.addEventListener("pointermove", suivreGlissement, { signal });
+    el.addEventListener("pointerup", terminerGlissement, { signal });
+    el.addEventListener("pointercancel", terminerGlissement, { signal });
     el.addEventListener("dragstart", (e) => e.preventDefault(), { signal });
   });
-  /* Clavier : flèches (Maj : pas de 10), Origine / Fin, Entrée ou Espace pour valider */
+
+  /* Clavier : flèches (Maj : grand pas), Page préc./suiv., Origine / Fin, Entrée ou Espace pour valider */
   poignee.addEventListener(
     "keydown",
     (e) => {
-      if (zone.getAttribute("data-etat") !== "pret") return;
-      const pas = e.shiftKey ? 10 : 2;
-      const avant = pos;
-      if (e.key === "ArrowRight" || e.key === "ArrowUp") pos = Math.min(max, pos + pas);
-      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") pos = Math.max(0, pos - pas);
-      else if (e.key === "PageUp") pos = Math.min(max, pos + 40);
-      else if (e.key === "PageDown") pos = Math.max(0, pos - 40);
-      else if (e.key === "Home") pos = 0;
-      else if (e.key === "End") pos = max;
+      if (etatActuel() !== "pret") return;
+      const pas = e.shiftKey ? PAS_FLECHE_MAJ : PAS_FLECHE;
+      const avant = position;
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") position = Math.min(positionMax, position + pas);
+      else if (e.key === "ArrowLeft" || e.key === "ArrowDown") position = Math.max(0, position - pas);
+      else if (e.key === "PageUp") position = Math.min(positionMax, position + PAS_PAGE);
+      else if (e.key === "PageDown") position = Math.max(0, position - PAS_PAGE);
+      else if (e.key === "Home") position = 0;
+      else if (e.key === "End") position = positionMax;
       else if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        if (pos > 0) void verifier("clavier");
+        if (position > 0) void verifier("clavier");
         return;
       } else return;
       e.preventDefault();
-      if (!modeClavier) {
-        trace = [];
-        t0 = performance.now();
-        modeClavier = true;
+      if (!gesteAuClavier) {
+        geste = [];
+        debutGeste = performance.now();
+        gesteAuClavier = true;
       }
-      if (pos !== avant) {
+      if (position !== avant) {
         zone.classList.add("pz-bouge");
-        noter();
-        planifier();
+        noterPoint();
+        planifierDessin();
       }
     },
     { signal },
   );
-  reessayer.addEventListener("click", () => rappel?.(), { signal });
-  recharger.addEventListener(
+  boutonReessayer.addEventListener("click", () => siReessayer?.(), { signal });
+  boutonNouvelleImage.addEventListener(
     "click",
     () => {
-      trace = [];
+      geste = [];
       void api.charger();
     },
     { signal },
@@ -357,13 +385,13 @@ export function creerPuzzle(zone: HTMLElement, action: string, portee: Portee): 
   window.addEventListener(
     "resize",
     () => {
-      if (defi) planifier();
+      if (defi) planifierDessin();
     },
     { signal },
   );
   /* démontage : toute réponse tardive est ignorée */
   signal.addEventListener("abort", () => {
-    generation++;
+    chargementEnCours++;
   });
   return api;
 }

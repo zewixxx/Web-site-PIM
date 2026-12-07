@@ -2,23 +2,42 @@ import type { Portee } from "./portee";
 import { creerPuzzle, type Puzzle } from "./puzzle";
 
 /* Formulaire de contact : jeton anti-robot + captcha « puzzle » auto-hébergé + envoi sécurisé (/contact-envoi.php).
-   Le serveur fabrique l'image et garde la position de la pièce ; il vérifie la position et le geste,
-   puis délivre un laissez-passer à usage unique, envoyé avec le message (champ « captcha »). */
+   Au clic sur « Envoyer », une fenêtre « Vérifiez pour continuer » s'ouvre (puzzle) ; une fois la pièce bien placée,
+   le serveur délivre un laissez-passer à usage unique et le message part tout seul (champ « captcha »). */
 
+/** champs du formulaire envoyés au serveur (le laissez-passer du puzzle est ajouté à part) */
 const CHAMPS = ["jeton", "website", "name", "company", "email", "tel", "world", "message"] as const;
+/** temps laissé pour voir la coche verte avant de fermer la fenêtre et d'envoyer (ms) */
+const DELAI_APRES_REUSSITE = 700;
+
+/** Garde la tabulation dans la fenêtre ouverte (du dernier élément on revient au premier, et inversement). */
+function garderLeFocusDans(fenetre: HTMLElement, e: KeyboardEvent): void {
+  const focusables = [...fenetre.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex="0"]')].filter((el) => !el.hidden && el.offsetParent !== null);
+  if (focusables.length === 0) return;
+  const premier = focusables[0];
+  const dernier = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === premier) {
+    e.preventDefault();
+    dernier.focus();
+  } else if (!e.shiftKey && document.activeElement === dernier) {
+    e.preventDefault();
+    premier.focus();
+  }
+}
 
 /* Téléphone obligatoire : même règle que le serveur (telValide dans lib/server/validation.ts).
    France : 10 chiffres commençant par 0 ; international (+ ou 00) : 8 à 15 chiffres. */
 export function telValide(brut: string): boolean {
-  const v = brut.trim();
-  if (!/^\+?[0-9 .()/-]{8,29}$/.test(v)) return false;
-  let ch = v.replace(/\D/g, "");
-  if (v.charAt(0) === "+" || ch.indexOf("00") === 0) {
-    if (ch.indexOf("00") === 0) ch = ch.slice(2);
-    return /^[1-9][0-9]{7,14}$/.test(ch);
+  const numero = brut.trim();
+  if (!/^\+?[0-9 .()/-]{8,29}$/.test(numero)) return false;
+  /** chiffres seuls du numéro */
+  let chiffres = numero.replace(/\D/g, "");
+  if (numero.charAt(0) === "+" || chiffres.indexOf("00") === 0) {
+    if (chiffres.indexOf("00") === 0) chiffres = chiffres.slice(2);
+    return /^[1-9][0-9]{7,14}$/.test(chiffres);
   }
-  if (ch.charAt(0) === "0") return ch.length === 10 && ch.charAt(1) !== "0";
-  return ch.length >= 8 && ch.length <= 15;
+  if (chiffres.charAt(0) === "0") return chiffres.length === 10 && chiffres.charAt(1) !== "0";
+  return chiffres.length >= 8 && chiffres.length <= 15;
 }
 
 interface Reponse {
@@ -29,11 +48,11 @@ interface Reponse {
 }
 
 function lireReponse(v: unknown, statut: number): Reponse {
-  const o = typeof v === "object" && v !== null ? (v as Record<string, unknown>) : {};
+  const corps = typeof v === "object" && v !== null ? (v as Record<string, unknown>) : {};
   return {
-    ok: o.ok === true,
-    message: typeof o.message === "string" ? o.message : "",
-    champ: typeof o.champ === "string" ? o.champ : "",
+    ok: corps.ok === true,
+    message: typeof corps.message === "string" ? corps.message : "",
+    champ: typeof corps.champ === "string" ? corps.champ : "",
     statut,
   };
 }
@@ -42,26 +61,29 @@ export function initContact(portee: Portee): void {
   const { signal } = portee;
   document.querySelectorAll<HTMLFormElement>("form[data-contact]").forEach((form) => {
     const box = form.parentElement;
+    /** messages de réussite (ok) et d'erreur (ko) au-dessus du formulaire */
     const ok = box?.querySelector<HTMLElement>(".form-ok") ?? null;
     const ko = box?.querySelector<HTMLElement>(".form-err[role=alert]") ?? null;
     const btn = form.querySelector<HTMLButtonElement>("button[type=submit]");
     const jeton = form.querySelector<HTMLInputElement>("input[name=jeton]");
     const zone = form.querySelector<HTMLElement>("[data-captcha]");
+    const fenetre = form.querySelector<HTMLElement>("[data-captcha-fenetre]");
     if (!btn || !jeton) return;
     const action = form.getAttribute("action") ?? "/contact-envoi.php";
     const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-    const pz: Puzzle | null = zone ? creerPuzzle(zone, action, portee) : null;
+    /** puzzle anti-robot de la fenêtre de vérification */
+    const pz: Puzzle | null = zone ? creerPuzzle(zone, action, portee, { surReussite: () => portee.plusTard(envoyerApresVerification, DELAI_APRES_REUSSITE) }) : null;
     let actif = false;
     const telEl = form.elements.namedItem("tel");
     const tel = telEl instanceof HTMLInputElement ? telEl : null;
 
     function telControle(): void {
       if (!tel) return;
-      const v = tel.value.trim();
+      const numero = tel.value.trim();
       tel.setCustomValidity(
-        !v
+        !numero
           ? "Indiquez votre numéro de téléphone, pour que nous puissions vous rappeler."
-          : telValide(v)
+          : telValide(numero)
             ? ""
             : "Numéro non valide : par exemple 03 88 58 62 00, ou +33 3 88 58 62 00 depuis l’étranger.",
       );
@@ -86,32 +108,77 @@ export function initContact(portee: Portee): void {
       telControle();
     }
 
+    /** Message sous le titre du formulaire, sans déplacer la page. */
+    function annoncer(texte: string): void {
+      if (!ko) return;
+      ko.textContent = texte;
+      ko.hidden = false;
+    }
     function inactif(): void {
       actif = false;
       if (btn) btn.disabled = true;
-      if (pz) pz.etat("inactif", local ? "Formulaire actif une fois le site en ligne." : "Formulaire momentanément indisponible. Écrivez-nous ou appelez-nous (ci-dessous).");
+      annoncer(local ? "Formulaire actif une fois le site en ligne." : "Formulaire momentanément indisponible. Écrivez-nous ou appelez-nous (ci-dessous).");
+    }
+
+    /* ---------- fenêtre « Vérifiez pour continuer » ---------- */
+    function fenetreOuverte(): boolean {
+      return fenetre !== null && !fenetre.hidden;
+    }
+    function ouvrirVerification(): void {
+      if (!fenetre || !pz) return;
+      fenetre.hidden = false;
+      document.body.classList.add("pz-ouverte");
+      void pz.charger().then(() => pz.focus());
+      fenetre.querySelector<HTMLElement>(".pz-fermer")?.focus();
+    }
+    function fermerVerification(): void {
+      if (!fenetre || fenetre.hidden) return;
+      fenetre.hidden = true;
+      document.body.classList.remove("pz-ouverte");
+      btn?.focus();
+    }
+    function envoyerApresVerification(): void {
+      if (!fenetreOuverte()) return;
+      fermerVerification();
+      form.requestSubmit();
+    }
+    if (fenetre) {
+      fenetre.addEventListener(
+        "click",
+        (e) => {
+          if (e.target instanceof Element && e.target.closest("[data-fermer]")) fermerVerification();
+        },
+        { signal },
+      );
+      fenetre.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            fermerVerification();
+          } else if (e.key === "Tab") garderLeFocusDans(fenetre, e);
+        },
+        { signal },
+      );
     }
     async function charger(): Promise<void> {
       try {
-        const r = await fetch(action + "?jeton=1", { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" }, signal });
-        if (!r.ok) throw new Error("http");
-        let d: unknown;
+        const reponse = await fetch(action + "?jeton=1", { credentials: "same-origin", cache: "no-store", headers: { Accept: "application/json" }, signal });
+        if (!reponse.ok) throw new Error("http");
+        let brut: unknown;
         try {
-          d = await r.json();
+          brut = await reponse.json();
         } catch {
           throw new Error("pas-api");
         }
-        const o = typeof d === "object" && d !== null ? (d as Record<string, unknown>) : {};
-        if (typeof o.jeton !== "string") throw new Error("pas-api");
+        const corps = typeof brut === "object" && brut !== null ? (brut as Record<string, unknown>) : {};
+        if (typeof corps.jeton !== "string") throw new Error("pas-api");
         if (!jeton) return;
-        jeton.value = o.jeton;
+        jeton.value = corps.jeton;
         if (!actif) {
           actif = true;
           if (btn) btn.disabled = false;
-          if (pz) {
-            if (o.apercu === true) pz.badgeApercu();
-            void pz.charger();
-          }
+          if (pz && corps.apercu === true) pz.badgeApercu();
         }
       } catch (e) {
         if (signal.aborted) return;
@@ -120,10 +187,7 @@ export function initContact(portee: Portee): void {
           inactif();
           return;
         }
-        if (pz && !actif)
-          pz.etat("erreur", "Le formulaire est momentanément indisponible.", () => {
-            void charger();
-          });
+        if (!actif) annoncer("Le formulaire est momentanément indisponible. Réessayez dans un instant, ou écrivez-nous à info@pim-industrie.fr.");
       }
     }
     function erreur(msg: string, champ?: string): void {
@@ -147,6 +211,7 @@ export function initContact(portee: Portee): void {
       (event) => {
         event.preventDefault();
         if (!actif) {
+          if (!local) void charger(); /* nouvel essai d'obtenir un jeton */
           erreur(
             local
               ? "Aperçu sans serveur : le formulaire sera actif une fois le site en ligne."
@@ -154,55 +219,56 @@ export function initContact(portee: Portee): void {
           );
           return;
         }
+        /* pas encore de laissez-passer : on ouvre la vérification ; elle renverra le formulaire une fois réussie */
         if (pz && !pz.pass) {
-          erreur("Faites glisser la pièce du puzzle à sa place, puis renvoyez votre message.");
-          pz.focus();
+          ouvrirVerification();
           return;
         }
         btn.disabled = true;
         const envoi = async (): Promise<Reponse> => {
           const donnees = new FormData();
           const source = new FormData(form);
-          CHAMPS.forEach((n) => {
-            const v = source.get(n);
-            if (v !== null) donnees.append(n, v);
+          CHAMPS.forEach((nom) => {
+            const valeur = source.get(nom);
+            if (valeur !== null) donnees.append(nom, valeur);
           });
           if (pz) donnees.append("captcha", pz.pass);
-          const r = await fetch(action, {
+          const reponse = await fetch(action, {
             method: "POST",
             body: donnees,
             credentials: "same-origin",
             headers: { "X-Requested-With": "fetch", Accept: "application/json" },
             signal,
           });
-          return lireReponse(await r.json(), r.status);
+          return lireReponse(await reponse.json(), reponse.status);
         };
         void (async () => {
           try {
             if (!jeton.value) await charger();
-            const d = await envoi();
-            if (d.ok) {
+            const resultat = await envoi();
+            if (resultat.ok) {
               if (ko) ko.hidden = true;
               if (ok) {
-                if (d.message) ok.textContent = d.message;
+                if (resultat.message) ok.textContent = resultat.message;
                 ok.hidden = false;
                 ok.scrollIntoView({ block: "center" });
               }
               form.reset();
               telControle();
               form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
-              if (pz) void pz.charger(); /* le laissez-passer a servi : nouveau puzzle */
+              if (pz) pz.pass = ""; /* le laissez-passer a servi : nouvelle vérification au prochain envoi */
               jeton.value = "";
               await charger(); /* jeton à usage unique : on en reprend un */
             } else {
-              const champ = d.champ === "captcha" ? "" : d.champ;
-              if (pz && d.champ === "captcha") void pz.charger();
-              if (d.statut === 400 || d.statut === 403) {
+              const champ = resultat.champ === "captcha" ? "" : resultat.champ;
+              /* laissez-passer refusé ou déjà utilisé : il faudra refaire la vérification */
+              if (pz && resultat.champ === "captcha") pz.pass = "";
+              if (resultat.statut === 400 || resultat.statut === 403) {
                 /* jeton expiré ou refusé */
                 jeton.value = "";
                 void charger();
               }
-              erreur(d.message || "Le message n’a pas pu être envoyé. Réessayez ou écrivez à info@pim-industrie.fr.", champ);
+              erreur(resultat.message || "Le message n’a pas pu être envoyé. Réessayez ou écrivez à info@pim-industrie.fr.", champ);
             }
           } catch {
             if (signal.aborted) return;

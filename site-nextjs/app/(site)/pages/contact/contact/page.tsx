@@ -219,16 +219,17 @@ export default function Page() {
                   <label htmlFor="f-msg">Votre message *</label>
                   <textarea id="f-msg" name="message" required minLength={10} maxLength={5000} placeholder="Décrivez la pièce, l’usage, la quantité, ou simplement votre question." />
                 </div>
-                <div className="fld full pz-zone" data-captcha="" data-etat="chargement" role="group" aria-labelledby="pz-titre">
-                  <div className="pz-tete">
-                    <p className="pz-titre" id="pz-titre">Vérification anti-robot{" "}<span aria-hidden="true">*</span></p>
-                    <button className="pz-recharger" type="button" disabled>
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
-                      <span>Nouvelle image</span>
-                    </button>
-                  </div>
-                  <p className="pz-consigne" id="pz-consigne">Faites glisser la pièce jusqu’à son emplacement dans la photo.{" "}<span className="pz-cache">Au clavier : flèches gauche et droite pour déplacer la pièce, puis Entrée pour valider.</span></p>
-                  <div className="pz-cadre">
+                {/* Vérification anti-robot : fenêtre ouverte au clic sur « Envoyer » (lib/client/contact.ts, lib/client/puzzle.ts) */}
+                <div className="pz-fenetre" data-captcha-fenetre="" hidden>
+                  <div className="pz-voile-fenetre" data-fermer="" />
+                  <div className="pz-zone" data-captcha="" data-etat="chargement" role="dialog" aria-modal="true" aria-labelledby="pz-titre" aria-describedby="pz-consigne">
+                    <div className="pz-tete">
+                      <p className="pz-titre" id="pz-titre">Vérifiez pour continuer :</p>
+                      <button className="pz-fermer" type="button" data-fermer="" aria-label="Fermer la vérification">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                      </button>
+                    </div>
+                    <p className="pz-cache" id="pz-consigne">Faites glisser la pièce jusqu’à son emplacement dans la photo. Au clavier : flèches gauche et droite pour déplacer la pièce, puis Entrée pour valider.</p>
                     <div className="pz-scene">
                       <img className="pz-fond" alt="" draggable={false} hidden />{" "}
                       <img className="pz-piece" alt="" draggable={false} hidden />
@@ -239,15 +240,23 @@ export default function Page() {
                     </div>
                     <div className="pz-piste">
                       <div className="pz-remplissage" aria-hidden="true" />
-                      <span className="pz-piste-texte" aria-hidden="true">Faites glisser la poignée</span>
+                      <span className="pz-piste-texte" aria-hidden="true">Faites glisser la pièce du puzzle au bon endroit</span>
                       <div className="pz-poignee" role="slider" tabIndex={-1} aria-label="Position de la pièce du puzzle" aria-describedby="pz-consigne" aria-valuemin={0} aria-valuemax={100} aria-valuenow={0} aria-disabled="true">
-                        <svg className="pz-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13" /><path d="M13 6l6 6-6 6" /></svg>
+                        <svg className="pz-fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h9V5l7 7-7 7v-4.5H4z" /></svg>
                         <svg className="pz-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                       </div>
                     </div>
+                    <p className="pz-msg" role="alert" hidden />
+                    <div className="pz-pied">
+                      <button className="pz-recharger" type="button" disabled title="Nouvelle image" aria-label="Nouvelle image">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7" /><path d="M20 4v7h-7" /></svg>
+                      </button>
+                      <a className="pz-signaler" href="mailto:info@pim-industrie.fr?subject=Probl%C3%A8me%20avec%20la%20v%C3%A9rification%20anti-robot" title="Signaler un problème" aria-label="Signaler un problème avec la vérification">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4" /><path d="M5 4h12l-2.5 4L17 12H5" /></svg>
+                      </a>
+                      <span className="pz-id" title="Identifiant de l’image (à citer en cas de problème)" />
+                    </div>
                   </div>
-                  <p className="pz-msg" role="alert" hidden />
-                  <p className="pz-alt">Un problème avec le puzzle ? Écrivez-nous à{" "}<a className="link" href="mailto:info@pim-industrie.fr">info@pim-industrie.fr</a>{" "}ou appelez le 03 88 58 62 00.</p>
                 </div>
                 <p className="note full">* Champs obligatoires. Vos informations servent uniquement à répondre à votre demande.{" "}<Link className="link" href="/pages/legal/confidentialite">Protection des données</Link></p>
                 <div className="full"><button className="btn" type="submit">Envoyer le message</button></div>

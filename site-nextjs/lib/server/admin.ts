@@ -14,34 +14,57 @@ import { etat, type Valeur } from "./store";
 const NOMS_COOKIE = ["__Host-pim_admin", "pim_admin"] as const;
 const LONGUEUR_ID = 43; // 32 octets en base64url
 
+/* Réglages scrypt des nouvelles empreintes : coût N = 2^15, taille de bloc r = 8, parallélisme p = 1, clé de 64 octets */
+const SCRYPT_COUT = 32768;
+const SCRYPT_BLOC = 8;
+const SCRYPT_PARALLELISME = 1;
+const SCRYPT_LONGUEUR_CLE = 64;
+const SEL_OCTETS = 16;
+/** empreintes acceptées : coût 2^14 à 2^17, bloc 1 à 16, parallélisme 1 à 4, clé d'au moins 32 octets */
+const SCRYPT_COUTS_ACCEPTES = [2 ** 14, 2 ** 15, 2 ** 16, 2 ** 17];
+const SCRYPT_BLOC_MAX = 16;
+const SCRYPT_PARALLELISME_MAX = 4;
+const CLE_OCTETS_MIN = 32;
+/** au-delà, le mot de passe saisi est tronqué (évite un calcul coûteux sur un texte énorme) */
+const MOT_DE_PASSE_LONGUEUR_MAX = 256;
+
+const UNE_HEURE = 3600;
+/** sessions ouvertes en même temps, au plus : à la connexion, les plus anciennes au-delà sont fermées */
+const SESSIONS_MAX = 5;
+/** la date de dernière activité d'une session n'est réécrite qu'au plus une fois par minute */
+const ACTIVITE_PRECISION = 60;
+const JETON_CSRF_OCTETS = 24;
+const ID_SESSION_OCTETS = 32;
+
 /* ---------- mot de passe ---------- */
 
-function deriver(motDePasse: string, sel: Buffer, n: number, r: number, p: number, longueur: number): Promise<Buffer> {
+function deriver(motDePasse: string, sel: Buffer, cout: number, bloc: number, parallelisme: number, longueur: number): Promise<Buffer> {
   return new Promise((ok, ko) => {
-    scrypt(motDePasse.normalize("NFKC"), sel, longueur, { N: n, r, p, maxmem: 256 * n * r }, (e, cle) => (e ? ko(e) : ok(cle)));
+    /* mémoire nécessaire à scrypt : 128 × N × r octets ; on en autorise le double */
+    scrypt(motDePasse.normalize("NFKC"), sel, longueur, { N: cout, r: bloc, p: parallelisme, maxmem: 256 * cout * bloc }, (e, cle) => (e ? ko(e) : ok(cle)));
   });
 }
 
 /* Format : scrypt:N:r:p:sel:empreinte (base64url, sans « $ » : le fichier .env le développerait comme une variable) */
-const EMPREINTE_BIDON = "scrypt:32768:8:1:" + "A".repeat(22) + ":" + "A".repeat(86);
+const EMPREINTE_BIDON = `scrypt:${SCRYPT_COUT}:${SCRYPT_BLOC}:${SCRYPT_PARALLELISME}:` + "A".repeat(22) + ":" + "A".repeat(86);
 
 /** Vrai si `saisi` correspond à l'empreinte. Le temps de calcul est le même si l'empreinte est absente ou mal formée. */
 export async function verifierMotDePasse(saisi: string, empreinte: string): Promise<boolean> {
   const parties = empreinte.split(":");
   const valide = parties.length === 6 && parties[0] === "scrypt";
-  const [, n, r, p, sel, attendue] = valide ? parties : EMPREINTE_BIDON.split(":");
-  const [N, R, P] = [Number(n), Number(r), Number(p)];
-  const bornes = [14, 15, 16, 17].map((e) => 2 ** e).includes(N) && R >= 1 && R <= 16 && P >= 1 && P <= 4;
+  const [, texteCout, texteBloc, texteParallelisme, sel, attendue] = valide ? parties : EMPREINTE_BIDON.split(":");
+  const [cout, bloc, parallelisme] = [Number(texteCout), Number(texteBloc), Number(texteParallelisme)];
+  const reglagesAcceptes = SCRYPT_COUTS_ACCEPTES.includes(cout) && bloc >= 1 && bloc <= SCRYPT_BLOC_MAX && parallelisme >= 1 && parallelisme <= SCRYPT_PARALLELISME_MAX;
   const octetsAttendus = Buffer.from(attendue, "base64url");
-  if (!bornes || octetsAttendus.length < 32) return false;
-  const calculee = await deriver(saisi.slice(0, 256), Buffer.from(sel, "base64url"), N, R, P, octetsAttendus.length);
+  if (!reglagesAcceptes || octetsAttendus.length < CLE_OCTETS_MIN) return false;
+  const calculee = await deriver(saisi.slice(0, MOT_DE_PASSE_LONGUEUR_MAX), Buffer.from(sel, "base64url"), cout, bloc, parallelisme, octetsAttendus.length);
   return valide && egal(calculee.toString("base64url"), octetsAttendus.toString("base64url"));
 }
 
 export async function empreinteMotDePasse(motDePasse: string): Promise<string> {
-  const sel = randomBytes(16);
-  const cle = await deriver(motDePasse, sel, 32768, 8, 1, 64);
-  return `scrypt:32768:8:1:${sel.toString("base64url")}:${cle.toString("base64url")}`;
+  const sel = randomBytes(SEL_OCTETS);
+  const cle = await deriver(motDePasse, sel, SCRYPT_COUT, SCRYPT_BLOC, SCRYPT_PARALLELISME, SCRYPT_LONGUEUR_CLE);
+  return `scrypt:${SCRYPT_COUT}:${SCRYPT_BLOC}:${SCRYPT_PARALLELISME}:${sel.toString("base64url")}:${cle.toString("base64url")}`;
 }
 
 /** Identifiant et mot de passe saisis : les deux sont toujours vérifiés (même durée de réponse quel que soit l'échec). */
@@ -78,11 +101,11 @@ export function connexionBloquee(ip: string): Promise<boolean> {
   return etat("admin-limites", (d) => {
     const { ips, global } = lireLimites(d);
     for (const cle of Object.keys(ips)) {
-      const r = recents(ips[cle], maintenantS - cfg.fenetreEchecs);
-      if (r.length === 0) delete ips[cle];
-      else ips[cle] = r;
+      const echecs = recents(ips[cle], maintenantS - cfg.fenetreEchecs);
+      if (echecs.length === 0) delete ips[cle];
+      else ips[cle] = echecs;
     }
-    d.global = recents(global, maintenantS - 3600);
+    d.global = recents(global, maintenantS - UNE_HEURE);
     return recents(ips[ip], maintenantS - cfg.fenetreEchecs).length >= cfg.echecsMax || (d.global as number[]).length >= cfg.echecsGlobauxMax;
   });
 }
@@ -92,7 +115,7 @@ export function noterEchec(ip: string): Promise<void> {
   return etat("admin-limites", (d) => {
     const { ips, global } = lireLimites(d);
     ips[ip] = [...recents(ips[ip], maintenantS - config().admin.fenetreEchecs), maintenantS];
-    d.global = [...recents(global, maintenantS - 3600), maintenantS];
+    d.global = [...recents(global, maintenantS - UNE_HEURE), maintenantS];
   });
 }
 
@@ -114,20 +137,40 @@ export interface SessionAdmin {
 
 const empreinteId = (id: string): string => createHash("sha256").update(id).digest("hex");
 
+/** Session enregistrée dans admin-sessions.json (clés courtes : format du fichier, gardé tel quel). */
+interface SessionEnregistree {
+  /** création (secondes) */
+  c: number;
+  /** dernière activité (secondes) */
+  v: number;
+  csrf: string;
+}
+
+function lireSession(brut: Valeur | undefined): SessionEnregistree | null {
+  if (typeof brut !== "object" || brut === null || Array.isArray(brut)) return null;
+  return { c: Number(brut.c), v: Number(brut.v), csrf: String(brut.csrf) };
+}
+
+/** Session trop ancienne ou inactive depuis trop longtemps (NaN, donc fichier abîmé : expirée aussi). */
+function sessionExpiree(s: SessionEnregistree, maintenantS: number, cfg: ReturnType<typeof config>["admin"]): boolean {
+  return !(maintenantS - s.c <= cfg.dureeSession && maintenantS - s.v <= cfg.inactivite);
+}
+
 /** Crée une session et renvoie la valeur du cookie. */
 export async function ouvrirSession(): Promise<string> {
   const cfg = config().admin;
-  const id = nonce(32);
+  const id = nonce(ID_SESSION_OCTETS);
   const maintenantS = maintenant();
   await etat("admin-sessions", (d) => {
-    for (const [cle, s] of Object.entries(d)) {
-      const v = typeof s === "object" && s !== null && !Array.isArray(s) ? s : null;
-      if (v === null || maintenantS - Number(v.c) > cfg.dureeSession || maintenantS - Number(v.v) > cfg.inactivite) delete d[cle];
+    for (const [cle, brut] of Object.entries(d)) {
+      const session = lireSession(brut);
+      if (session === null || sessionExpiree(session, maintenantS, cfg)) delete d[cle];
     }
-    /* au plus 5 sessions ouvertes : les plus anciennes sont fermées */
-    const triees = Object.entries(d).sort((a, b) => Number((a[1] as { c: number }).c) - Number((b[1] as { c: number }).c));
-    for (const [cle] of triees.slice(0, Math.max(0, triees.length - 4))) delete d[cle];
-    d[empreinteId(id)] = { c: maintenantS, v: maintenantS, csrf: nonce(24) };
+    /* au plus SESSIONS_MAX sessions ouvertes, celle-ci comprise : les plus anciennes sont fermées */
+    const triees = Object.entries(d).sort((a, b) => (lireSession(a[1])?.c ?? 0) - (lireSession(b[1])?.c ?? 0));
+    for (const [cle] of triees.slice(0, Math.max(0, triees.length - (SESSIONS_MAX - 1)))) delete d[cle];
+    const nouvelle: SessionEnregistree = { c: maintenantS, v: maintenantS, csrf: nonce(JETON_CSRF_OCTETS) };
+    d[empreinteId(id)] = { ...nouvelle };
   });
   return id + "." + (await signer("admin|" + id));
 }
@@ -135,8 +178,8 @@ export async function ouvrirSession(): Promise<string> {
 async function lireCookie(): Promise<string | null> {
   const jar = await cookies();
   for (const nom of NOMS_COOKIE) {
-    const v = jar.get(nom)?.value;
-    if (v !== undefined && v !== "") return v;
+    const valeur = jar.get(nom)?.value;
+    if (valeur !== undefined && valeur !== "") return valeur;
   }
   return null;
 }
@@ -152,14 +195,15 @@ export async function sessionCourante(): Promise<SessionAdmin | null> {
   const cle = empreinteId(id);
   const maintenantS = maintenant();
   return etat("admin-sessions", (d) => {
-    const s = d[cle];
-    if (typeof s !== "object" || s === null || Array.isArray(s)) return null;
-    if (maintenantS - Number(s.c) > cfg.dureeSession || maintenantS - Number(s.v) > cfg.inactivite) {
+    const session = lireSession(d[cle]);
+    if (session === null) return null;
+    if (sessionExpiree(session, maintenantS, cfg)) {
       delete d[cle];
       return null;
     }
-    if (maintenantS - Number(s.v) > 60) s.v = maintenantS;
-    return { cle, csrf: String(s.csrf) };
+    const brut = d[cle] as { [cle: string]: Valeur };
+    if (maintenantS - session.v > ACTIVITE_PRECISION) brut.v = maintenantS;
+    return { cle, csrf: session.csrf };
   });
 }
 
@@ -171,9 +215,9 @@ export function fermerSession(cle: string): Promise<void> {
 
 /** Pour les pages : renvoie la session ou redirige vers la page de connexion. */
 export async function exigerSession(): Promise<SessionAdmin> {
-  const s = await sessionCourante();
-  if (s === null) redirect("/admin");
-  return s;
+  const session = await sessionCourante();
+  if (session === null) redirect("/admin");
+  return session;
 }
 
 /* ---------- réponses des routes d'écriture ---------- */

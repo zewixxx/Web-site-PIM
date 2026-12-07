@@ -48,7 +48,8 @@ function rediriger(cible: string, requete: string): NextResponse {
 let memoire: { mtime: number; routes: Set<string> } | null = null;
 
 async function pagesMasquees(): Promise<Set<string>> {
-  const chemin = path.join(path.resolve(process.cwd(), process.env.DATA_DIR ?? "data"), "contenu", "publie.json");
+  /* dossier de données connu seulement à l'exécution : rien à embarquer au build */
+  const chemin = path.join(/*turbopackIgnore: true*/ path.resolve(/*turbopackIgnore: true*/ process.cwd(), process.env.DATA_DIR ?? "data"), "contenu", "publie.json");
   try {
     const { mtimeMs } = await stat(chemin);
     if (memoire?.mtime === mtimeMs) return memoire.routes;

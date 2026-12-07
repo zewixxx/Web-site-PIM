@@ -5,16 +5,19 @@
 const CONTROLE = /[\u0000-\u001F\u007F\s]/;
 
 /** Adresse de lien acceptée : page du site (/…), ancre (#…), http(s)://, mailto:, tel:. Renvoie "" sinon. */
+/** longueur maximale d'une adresse de lien (caractères) */
+const LIEN_LONGUEUR_MAX = 500;
+
 export function lienValide(valeur: unknown): string {
   if (typeof valeur !== "string") return "";
   const href = valeur.trim();
-  if (href === "" || href.length > 500 || CONTROLE.test(href)) return "";
+  if (href === "" || href.length > LIEN_LONGUEUR_MAX || CONTROLE.test(href)) return "";
   if (href.startsWith("/")) return href.startsWith("//") || href.includes("\\") ? "" : href;
   if (href.startsWith("#")) return /^#[A-Za-z0-9_\-:.]*$/.test(href) ? href : "";
   if (/^https?:\/\/[^/?#\s]+/i.test(href)) {
     try {
-      const u = new URL(href);
-      return u.protocol === "http:" || u.protocol === "https:" ? href : "";
+      const adresse = new URL(href);
+      return adresse.protocol === "http:" || adresse.protocol === "https:" ? href : "";
     } catch {
       return "";
     }
@@ -103,25 +106,26 @@ export function compterLiens(valeur: unknown, route: string): number {
 /** Adresse d'intégration d'une vidéo YouTube ou Vimeo, ou "" (aucun autre site n'est accepté). */
 export function videoIntegrable(valeur: unknown): string {
   if (typeof valeur !== "string") return "";
-  let u: URL;
+  let adresse: URL;
   try {
-    u = new URL(valeur.trim());
+    adresse = new URL(valeur.trim());
   } catch {
     return "";
   }
-  if (u.protocol !== "https:") return "";
-  const h = u.hostname.replace(/^www\./, "");
+  if (adresse.protocol !== "https:") return "";
+  const hote = adresse.hostname.replace(/^www\./, "");
+  /** identifiant YouTube de la vidéo (6 à 20 caractères) */
   let id = "";
-  if (h === "youtu.be") id = u.pathname.slice(1).split("/")[0];
-  else if (h === "youtube.com" || h === "m.youtube.com" || h === "youtube-nocookie.com") {
-    id = u.pathname === "/watch" ? (u.searchParams.get("v") ?? "") : (/^\/(embed|shorts|live)\/([\w-]{6,20})/.exec(u.pathname)?.[2] ?? "");
+  if (hote === "youtu.be") id = adresse.pathname.slice(1).split("/")[0];
+  else if (hote === "youtube.com" || hote === "m.youtube.com" || hote === "youtube-nocookie.com") {
+    id = adresse.pathname === "/watch" ? (adresse.searchParams.get("v") ?? "") : (/^\/(embed|shorts|live)\/([\w-]{6,20})/.exec(adresse.pathname)?.[2] ?? "");
     if (/^[\w-]{6,20}$/.test(id)) return `https://www.youtube-nocookie.com/embed/${id}`;
     return "";
   }
   if (id !== "") return /^[\w-]{6,20}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : "";
-  if (h === "vimeo.com" || h === "player.vimeo.com") {
-    const m = /\/(?:video\/)?(\d{5,12})(?:$|\/)/.exec(u.pathname);
-    if (m !== null) return `https://player.vimeo.com/video/${m[1]}?dnt=1`;
+  if (hote === "vimeo.com" || hote === "player.vimeo.com") {
+    const vimeo = /\/(?:video\/)?(\d{5,12})(?:$|\/)/.exec(adresse.pathname);
+    if (vimeo !== null) return `https://player.vimeo.com/video/${vimeo[1]}?dnt=1`;
   }
   return "";
 }
